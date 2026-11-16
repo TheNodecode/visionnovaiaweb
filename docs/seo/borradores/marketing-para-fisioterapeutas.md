@@ -39,6 +39,27 @@ La publicidad de servicios con finalidad sanitaria está regulada (por ejemplo, 
 - Evita comparaciones con otros profesionales y reclamos de «el mejor».
 - Revisa con tu colegio profesional cualquier duda antes de publicar.
 
+## Qué contar en la web sobre la primera visita
+
+Mucha gente duda por no saber qué ocurre en la primera sesión. Explícalo en una página y en un vídeo corto:
+
+- Cuánto dura y cómo se agenda.
+- Qué preguntas harás sobre la lesión y el historial.
+- Qué exploración se hace y qué se explica después.
+- Cómo es el plan: número de sesiones orientativo y por qué, sin prometer resultados.
+- Qué llevar (informes, pruebas, ropa cómoda).
+
+## Un plan de 30 días
+
+| Semana | Tarea |
+|---|---|
+| 1 | Revisar la ficha de Google, responder las opiniones pendientes y unificar teléfono, horario y dirección |
+| 2 | Crear o mejorar las páginas de los dos o tres tratamientos principales |
+| 3 | Grabar cinco vídeos cortos con el móvil: dos ejercicios, una explicación de lesión, el equipo, la clínica |
+| 4 | Decidir si lanzas un anuncio local de primera valoración y acordar quién contesta, en cuánto tiempo y dónde se anota cada contacto |
+
+Después, repite lo que funcione y descarta lo que no.
+
 ## Qué medir
 
 | Dato | Para qué sirve |

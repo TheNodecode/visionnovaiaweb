@@ -32,6 +32,8 @@ Hay muchas cifras circulando sobre lo que cuesta un chatbot, pero la mayoría no
 
 Si te interesa el software, NØVA tiene planes por tamaño de equipo, con prueba de 3 días y sin permanencia. Los precios vigentes están siempre en [la página de la app](https://app.visionnovaia.com/?utm_source=visionnovaia&utm_medium=blog&utm_campaign=cuanto-cuesta-chatbot-ia-barcelona).
 
+Para comparar conceptos, consulta [cuánto cuesta un chatbot de WhatsApp con IA](https://app.visionnovaia.com/blog/cuanto-cuesta-un-chatbot-de-whatsapp-con-ia?utm_source=visionnovaia&utm_medium=blog&utm_campaign=cuanto-cuesta-chatbot-ia-barcelona).
+
 ## Qué preguntar antes de contratar
 
 1. ¿Incluye la conexión con mi WhatsApp Business real a través de la API oficial, o es una demo limitada? Mira la [diferencia entre la app y la API](/blog/whatsapp-business-api-oficial-vs-app).

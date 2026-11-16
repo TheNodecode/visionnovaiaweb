@@ -53,6 +53,8 @@ Una IA bien configurada puede atender el primer mensaje, hacer las preguntas y d
 - Pasar la conversación a una persona cuando la pregunta lo requiere, y avisarte.
 - No cerrar la puerta a nadie por una respuesta dudosa: si hay dudas, que lo decida una persona.
 
+Quien no cumple los criterios hoy puede hacerlo más adelante: planifica un [calendario de seguimiento](https://app.visionnovaia.com/blog/seguimiento-de-clientes-potenciales-mensajes-que-no-molestan?utm_source=visionnovaia&utm_medium=blog&utm_campaign=como-filtrar-contactos-cliente-cualificado) con mensajes que no molesten.
+
 ## Errores habituales
 
 - Filtrar tanto que se descarta a gente que sí compraría.

@@ -56,6 +56,8 @@ Por eso medir solo los clics o los mensajes engaña. Importa el coste por cita y
 
 Para un cálculo honesto, súmalo todo.
 
+Para saber de qué anuncio viene cada contacto, consulta [cómo seguir los leads de anuncios a WhatsApp](https://app.visionnovaia.com/blog/anuncios-click-to-whatsapp-seguir-leads-y-medir-ventas?utm_source=visionnovaia&utm_medium=blog&utm_campaign=cuanto-puedes-pagar-por-un-cliente-cac). Y para ver toda la cadena hasta la venta, lee [cómo medir si tus anuncios venden](/blog/como-medir-si-tus-anuncios-venden).
+
 ## Calcula tus pérdidas con nuestra calculadora
 
 En la web tienes una [calculadora](/#calculadora) que estima lo que se pierde cada mes por contactos que no se atienden a tiempo, a partir de tus datos. Es una estimación orientativa.

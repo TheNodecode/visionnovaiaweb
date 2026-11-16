@@ -37,6 +37,8 @@ La IA es útil cuando está bien configurada: con información tuya aprobada y c
 - Pierdes tiempo con personas que no estaban listas para comprar.
 - Los seguimientos dependen de la memoria de alguien.
 
+Si quieres la versión más básica del concepto, está en [qué es un CRM con WhatsApp y para qué sirve](https://app.visionnovaia.com/blog/que-es-un-crm-con-whatsapp-y-para-que-sirve?utm_source=visionnovaia&utm_medium=blog&utm_campaign=que-es-un-crm-con-ia).
+
 ## Qué mirar antes de elegir uno
 
 1. **Integración con WhatsApp.** Si tus clientes escriben por WhatsApp, el CRM debería conectarlo con la API oficial. Mira [la diferencia con la app](/blog/whatsapp-business-api-oficial-vs-app).

@@ -33,6 +33,35 @@ No damos una cifra de mercado porque no tenemos una fuente oficial y fechada que
 7. **Formulario corto**: nombre, teléfono y qué necesita. Cuantos más campos, menos envíos.
 8. **Datos estructurados** de negocio local, para que buscadores y asistentes de IA entiendan quién eres y dónde estás.
 
+## Estructura recomendada
+
+| Página | Qué debe resolver |
+|---|---|
+| Inicio | Quién eres, dónde estás, qué tratas y cómo pedir cita, todo sin hacer scroll |
+| Una por tratamiento | Qué es, para quién, cómo es el proceso y preguntas frecuentes |
+| Equipo | Nombre, cargo, formación y foto real de cada profesional |
+| Contacto y cómo llegar | Teléfono, WhatsApp, formulario corto, mapa, horarios y accesos |
+| Blog o recursos | Respuestas a dudas reales de pacientes; trae búsquedas nuevas |
+| Textos legales | Aviso legal, privacidad y cookies |
+
+## Errores frecuentes
+
+- **Una sola página con todo.** Cuesta menos, pero no posiciona tratamientos concretos.
+- **Fotos de banco de imágenes.** Quien busca una clínica quiere ver tu clínica y a tu gente.
+- **Teléfono sin enlace.** En el móvil debe llamar con un toque.
+- **Formulario de diez campos.** Pide lo mínimo y completa el resto por teléfono.
+- **No medir nada.** Sin saber de dónde llega cada contacto, no sabrás qué funciona.
+- **Web sin mantenimiento.** Horarios o tratamientos desactualizados restan confianza.
+
+## Cómo se trabaja en la práctica
+
+1. **Brief:** tratamientos prioritarios, zona, público y qué quieres que ocurra al entrar (llamada, WhatsApp o cita).
+2. **Estructura y textos:** se acuerda el mapa de páginas y se escriben con tu información.
+3. **Material propio:** fotos del equipo y la clínica. Una jornada de grabación sirve también para vídeo.
+4. **Diseño y montaje**, con revisión en móvil antes de nada.
+5. **Pruebas:** formularios, enlaces, velocidad y textos legales.
+6. **Publicación y medición:** se conecta el origen de los contactos y se revisa tras las primeras semanas.
+
 ## Lo legal que no puede faltar
 
 - **Aviso legal** con los datos del titular, según el artículo 10 de la [Ley 34/2002 (LSSI)](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758).

@@ -38,6 +38,8 @@ Una IA bien configurada puede hacer estas preguntas por WhatsApp y dejar una fic
 
 El jefe de obra suele tener el móvil en el bolsillo y las manos ocupadas. Si cada llamada perdida es un presupuesto que se va, conviene tener quien conteste. Un agente de voz con IA, configurado con la información de tu empresa, puede atender, recoger datos y avisarte cuando una llamada lo merezca.
 
+Cuando llevas muchos presupuestos a la vez, un [CRM para empresas de reformas](https://app.visionnovaia.com/blog/crm-para-empresas-de-reformas?utm_source=visionnovaia&utm_medium=blog&utm_campaign=marketing-para-empresas-de-reformas-conseguir-presupuestos) ayuda a que ninguno se quede sin seguimiento.
+
 ## Qué medir
 
 | Métrica | Para qué sirve |

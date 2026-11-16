@@ -34,7 +34,7 @@ import { GUARANTEE_FAQ } from '../data/faqs';
 import { AUDIO_DEMOS, CRM_IMAGE } from '../data/media';
 import { OFFER_ITEMS, FIRST_MONTH, tailorOffer, tailorList, type OfferId } from '../data/offer';
 import { SERVICES_NAV, SECTORS_NAV } from '../data/nav';
-import { SITE } from '../config/site';
+import { SITE, appLink } from '../config/site';
 
 type PageProps = { kind: 'service'; page: ServicePage } | { kind: 'city'; page: CityPage };
 
@@ -102,6 +102,13 @@ const sp = props.kind === 'service' ? props.page : undefined;
 const related = props.kind === 'service'
   ? props.page.related.map(link)
   : [...props.page.sectorsHighlight.map((s) => link(`sectores/${s}`)), ...SERVICES_NAV.map((s) => link(s.href.slice(1)))];
+// Enlaces a NØVA desde los servicios: cada uno dice qué es y lleva a la guía o página de la app que encaja (con UTM).
+const NOVA_LINKS: Record<string, { href: string; label: string }> = {
+  'sistema-ia': { href: appLink('servicio-sistema-ia'), label: 'NØVA: nuestro CRM con WhatsApp oficial e IA' },
+  'whatsapp-business-api': { href: appLink('servicio-whatsapp-api', { path: '/empezar' }), label: 'NØVA: bandeja de WhatsApp con API oficial' },
+  'publicidad-meta-ads': { href: appLink('servicio-meta-ads', { path: '/blog/anuncios-click-to-whatsapp-seguir-leads-y-medir-ventas' }), label: 'Cómo seguir los leads de anuncios a WhatsApp' },
+};
+const novaLink = slug ? NOVA_LINKS[slug] : undefined;
 ---
 <BaseLayout title={page.seoTitle} description={page.seoDescription} path={path} schema={schema}>
   <PageHero eyebrow={heroEyebrow} title={page.hero.title} titleAccent={page.hero.titleAccent} lead={page.hero.lead} bullets={page.hero.bullets} />
@@ -207,7 +214,7 @@ const related = props.kind === 'service'
   <RelatedLinks
     eyebrow={props.kind === 'city' ? `Para negocios de ${props.page.city}` : 'Sigue explorando'}
     title={props.kind === 'city' ? 'Sectores donde más encaja y todos los servicios' : 'Servicios y sectores relacionados'}
-    items={related.map((r) => ({ href: r.href, label: r.label, kind: r.sector ? 'Sector' : 'Servicio' }))}
+    items={[...related.map((r) => ({ href: r.href, label: r.label, kind: r.sector ? 'Sector' : 'Servicio' })), ...(novaLink ? [{ ...novaLink, kind: 'Software' }] : [])]}
   />
 
   {props.kind === 'city' && <Faq title={`Dudas de negocios de ${props.page.city}`} items={props.page.faq} />}

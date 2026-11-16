@@ -30,6 +30,8 @@ Para los casos que realmente requieren a una persona —una reclamación delicad
 
 Con la tecnología de voz actual, una implementación cuidada suena fluida y cercana. El factor que más influye no es la tecnología en sí, sino qué tan bien está diseñado el flujo de conversación: pausas naturales, capacidad de entender interrupciones y respuestas que no suenan a guion leído.
 
+Las llamadas rara vez llegan solas: si también recibes mensajes, mira [cómo automatizar WhatsApp Business en un negocio de servicios](https://app.visionnovaia.com/blog/automatizar-whatsapp-business-negocio-de-servicios?utm_source=visionnovaia&utm_medium=blog&utm_campaign=agente-voz-ia-como-funciona).
+
 ## ¿Para qué tipo de negocio tiene más sentido?
 
 Funciona especialmente bien en negocios donde las llamadas son repetitivas y siguen un patrón claro: clínicas (agendar citas), inmobiliarias (filtrar interesados en una visita), talleres (dar disponibilidad) y despachos profesionales (primera toma de contacto). Si tu negocio recibe llamadas muy variadas y complejas cada vez, un chatbot de texto combinado con voz suele dar mejor resultado que la voz por sí sola.

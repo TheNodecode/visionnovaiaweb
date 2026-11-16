@@ -45,6 +45,25 @@ Cuando los contactos son pocos, una hoja de cálculo basta. Cuando se acumulan, 
 ### 10. Reputación y legal
 Comprueba que tu web tiene aviso legal ([LSSI](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758)), política de privacidad ([RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj)) y política de cookies ([guía de la AEPD](https://www.aepd.es/guias/guia-cookies.pdf)). Nunca compres ni inventes opiniones.
 
+## Plantilla para anotar tu auditoría
+
+Copia esta tabla en una hoja de cálculo y rellénala:
+
+| # | Punto | Nota (0–2) | Qué hay que arreglar | Responsable | Fecha |
+|---|---|---|---|---|---|
+| 1 | Web en el móvil | | | | |
+| 2 | Ficha de Google | | | | |
+| … | … | | | | |
+
+Si no pones responsable y fecha, la auditoría se queda en una lista.
+
+## Errores al auditarte
+
+- **Mirarlo todo a la vez.** Elige tres arreglos y termínalos.
+- **Fiarte solo de las visitas.** Una web con visitas y sin contactos tiene un problema de oferta o de formulario.
+- **Auditarte con tus propios ojos.** Pide a alguien que no te conozca que busque tu negocio y que intente contactar.
+- **Dejar fuera la atención.** El marketing termina cuando el cliente recibe respuesta y seguimiento.
+
 ## Cómo interpretar tu puntuación
 
 - **0–7:** hay agujeros básicos. Arregla primero la ficha de Google, la respuesta a contactos y el seguimiento.

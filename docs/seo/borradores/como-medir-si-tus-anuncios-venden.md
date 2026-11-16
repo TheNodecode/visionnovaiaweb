@@ -50,6 +50,30 @@ Un contacto que no recibe respuesta pronto se enfría, y ese coste lo has pagado
 - **Mezclar ofertas.** Si un anuncio promociona una revisión y otro un tratamiento caro, no son comparables.
 - **No contar los que no compran.** Anota también por qué se pierden: precio, distancia, no contestan.
 
+## Qué hacer según lo que veas
+
+| Lo que ves | Causa probable | Qué probar |
+|---|---|---|
+| Muchos contactos y pocos cualificados | El anuncio atrae a gente que no encaja | Aclarar a quién va dirigido y qué incluye la oferta; afinar la zona |
+| Muchos cualificados y pocas citas | Se contesta tarde o no se propone una hora | Responder antes y ofrecer dos horas concretas |
+| Muchas citas y poca asistencia | Falta confirmación o recordatorio | Mensaje de confirmación y recordatorio el día anterior |
+| Buena asistencia y pocas ventas | La propuesta o el precio no convencen | Revisar cómo se presenta la oferta y qué dudas surgen en la visita |
+| Todo bien pero el coste por venta supera tu margen | La oferta o el ticket no sostienen el anuncio | Revisar precio, ticket medio y público antes de tocar el anuncio |
+
+Cada fila apunta a un sitio distinto: solo el primer caso se arregla con el anuncio. Los demás se resuelven en la atención o en la oferta, y por eso medir toda la cadena evita gastar más para tapar un problema de otro lugar.
+
+## Cómo calcular tu coste por venta, con letras
+
+Llama **I** a lo invertido en un periodo, **C** a los contactos, **Q** a los cualificados, **A** a las citas, **S** a los asistentes y **V** a las ventas.
+
+- Coste por contacto = I ÷ C
+- Coste por cualificado = I ÷ Q
+- Coste por cita = I ÷ A
+- Coste por venta = I ÷ V
+- Tasa de cierre = V ÷ S
+
+Si el coste por venta es menor que el margen que te deja cada venta, el anuncio es rentable en ese periodo; si es mayor, pierde dinero aunque dé muchos contactos. Calcula también tu límite con [cuánto puedes pagar por un cliente](/blog/cuanto-puedes-pagar-por-un-cliente-cac).
+
 ## Una revisión semanal de 15 minutos
 
 1. ¿Cuántos contactos entraron y de qué anuncio?

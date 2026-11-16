@@ -73,6 +73,10 @@ Negocios locales de ticket alto: clínicas dentales, medicina estética, inmobil
 - [Recepcionista virtual para clínicas: qué hace y qué no](https://www.visionnovaia.com/blog/recepcionista-virtual-ia-clinicas): Qué puede hacer una recepcionista virtual con IA en una clínica dental o estética, qué no debe hacer y cómo combinarla con WhatsApp y una agenda real.
 - [WhatsApp Business API oficial vs app: diferencias reales](https://www.visionnovaia.com/blog/whatsapp-business-api-oficial-vs-app): Qué diferencia hay entre la app WhatsApp Business y la API oficial de Meta: usuarios, plantillas, ventana de 24 horas, coste y cuándo conviene cada una.
 - [WhatsApp en clínicas: cómo organizar la recepción](https://www.visionnovaia.com/blog/whatsapp-clinicas-organizar-recepcion): Cómo organizar WhatsApp en una clínica dental o estética: quién contesta, qué se automatiza, cómo repartir mensajes y cuándo pasa a una persona.
+- [Cómo medir si tus anuncios venden: coste por cita y venta](https://www.visionnovaia.com/blog/como-medir-si-tus-anuncios-venden): Qué medir en tus anuncios más allá del clic: coste por contacto, por cita y por venta, y cómo seguir cada contacto hasta el cierre.
+- [Cuánto cuesta una web para una clínica y qué incluir](https://www.visionnovaia.com/blog/cuanto-cuesta-una-web-para-una-clinica): De qué depende el precio de una web para clínica, qué debe tener para captar pacientes y qué pedir en cada presupuesto.
+- [Marketing para fisioterapeutas: cómo conseguir pacientes](https://www.visionnovaia.com/blog/marketing-para-fisioterapeutas): Qué funciona para una clínica de fisioterapia: ficha de Google, web, vídeo, anuncios con límites de publicidad sanitaria y seguimiento.
+- [Auditoría de marketing digital para pymes en 10 puntos](https://www.visionnovaia.com/blog/auditoria-marketing-digital-pyme-10-puntos): Lista de 10 puntos con señales de alarma para revisar web, ficha de Google, anuncios, medición, respuesta a contactos y seguimiento.
 
 ## Versiones para agentes
 

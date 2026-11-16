@@ -38,6 +38,8 @@ Ventajas clave:
 | Registro | Texto, queda guardado | Audio, transcribible |
 | Sectores típicos | E-commerce, restaurantes | Clínicas, talleres, inmobiliarias |
 
+Si lo que más necesitas es atender WhatsApp, esta guía detalla [qué incluye el precio de un chatbot de WhatsApp](https://app.visionnovaia.com/blog/cuanto-cuesta-un-chatbot-de-whatsapp-con-ia?utm_source=visionnovaia&utm_medium=blog&utm_campaign=chatbot-vs-agente-voz-ia).
+
 ## ¿Por qué no usar los dos a la vez?
 
 Muchos negocios que automatizan en serio acaban implementando ambos, conectados al mismo CRM: el chatbot cubre los mensajes y el agente de voz las llamadas, y ambos registran la información en el mismo lugar. Así no importa por qué canal te contacte el cliente — la experiencia es igual de rápida y la información no se dispersa.

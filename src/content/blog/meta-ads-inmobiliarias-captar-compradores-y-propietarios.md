@@ -41,6 +41,8 @@ Un buen vídeo sirve para el anuncio, para redes y para tu web. Grabar en una jo
 
 Mucha gente busca vivienda en sus ratos libres: noches y fines de semana. Si el primer mensaje se contesta el lunes, se pierde la conversación. Una IA bien configurada puede atender al momento, preguntar lo básico y dejar al agente la ficha preparada. Lo ampliamos en [cómo filtrar contactos](/blog/como-filtrar-contactos-cliente-cualificado).
 
+Para ordenar compradores y propietarios con sus visitas y seguimientos, hay una guía de [CRM para inmobiliarias con WhatsApp](https://app.visionnovaia.com/blog/crm-para-inmobiliarias-con-whatsapp?utm_source=visionnovaia&utm_medium=blog&utm_campaign=meta-ads-inmobiliarias-captar-compradores-y-propietarios).
+
 ## Qué medir
 
 | Métrica | Qué te dice |

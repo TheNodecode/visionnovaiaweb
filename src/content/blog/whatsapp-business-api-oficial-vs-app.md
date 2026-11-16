@@ -42,6 +42,8 @@ El número sigue siendo tuyo y queda registrado en la cuenta de Meta de tu empre
 - Necesitas guardar cada conversación en un CRM y ver qué se convierte en cita.
 - Quieres enviar recordatorios o seguimientos con plantillas.
 
+Antes de conectar clientes por WhatsApp, revisa esta [lista de comprobación de RGPD con WhatsApp](https://app.visionnovaia.com/blog/rgpd-whatsapp-y-crm-checklist-para-pymes?utm_source=visionnovaia&utm_medium=blog&utm_campaign=whatsapp-business-api-oficial-vs-app).
+
 ## La parte de la IA
 
 Una IA conectada a la API puede responder con la información que apruebes, hacer preguntas para saber si el contacto encaja y avisarte cuando una conversación necesita a una persona. Importa que esté configurada para no improvisar fuera de esa información. Lo explicamos en [cómo filtrar contactos](/blog/como-filtrar-contactos-cliente-cualificado) y en nuestra página de [WhatsApp Business API](/whatsapp-business-api).

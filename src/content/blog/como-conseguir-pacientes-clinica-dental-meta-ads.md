@@ -47,6 +47,8 @@ Este es el punto donde más contactos se pierden. Si alguien escribe por WhatsAp
 
 Si registras cada paso en un CRM, puedes ver dónde se atasca el proceso. [NØVA](https://app.visionnovaia.com/empezar?utm_source=visionnovaia&utm_medium=blog&utm_campaign=como-conseguir-pacientes-clinica-dental-meta-ads) está pensado para eso.
 
+Quien responde puede ser una persona o un asistente: mira [qué puede hacer una recepcionista con IA en una clínica dental](https://app.visionnovaia.com/blog/recepcionista-ia-clinica-dental-que-puede-hacer?utm_source=visionnovaia&utm_medium=blog&utm_campaign=como-conseguir-pacientes-clinica-dental-meta-ads).
+
 ## 7. Cuida la normativa de publicidad sanitaria
 
 La publicidad de servicios sanitarios tiene reglas propias que varían según la comunidad autónoma. Evita prometer resultados, comparar de forma engañosa o mostrar casos sin consentimiento por escrito. Consulta la normativa aplicable a tu centro antes de lanzar.
