@@ -28,3 +28,9 @@ La memoria privada de oferta, margen, operación y fuentes se conserva en Obsidi
 Guion y storyboard del nuevo VSL entregados en la bóveda y en el proyecto local de vídeo. El montaje antiguo se conserva. Pendientes: voz natural definitiva, localizar música y montar/renderizar con tiempos basados en la voz. No insertar el vídeo de prueba como definitivo ni crear datos estructurados de un vídeo aún no publicado.
 
 Falta Search Console actual para medir el efecto de la nueva portada general; revisar consultas y páginas dentales tras publicar. Los volúmenes de búsqueda no se han inventado. Mantener el trabajo semanal y la comprobación de margen en las notas privadas.
+
+## Cierre de publicación y vídeo
+
+Código a571084 subido a master; Vercel confirma despliegue completado. Comprobados en el dominio público: portada y estética con texto nuevo, rodaje de dos o tres horas, eliminación de escasez antigua; hub dental y Barcelona responden 200 y conservan canonical.
+
+Stiven aclara que la voz todavía debe generarse en ElevenLabs. Guion limpio de 314 palabras preparado en la carpeta local del vídeo y en Obsidian. Música Morning_Motion.mp3 localizada en la bóveda. No publicar el vídeo hasta generar voz, ajustar montaje y revisar el resultado final.
