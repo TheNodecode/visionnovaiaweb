@@ -49,7 +49,7 @@ export const SERVICES: ServicePage[] = [
     faq: [
       { q: '¿Cuántos vídeos salen de cada jornada de grabación?', a: 'Depende de tu negocio y de lo que quieras contar ese mes. Lo fijamos en la propuesta antes de empezar, así sabes exactamente qué recibes. Preferimos pocas piezas con buen guion a muchas que nadie termina de ver.' },
       { q: '¿Tengo que salir yo en los vídeos?', a: 'No es obligatorio, aunque funciona mejor cuando aparece alguien del negocio: la gente quiere ver quién la va a atender. Si nadie quiere ponerse delante de la cámara, trabajamos con planos de tu local, de tu servicio y con voz en off.' },
-      { q: '¿Venís a grabar aunque mi negocio esté lejos de Girona?', a: 'Sí. Nuestra base está en Girona, pero grabamos en cualquier punto de España. El desplazamiento se organiza con antelación y queda reflejado en la propuesta.' },
+      { q: '¿Venís a grabar aunque mi negocio esté lejos de El Vendrell?', a: 'Sí. Nuestra base está en El Vendrell, pero grabamos en cualquier punto de España. El desplazamiento se organiza con antelación y queda reflejado en la propuesta.' },
       { q: '¿Hay que cerrar el negocio el día del rodaje?', a: 'No. Repartimos las tomas en bloques cortos y aprovechamos los ratos con menos clientela. Cada persona graba su parte y vuelve a lo suyo.' },
       { q: '¿Puedo usar los vídeos fuera de las redes?', a: 'Sí. Se graban para tu marca y te los entregamos para que también los uses en tu web, en tus anuncios o en la pantalla de tu sala de espera.' },
       { q: '¿Se publica algo sin que yo lo vea?', a: 'Nunca. Revisas cada pieza antes de que salga y nos dices qué ajustar. Sin tu visto bueno, no se publica.' },

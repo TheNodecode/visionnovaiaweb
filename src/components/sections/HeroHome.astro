@@ -6,13 +6,13 @@ import { SITE } from '../../config/site';
 
 // Fila de confianza: lo que hacemos, en fichas compactas.
 const chips = [
-  { icon: 'camera' as const, text: 'Grabamos en tu negocio' },
-  { icon: 'megaphone' as const, text: 'Meta Ads' },
-  { icon: 'spark' as const, text: 'IA que filtra' },
-  { icon: 'crm' as const, text: 'NØVA' },
+  { icon: 'camera' as const, text: 'Vídeo en tu clínica' },
+  { icon: 'megaphone' as const, text: 'Anuncios en Meta' },
+  { icon: 'spark' as const, text: 'Respuesta rápida' },
+  { icon: 'chart' as const, text: 'Informe claro' },
   { icon: 'chat' as const, text: SITE.metaPartner ? 'Meta Tech Provider' : 'WhatsApp Business API oficial' },
 ];
-const sectors = ['Clínicas dentales', 'Medicina estética', 'Inmobiliarias', 'Reformas'];
+const sectors = ['Implantes', 'Ortodoncia invisible', 'Estética dental', 'Odontopediatría'];
 ---
 <section class="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink" aria-labelledby="hero-title">
   <!-- Imagen de portada = elemento LCP: llega desde el HTML con prioridad alta (WebP 640/1280/1920) y el vídeo la sustituye con un fundido -->
@@ -34,21 +34,21 @@ const sectors = ['Clínicas dentales', 'Medicina estética', 'Inmobiliarias', 'R
           <span class="hero-ping absolute inset-0 rounded-full bg-gold-400"></span>
           <span class="relative h-2 w-2 rounded-full bg-gold-400"></span>
         </span>
-        Agencia de contenido y captación con IA
+        Captación de pacientes para clínicas dentales
       </p>
 
       <h1 id="hero-title" data-intro style="--intro-delay: 80ms" class="text-silver mt-6 max-w-[11em] font-display text-[44px] italic leading-[1.02] tracking-[-0.01em] text-balance md:text-[64px] lg:mt-7 lg:max-w-[12.5em] lg:text-[68px] xl:text-[76px]">
-        Grabamos tu negocio. Lo llenamos de clientes.
-        <span class="text-gold mt-1 block">La IA te deja solo los que van a comprar.</span>
+        Pacientes nuevos para tu clínica dental.
+        <span class="text-gold mt-1 block">Con vídeo, anuncios y respuesta rápida.</span>
       </h1>
 
       <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-cream/75 text-pretty md:mt-6 md:text-lg" data-intro style="--intro-delay: 200ms">
-        Contenido, Meta Ads y un CRM con IA que filtra cada contacto. Para negocios de ticket alto, en toda España.
+        Grabamos a tu equipo, lanzamos los anuncios en Meta y damos seguimiento a cada contacto para que no se enfríe. Desde El Vendrell, para clínicas de Cataluña.
       </p>
 
       <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row" data-intro style="--intro-delay: 280ms">
         <Button size="lg" data-open-form data-magnetic class="w-full sm:w-auto">
-          Ver si mi negocio encaja
+          Pedir auditoría gratuita de mi clínica
           <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </Button>
         <Button size="lg" variant="glass" href="#sistema" class="w-full sm:w-auto">Ver cómo trabajamos</Button>
@@ -68,9 +68,9 @@ const sectors = ['Clínicas dentales', 'Medicina estética', 'Inmobiliarias', 'R
 
   <div class="relative border-t border-white/[0.06] py-4">
     <div class="container-x flex items-center gap-6">
-      <p class="hidden shrink-0 text-[10px] uppercase tracking-[0.28em] text-muted md:block">Sectores con los que trabajamos</p>
+      <p class="hidden shrink-0 text-[10px] uppercase tracking-[0.28em] text-muted md:block">Tratamientos en los que nos centramos</p>
       <div class="marquee hero-sectors min-w-0 flex-1">
-        <ul aria-label="Sectores">{[...sectors, ...sectors].map((t, i) => <li aria-hidden={i >= sectors.length ? 'true' : undefined}>{t}</li>)}</ul>
+        <ul aria-label="Tratamientos">{[...sectors, ...sectors].map((t, i) => <li aria-hidden={i >= sectors.length ? 'true' : undefined}>{t}</li>)}</ul>
         <ul aria-hidden="true">{[...sectors, ...sectors].map((t) => <li>{t}</li>)}</ul>
       </div>
     </div>

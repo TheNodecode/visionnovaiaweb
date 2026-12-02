@@ -139,8 +139,8 @@ export const SECTOR_SALES: Record<SectorSlug, SectorSales> = {
     ],
     proof: {
       kind: 'real',
-      titleHtml: 'Lo que ya hacemos para <span class="text-gold">una clínica dental como la tuya.</span>',
-      lead: 'CEM Valderas es cliente actual: grabamos a su doctor y llevamos sus anuncios. Esto es lo que se ve hoy en su Instagram, sin retocar nada para esta web.',
+      titleHtml: 'Trabajo anterior <span class="text-gold">para una clínica dental.</span>',
+      lead: 'Es un trabajo que hicimos para una clínica dental (caso anterior): grabamos a su doctor y llevamos sus anuncios. Sin retocar nada para esta web.',
       steps: [
         { title: 'El doctor explica, no vende', text: 'Cada vídeo responde a una duda concreta de sus pacientes, contada por quien va a hacer el tratamiento.' },
         { title: 'Grabado en su propia clínica', text: 'Recepción, despacho y consulta: el paciente ve el sitio al que va a ir antes de pedir cita.' },

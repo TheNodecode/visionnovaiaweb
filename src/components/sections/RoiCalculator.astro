@@ -5,15 +5,15 @@ import { lostRevenue } from '../../lib/roi';
 
 interface Props { defaultTicket?: number }
 const { defaultTicket } = Astro.props;
-const ticket = Math.min(10000, Math.max(50, defaultTicket ?? 600));
+const ticket = Math.min(10000, Math.max(50, defaultTicket ?? 800));
 const init = { contactos: 80, pctSinAtender: 30, ticket };
 const r = lostRevenue(init);
 const eur = (n: number) => n.toLocaleString('es-ES') + ' €';
 
 const sliders = [
-  { key: 'contactos', label: 'Contactos al mes', min: 10, max: 500, step: 10, value: init.contactos, unit: '' },
+  { key: 'contactos', label: 'Contactos de pacientes al mes', min: 10, max: 500, step: 10, value: init.contactos, unit: '' },
   { key: 'pctSinAtender', label: 'Sin atender a tiempo', min: 0, max: 80, step: 1, value: init.pctSinAtender, unit: ' %' },
-  { key: 'ticket', label: 'Ticket medio', min: 50, max: 10000, step: 50, value: init.ticket, unit: ' €' },
+  { key: 'ticket', label: 'Valor medio de un paciente nuevo', min: 50, max: 10000, step: 50, value: init.ticket, unit: ' €' },
 ];
 const fmtVal = (v: number, unit: string) => v.toLocaleString('es-ES') + unit;
 ---
@@ -23,7 +23,7 @@ const fmtVal = (v: number, unit: string) => v.toLocaleString('es-ES') + unit;
       <div class="lg:col-span-5">
         <div data-reveal><Eyebrow>Calculadora</Eyebrow></div>
         <h2 id="roi-title" data-split class="mt-5 font-display text-[44px] italic leading-[1.02] text-cream text-balance md:text-[68px]">¿Cuánto dinero se te escapa cada mes?</h2>
-        <p class="mt-6 max-w-md text-base leading-relaxed text-muted text-pretty" data-reveal>Mueve los tres valores con los datos de tu negocio. Sin registro y sin enviar nada: el cálculo se hace en tu pantalla.</p>
+        <p class="mt-6 max-w-md text-base leading-relaxed text-muted text-pretty" data-reveal>Mueve los tres valores con los datos de tu clínica. Sin registro y sin enviar nada: el cálculo se hace en tu pantalla.</p>
 
         <div class="mt-10 flex flex-col gap-7" role="group" aria-label="Datos de tu negocio">
           {sliders.map((s) => (

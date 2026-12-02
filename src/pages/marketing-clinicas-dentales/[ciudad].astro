@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/form/LeadForm.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import RealWork from '../../components/sections/RealWork.astro';
+import FirstMonth from '../../components/sections/FirstMonth.astro';
+import Guarantee from '../../components/sections/Guarantee.astro';
+import Faq from '../../components/sections/Faq.astro';
+import AfterBooking from '../../components/sections/AfterBooking.astro';
+import RelatedLinks from '../../components/sections/RelatedLinks.astro';
+import { DENTAL_CITIES, DENTAL_FAQ_COMMON, type DentalCity } from '../../data/dental-cities';
+import { CEM_CLIPS } from '../../data/media';
+import { SITE } from '../../config/site';
+
+export const getStaticPaths = (() => DENTAL_CITIES.map((page) => ({ params: { ciudad: page.slug }, props: { page } }))) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: DentalCity };
+const path = `/marketing-clinicas-dentales/${page.slug}`;
+const title = `Marketing dental en ${page.city} | Visión Nova`;
+const description = `Vídeo en tu clínica, anuncios en Meta y seguimiento de contactos para clínicas dentales de ${page.city}. Pide tu auditoría gratuita.`;
+const faq = [...page.faq, ...DENTAL_FAQ_COMMON];
+const others = DENTAL_CITIES.filter((c) => c.slug !== page.slug);
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service',
+    name: `Marketing para clínicas dentales en ${page.city}`, serviceType: 'Marketing para clínicas dentales',
+    description, url: SITE.url + path, provider: { '@id': SITE.url + '/#org' },
+    areaServed: { '@type': 'City', name: page.city },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Marketing para clínicas dentales', item: SITE.url + '/marketing-clinicas-dentales' },
+      { '@type': 'ListItem', position: 3, name: page.city, item: SITE.url + path },
+    ],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout title={title} description={description} path={path} schema={schema}>
+  <PageHero
+    eyebrow={`Marketing para clínicas dentales en ${page.city}`}
+    title={`Pacientes nuevos para tu clínica dental en ${page.city}.`}
+    titleAccent="Con vídeo, anuncios y seguimiento."
+    lead={`Grabamos a tu equipo en tu clínica, lanzamos anuncios en Meta para ${page.city} y ${page.zone}, y ordenamos la respuesta a cada contacto para que no se enfríe.`}
+    ctaLabel="Pedir auditoría gratuita de mi clínica"
+    bullets={['Auditoría gratuita, sin compromiso', 'Piloto de 30 días', 'Los anuncios los pagas tú, directo a Meta']}
+    visual={{ ...CEM_CLIPS.hueso, label: 'Anuncio en Meta' }}
+  />
+
+  <section class="section-light relative bg-ink py-16 md:py-24" aria-labelledby="local-title">
+    <div class="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <div data-reveal><Eyebrow>{`Clínicas dentales en ${page.city}`}</Eyebrow></div>
+        <h2 id="local-title" class="mt-5 font-display text-[34px] italic leading-[1.06] text-cream text-balance md:text-[50px]">{page.angleTitle}</h2>
+        <p class="mt-6 text-sm text-muted" data-reveal>Pacientes de {page.near.slice(0, -1).join(', ')} y {page.near[page.near.length - 1]} también pueden llegar a tu clínica.</p>
+      </div>
+      <div class="flex flex-col gap-6 lg:col-span-7 lg:pt-3" data-reveal-stagger>
+        {page.paragraphs.map((p) => <p class="text-base leading-relaxed text-cream/80 text-pretty md:text-lg">{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <FirstMonth tone="light" note="Plazos orientativos: el mes empieza cuando fijamos la fecha de rodaje y tenemos acceso a tu cuenta de anuncios." />
+  <RealWork compact titleHtml={`Así trabajamos, <span class="text-gold">en una clínica dental.</span>`} lead="Material real de un trabajo anterior para una clínica dental. Sin cifras que no podamos demostrar." />
+  <Guarantee />
+  <Faq title={`Dudas de clínicas dentales de ${page.city}`} items={faq} />
+  <RelatedLinks
+    eyebrow="Más ciudades"
+    title="Marketing para clínicas dentales en Cataluña"
+    items={[{ href: '/marketing-clinicas-dentales', label: 'Todas las ciudades', kind: 'Clínicas dentales' }, ...others.slice(0, 5).map((c) => ({ href: `/marketing-clinicas-dentales/${c.slug}`, label: c.city, kind: 'Clínicas dentales' })), { href: '/sectores/clinicas-dentales', label: 'Clínicas dentales: cómo trabajamos', kind: 'Sector' }]}
+  />
+  <AfterBooking />
+  <LeadForm id="formulario" variant="compact" heading={`¿Tu clínica está en ${page.city}? Pide tu auditoría`} lead="Unas preguntas rápidas. Te preparamos una auditoría gratuita de tu clínica, sin compromiso." />
+</BaseLayout>

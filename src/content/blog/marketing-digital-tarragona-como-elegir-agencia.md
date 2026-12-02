@@ -33,7 +33,7 @@ El Camp de Tarragona y la costa mezclan clientela de toda la vida con residentes
 
 ## Agencia local o agencia a distancia
 
-Una agencia de tu ciudad puede conocer mejor el mercado y verse en persona con más facilidad. Una agencia a distancia puede aportar un equipo más especializado y un sistema ya montado. Lo importante es que el trabajo presencial, como la grabación, se planifique bien y que el resto se coordine con claridad. Nosotros trabajamos desde Girona y vamos a grabar a tu negocio; el resto se hace a distancia.
+Una agencia de tu ciudad puede conocer mejor el mercado y verse en persona con más facilidad. Una agencia a distancia puede aportar un equipo más especializado y un sistema ya montado. Lo importante es que el trabajo presencial, como la grabación, se planifique bien y que el resto se coordine con claridad. Nosotros trabajamos desde El Vendrell y vamos a grabar a tu negocio; el resto se hace a distancia.
 
 ## Errores frecuentes
 

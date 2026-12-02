@@ -1,5 +1,5 @@
 ---
-// «Trabajo real»: lo que hacemos ahora mismo para un cliente actual (CEM Valderas, clínica dental).
+// «Trabajo real»: lo que hacemos para una clínica dental (caso anterior) (clínica dental).
 // Se enseñan sus anuncios y los vídeos del doctor tal y como salen en Instagram, más el detrás de cámaras.
 // Regla: ninguna cifra ni resultado del cliente; los precios de sus creatividades son de la clínica.
 // Móvil: cabecera → carril de piezas con snap → pasos y CTA. Escritorio: texto a la izquierda, tablero a la derecha.
@@ -30,8 +30,8 @@ const DEFAULT_STEPS: Step[] = [
 const {
   id = 'trabajo-real',
   tone = 'light',
-  titleHtml = 'Esto es lo que hacemos, ahora mismo, <span class="text-gold">para una clínica dental.</span>',
-  lead = 'No es una maqueta ni material de stock: son los vídeos, los anuncios y la clínica de un cliente actual.',
+  titleHtml = 'Esto es lo que hacemos, <span class="text-gold">para una clínica dental.</span>',
+  lead = 'Caso anterior, clínica dental, de septiembre a octubre: 135 contactos (formularios de Meta) con 2.476 € de inversión en anuncios, a 18,34 € de media. Son contactos, no citas ni pacientes. Datos del Administrador de anuncios de Meta.',
   steps = DEFAULT_STEPS,
   compact = false,
   cta = 'Quiero esto en mi negocio',
@@ -52,18 +52,18 @@ const pieces = compact ? all.slice(0, 3) : all;
 <section id={id} class:list={['rw relative overflow-hidden bg-ink py-16 md:py-24', tone === 'light' && 'section-light', compact && 'rw-compact']} aria-labelledby={`${id}-title`}>
   <div class="container-x rw-grid">
     <div class="rw-head flex flex-col gap-4" data-reveal>
-      <Eyebrow>Trabajo real · Cliente actual</Eyebrow>
+      <Eyebrow>Trabajo real · Caso anterior</Eyebrow>
       <h2 id={`${id}-title`} class="font-display text-[clamp(2.25rem,5vw,3.4rem)] italic leading-[1.03] text-cream text-balance" set:html={titleHtml} />
       <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-cream">
         <span class="inline-flex h-7 items-center gap-2 rounded-full border border-white/10 bg-surface px-3 font-medium">
           <span class="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>{CLIENT.name}
         </span>
-        <span class="text-muted">{CLIENT.sector} · @{CLIENT.instagram}</span>
+        <span class="text-muted">{CLIENT.sector}</span>
       </p>
       <p class="max-w-xl text-base leading-relaxed text-muted text-pretty md:text-[17px]">{lead}</p>
     </div>
 
-    <figure class="rw-media" aria-label={`Anuncios y vídeos reales de ${CLIENT.name}`}>
+    <figure class="rw-media" aria-label={`Anuncios y vídeos reales de un caso anterior`}>
       <ul class="rw-board">
         {pieces.map((p, i) => (
           <li class={`rw-piece rw-piece-${i}`} data-parallax={compact ? undefined : ['0.06', '-0.04', '0.1', '-0.06', '0.04'][i]}>
@@ -100,7 +100,7 @@ const pieces = compact ? all.slice(0, 3) : all;
             {cta}
             <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
           </Button>
-          <span class="text-center text-[13px] text-muted sm:text-left">Llamada de 20 minutos · sin compromiso</span>
+          <span class="text-center text-[13px] text-muted sm:text-left">Auditoría gratuita · sin compromiso</span>
         </div>
       )}
       <p class="text-[12.5px] leading-relaxed text-muted text-pretty lg:max-w-sm lg:text-right">Los precios que ves en sus anuncios son de la clínica. Por respeto a nuestros clientes, no publicamos sus datos.</p>

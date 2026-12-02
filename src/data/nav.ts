@@ -46,7 +46,7 @@ export const NAV = {
 
 export const FOOTER_LINKS = {
   services: SERVICES_NAV,
-  sectors: SECTORS_NAV,
+  sectors: [...SECTORS_NAV, { href: '/marketing-clinicas-dentales', label: 'Dentales por ciudad' }],
   cities: CITIES_NAV,
   company: COMPANY_NAV,
   legal: LEGAL_NAV,

@@ -59,7 +59,7 @@ export const SERVICE_SALES: ServiceSalesMap = {
     },
     realWork: {
       titleHtml: 'Lo que sale de esas jornadas, <span class="text-gold">en un cliente real.</span>',
-      lead: 'Estos vídeos los grabamos en la clínica de CEM Valderas, cliente actual: el doctor a cámara, su consulta de fondo y subtítulos para verlos sin sonido.',
+      lead: 'Estos vídeos los grabamos en una clínica dental (caso anterior): el doctor a cámara, su consulta de fondo y subtítulos para verlos sin sonido.',
       steps: [
         { title: 'Un guion por cada duda', text: 'Antes de ir escribimos qué va a contar en cada vídeo, a partir de las dudas más habituales de sus pacientes.' },
         { title: 'Recepción, despacho y consulta', text: 'Grabamos al doctor en recepción, en su despacho y en consulta, para que cada pieza tenga planos distintos.' },
@@ -129,8 +129,8 @@ export const SERVICE_SALES: ServiceSalesMap = {
       omit: 'redes',
     },
     adAnatomy: {
-      titleHtml: 'Anuncios de un cliente actual, <span class="text-gold">y por qué están hechos así.</span>',
-      lead: 'Llevamos los anuncios de CEM Valderas, una clínica dental que es cliente actual. Estas son sus creatividades tal y como las ve un paciente en Instagram.',
+      titleHtml: 'Anuncios de un caso anterior, <span class="text-gold">y por qué están hechos así.</span>',
+      lead: 'Llevamos los anuncios de una clínica dental (caso anterior). Estas son sus creatividades tal y como las ve un paciente en Instagram.',
       notes: [
         { title: 'El gancho en la primera línea', text: 'Lo primero que se lee es lo que el paciente quiere conseguir, no el nombre de la clínica.' },
         { title: 'Una cara conocida', text: 'El doctor habla a cámara en su propia consulta: quien ve el anuncio ya sabe quién le va a atender.' },

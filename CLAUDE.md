@@ -12,7 +12,7 @@ Propietario: Stiven González. Habla en español de España, estilo directo, y p
 - Ninguna cifra, cliente, caso, testimonio ni resultado inventado; toda cifra con fuente oficial y fecha.
 - No prometer clientes, citas, ventas, posiciones ni citas en ChatGPT/Perplexity/Gemini.
 - Solo funciones reales de NØVA (lista en `docs/contexto/vision-nova-seo-2026-11-05.md`). NØVA no es historia clínica ni ERP.
-- Caso real: CEM Valderas (clínica dental). Sin pacientes ni cifras en la web; la clínica debe autorizar cada pieza.
+- CEM Valderas ya NO es cliente: no nombrarlo ni decir «cliente actual». El material anterior se presenta como «caso anterior», sin cifras y sin nombre. Primer paso comercial: auditoría gratuita (no llamada de 20 min). Base real: El Vendrell. Sin precios publicados.
 - Una intención de búsqueda = una página. No cambiar URLs con impresiones.
 
 ## Stack y comandos

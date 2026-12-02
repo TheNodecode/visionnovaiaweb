@@ -9,7 +9,19 @@ export const GUARANTEE_FAQ: FaqItem = {
 export const HOME_FAQ: FaqItem[] = [
   {
     q: '¿Qué hacéis exactamente?',
-    a: 'Montamos el sistema completo para que te lleguen clientes: grabamos el contenido de tu negocio, lo publicamos en tus redes, lanzamos campañas de Meta Ads con esos mismos vídeos y conectamos un WhatsApp y un agente de voz con IA que atienden y filtran cada contacto. Tú ves todo en NØVA y tu equipo solo habla con quien está listo para comprar.',
+    a: 'Trabajamos la captación de pacientes de tu clínica de principio a fin: grabamos a tu doctor y a tu equipo, lanzamos anuncios en Meta con esos vídeos y respondemos rápido a cada persona que escribe. Cada mes recibes un informe claro con contactos, coste por contacto y citas.',
+  },
+  {
+    q: 'Ya tengo agencia, ¿para qué os necesito?',
+    a: 'Quizá no nos necesites. Pide la auditoría gratuita y compara: te enseñamos cómo os encuentra hoy un paciente, qué anuncios y contenido tenéis y por dónde se os escapan contactos. Si tu agencia ya lo hace bien, te lo decimos.',
+  },
+  {
+    q: 'Ya hago publicidad, ¿qué cambia?',
+    a: 'A veces el cuello de botella no es traer contactos, sino lo que pasa después: que se atiendan y se sigan rápido. La auditoría lo revisa en tu clínica, sin juzgar a nadie.',
+  },
+  {
+    q: 'No tengo tiempo para grabar.',
+    a: 'Te pedimos una jornada con tu equipo. Llevamos los guiones escritos, dirigimos cada toma y no paramos tu agenda más de lo necesario.',
   },
   {
     q: '¿Venís de verdad a grabar a mi negocio? ¿Y si estoy fuera de Madrid o Barcelona?',

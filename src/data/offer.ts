@@ -7,8 +7,8 @@ import type { IconName } from '../components/ui/icon-names';
 /** Nota de resultados: no se garantizan clientes, citas ni resultados publicitarios. */
 export const RESULTS_NOTE = 'No garantizamos clientes, citas ni resultados de los anuncios: dependen de tu negocio, tu oferta y tu inversión. Lo que montamos y medimos contigo cada mes es la cadena completa: grabación, anuncios, respuesta rápida y CRM.';
 /** Texto exacto de la escasez real. */
-export const SCARCITY_TEXT = 'Solo incorporamos 3 negocios nuevos al mes, porque cada implantación la montamos a mano.';
-export const PRICE_NOTE = 'Precio: propuesta a medida tras una llamada de 20 minutos.';
+export const SCARCITY_TEXT = 'Empezamos pocos pilotos a la vez, porque cada rodaje y cada campaña se montan a mano. Si ahora mismo no tenemos hueco, te lo decimos antes de empezar.';
+export const PRICE_NOTE = 'Precio: propuesta a medida tras tu auditoría gratuita.';
 
 export type OfferId = 'grabacion' | 'redes' | 'ads' | 'whatsapp' | 'voz' | 'crm' | 'web' | 'informe' | 'aviso';
 
@@ -151,7 +151,7 @@ export const OBJECTIONS: Objection[] = [
   {
     q: '¿Por qué no me dais precio en la web?',
     short: 'Porque no vendemos un paquete de estantería.',
-    a: 'No cuesta lo mismo grabar una clínica que una inmobiliaria con tres oficinas, ni captar en un barrio que en una provincia entera. Por eso no ponemos una tarifa de catálogo: en 20 minutos vemos tu caso y después te enviamos una propuesta cerrada, con el precio por escrito.',
+    a: 'No cuesta lo mismo grabar una clínica que una inmobiliaria con tres oficinas, ni captar en un barrio que en una provincia entera. Por eso no ponemos una tarifa de catálogo: con la auditoría gratuita vemos tu caso y después te enviamos una propuesta cerrada, con el precio por escrito.',
   },
 ];
 
@@ -159,7 +159,7 @@ export interface Step { title: string; text: string }
 
 export const AFTER_BOOKING: Step[] = [
   {
-    title: 'Llamada de 20 minutos',
+    title: 'Auditoría gratuita de tu negocio',
     text: 'Vemos tu negocio, cómo te llegan hoy los clientes y dónde se pierden. Si no encajamos, te lo decimos en la misma llamada.',
   },
   {

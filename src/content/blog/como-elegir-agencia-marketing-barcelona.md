@@ -34,7 +34,7 @@ Una agencia grande puede tener más estructura. Una pequeña suele ofrecer trato
 
 Pasa las propuestas a una tabla con los mismos conceptos y marca qué incluye cada una. Si dos cosas parecen iguales, pregunta qué diferencia hay. La que sepa responder con claridad suele ser la más fiable. Si necesitas más ayuda con los precios, lee [cuánto cuesta una agencia de marketing digital](/blog/cuanto-cuesta-una-agencia-de-marketing-digital).
 
-## Cómo trabajamos desde Girona para Barcelona
+## Cómo trabajamos desde El Vendrell para Barcelona
 
 Estamos a un trayecto de Barcelona. Vamos a grabar a tu negocio, llevamos tus redes y tus anuncios, y dejamos un sistema que atiende y filtra los contactos. Puedes ver cómo trabajamos en la página de [agencia de marketing en Barcelona](/agencia-marketing-barcelona).
 

@@ -1,5 +1,5 @@
 ---
-// Galería del caso real (CEM Valderas, clínica dental): creatividades gráficas, carruseles educativos y fotos de la clínica.
+// Galería del caso real (clínica dental): creatividades gráficas, carruseles educativos y fotos de la clínica.
 // Reglas: sin pacientes, sin cifras ni resultados. Las ofertas y los textos de las creatividades son de la clínica.
 // Móvil: carril horizontal con snap para las creatividades y mosaico 2×2 para la clínica. Escritorio: fila de cinco y mosaico de cuatro.
 import Eyebrow from '../ui/Eyebrow.astro';
@@ -10,13 +10,13 @@ const {
   id = 'galeria-caso',
   tone = 'dark',
   titleHtml = 'Anuncios, carruseles y <span class="text-gold">la clínica donde grabamos.</span>',
-  lead = 'Más material real del caso CEM Valderas. Los textos y las ofertas de cada pieza son de la clínica; así se ve el contenido cuando sale publicado y la clínica donde se graba.',
+  lead = 'Más material real de un trabajo anterior. Los textos y las ofertas de cada pieza son de la clínica; así se ve el contenido cuando sale publicado y la clínica donde se graba.',
 } = Astro.props;
 ---
 <section id={id} class:list={['pg relative overflow-hidden bg-ink py-16 md:py-24', tone === 'light' && 'section-light']} aria-labelledby={`${id}-title`}>
   <div class="container-x">
     <div class="flex max-w-3xl flex-col gap-4" data-reveal>
-      <Eyebrow>Más del trabajo real · {CLIENT.name}</Eyebrow>
+      <Eyebrow>Más del trabajo real · caso anterior</Eyebrow>
       <h2 id={`${id}-title`} class="font-display text-[clamp(2.25rem,5vw,3.6rem)] italic leading-[1.03] text-cream text-balance" set:html={titleHtml} />
       <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty md:text-[17px]">{lead}</p>
     </div>

@@ -2,7 +2,7 @@
 // `node scripts/brand-assets.mjs`; cuando lleguen vídeos reales, solo hay que tocar este archivo.
 
 /** Cliente actual real. No se publica ningún resultado ni cifra suya. */
-export const CLIENT = { name: 'CEM Valderas', sector: 'Clínica dental', instagram: 'cemvalderas.clinica' } as const;
+export const CLIENT = { name: 'Caso anterior', sector: 'Clínica dental' } as const;
 
 export interface Picture { src: string; alt: string; width: number; height: number }
 /** `src` es el cartel (WebP); si hay `video`, el cartel se muestra hasta que el clip entra en pantalla. */
@@ -21,31 +21,31 @@ const clip = (id: string, label: string, alt: string): ClientPiece => ({
   src: `/img/cem/cem-${id}.webp`, video: `/video/cem/cem-${id}.mp4`, width: 540, height: 960, label, alt,
 });
 
-/** Clips reales de CEM Valderas (12 s, 540×960, sin audio). Selección sin pacientes: solo el equipo y la clínica. */
+/** Clips reales de una clínica dental (12 s, 540×960, sin audio). Selección sin pacientes: solo el equipo y la clínica. */
 export const CEM_CLIPS = {
-  premium: clip('premium', 'Anuncio: «Esta clínica no es para todos»', 'Anuncio en vídeo de CEM Valderas: el doctor, con el rótulo de la clínica a su espalda, explica cómo trabajan, con subtítulos'),
-  despacho: clip('despacho', 'El doctor da la cara', 'El doctor de CEM Valderas habla a cámara desde su despacho, con subtítulos'),
-  emocional: clip('emocional', 'Explicado desde su consulta', 'El doctor de CEM Valderas habla a cámara sentado en el gabinete, con subtítulos'),
-  hueso: clip('hueso', 'Motion graphics para anuncios', 'Pieza animada de CEM Valderas: «cuando falta un diente, los demás se mueven», con el doctor y rótulos animados'),
-  escaner: clip('escaner', 'Rótulos animados sobre el escáner 3D', 'Pieza de CEM Valderas con el doctor y animaciones sobre el escáner 3D'),
-  padres: clip('padres', 'Ortodoncia infantil, explicada', 'Pieza de CEM Valderas con la doctora y rótulos animados sobre lo que ven los padres antes de empezar una ortodoncia'),
+  premium: clip('premium', 'Anuncio: «Esta clínica no es para todos»', 'Anuncio en vídeo de una clínica dental: el doctor, con el rótulo de la clínica a su espalda, explica cómo trabajan, con subtítulos'),
+  despacho: clip('despacho', 'El doctor da la cara', 'El doctor de una clínica dental habla a cámara desde su despacho, con subtítulos'),
+  emocional: clip('emocional', 'Explicado desde su consulta', 'El doctor de una clínica dental habla a cámara sentado en el gabinete, con subtítulos'),
+  hueso: clip('hueso', 'Motion graphics para anuncios', 'Pieza animada de una clínica dental: «cuando falta un diente, los demás se mueven», con el doctor y rótulos animados'),
+  escaner: clip('escaner', 'Rótulos animados sobre el escáner 3D', 'Pieza de una clínica dental con el doctor y animaciones sobre el escáner 3D'),
+  padres: clip('padres', 'Ortodoncia infantil, explicada', 'Pieza de una clínica dental con la doctora y rótulos animados sobre lo que ven los padres antes de empezar una ortodoncia'),
 } as const;
 
-/** Creatividades gráficas reales de CEM Valderas (anuncios y carruseles). Las ofertas y los textos son de la clínica. */
+/** Creatividades gráficas reales de una clínica dental (anuncios y carruseles). Las ofertas y los textos son de la clínica. */
 export const CEM_ADS: ClientPiece[] = [
-  { src: '/img/cem/ad-honesto.webp', width: 800, height: 1055, label: 'Anuncio · «Esto no es lo más barato. Es lo más honesto»', alt: 'Creatividad de CEM Valderas: un doctor trabaja con lupas y el titular «Esto no es lo más barato. Es lo más honesto»' },
-  { src: '/img/cem/ad-sonreir.webp', width: 800, height: 800, label: 'Anuncio · «¿Cuántas fotos tienes donde sonríes de verdad?»', alt: 'Creatividad de CEM Valderas con una mujer sonriendo y el titular «¿Cuántas fotos tienes donde sonríes de verdad?»' },
-  { src: '/img/cem/ad-miedo.webp', width: 800, height: 800, label: 'Anuncio · «¿Cuánto llevas sin sonreír de verdad?»', alt: 'Creatividad de CEM Valderas con una mujer sonriendo y el titular «¿Cuánto llevas sin sonreír de verdad?»' },
-  { src: '/img/cem/carrusel-mitos.webp', width: 800, height: 1000, label: 'Carrusel educativo · «Falso o correcto»', alt: 'Portada de un carrusel de CEM Valderas: «Falso o correcto: 6 cosas que crees saber de tus dientes»' },
-  { src: '/img/cem/carrusel-chatgpt.webp', width: 800, height: 1000, label: 'Carrusel educativo · «Que te lo mire un dentista»', alt: 'Portada de un carrusel de CEM Valderas: «Pregunta a ChatGPT qué tienes en la boca. Que te lo mire un dentista»' },
+  { src: '/img/cem/ad-honesto.webp', width: 800, height: 1055, label: 'Anuncio · «Esto no es lo más barato. Es lo más honesto»', alt: 'Creatividad de una clínica dental: un doctor trabaja con lupas y el titular «Esto no es lo más barato. Es lo más honesto»' },
+  { src: '/img/cem/ad-sonreir.webp', width: 800, height: 800, label: 'Anuncio · «¿Cuántas fotos tienes donde sonríes de verdad?»', alt: 'Creatividad de una clínica dental con una mujer sonriendo y el titular «¿Cuántas fotos tienes donde sonríes de verdad?»' },
+  { src: '/img/cem/ad-miedo.webp', width: 800, height: 800, label: 'Anuncio · «¿Cuánto llevas sin sonreír de verdad?»', alt: 'Creatividad de una clínica dental con una mujer sonriendo y el titular «¿Cuánto llevas sin sonreír de verdad?»' },
+  { src: '/img/cem/carrusel-mitos.webp', width: 800, height: 1000, label: 'Carrusel educativo · «Falso o correcto»', alt: 'Portada de un carrusel de una clínica dental: «Falso o correcto: 6 cosas que crees saber de tus dientes»' },
+  { src: '/img/cem/carrusel-chatgpt.webp', width: 800, height: 1000, label: 'Carrusel educativo · «Que te lo mire un dentista»', alt: 'Portada de un carrusel de una clínica dental: «Pregunta a ChatGPT qué tienes en la boca. Que te lo mire un dentista»' },
 ];
 
 /** Fotos reales de la clínica (sin personas): dónde grabamos. */
 export const CEM_CLINIC: ClientPiece[] = [
-  { src: '/img/cem/clinica-recepcion.webp', width: 900, height: 1200, label: 'Recepción', alt: 'Recepción de la clínica CEM Valderas, con el mostrador blanco y el rótulo en la pared' },
-  { src: '/img/cem/clinica-sala-estar.webp', width: 900, height: 1200, label: 'Sala de estar', alt: 'Sala de estar de CEM Valderas con sofás de bouclé, luz cálida y una planta' },
-  { src: '/img/cem/clinica-gabinete.webp', width: 1100, height: 728, label: 'Gabinete', alt: 'Gabinete de CEM Valderas con el sillón azul y el equipo, con mucha luz natural' },
-  { src: '/img/cem/clinica-sala-espera.webp', width: 900, height: 1592, label: 'Sala de espera', alt: 'Sala de espera de CEM Valderas con sillas grises y el logotipo de la clínica en la pared' },
+  { src: '/img/cem/clinica-recepcion.webp', width: 900, height: 1200, label: 'Recepción', alt: 'Recepción de una clínica dental, con el mostrador blanco y el rótulo en la pared' },
+  { src: '/img/cem/clinica-sala-estar.webp', width: 900, height: 1200, label: 'Sala de estar', alt: 'Sala de estar de una clínica dental con sofás de bouclé, luz cálida y una planta' },
+  { src: '/img/cem/clinica-gabinete.webp', width: 1100, height: 728, label: 'Gabinete', alt: 'Gabinete de una clínica dental con el sillón azul y el equipo, con mucha luz natural' },
+  { src: '/img/cem/clinica-sala-espera.webp', width: 900, height: 1592, label: 'Sala de espera', alt: 'Sala de espera de una clínica dental con sillas grises y el logotipo de la clínica en la pared' },
 ];
 
 /** Anuncios en vídeo. */
@@ -85,7 +85,7 @@ export const AUDIO_DEMOS: AudioDemo[] = [
   { src: '/audio/demo-pizza.mp3', label: 'Pizzería', sector: 'restauracion' },
 ];
 
-/** Composición de móviles del hero: material real de CEM Valderas y el detrás de cámaras. */
+/** Composición de móviles del hero: material real de una clínica dental y el detrás de cámaras. */
 export const HERO_PHONES: ClientPiece[] = [
   { ...CEM_CLIPS.hueso, label: 'Anuncio en Meta' },
   BTS_PHOTO_SMALL,

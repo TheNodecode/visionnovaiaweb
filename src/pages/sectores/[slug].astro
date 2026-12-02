@@ -92,7 +92,7 @@ const related = [
   {/* Cada sector compone su propia secuencia (sales.order en sector-sales.ts), alternando hojas claras y oscuras;
        objeciones y FAQ forman siempre una sola hoja clara al final. */}
   <PageHero eyebrow={page.hero.eyebrow} title={page.hero.title} titleAccent={page.hero.titleAccent} lead={page.hero.lead} bullets={page.hero.bullets}
-    visual={page.slug === 'clinicas-dentales' ? { ...CEM_CLIPS.hueso, label: 'Anuncio real de CEM Valderas, cliente actual' } : undefined} />
+    visual={page.slug === 'clinicas-dentales' ? { ...CEM_CLIPS.hueso, label: 'Anuncio real de una clínica dental, caso anterior' } : undefined} />
 
   {sales.order.map((block) => (
     <>
@@ -130,6 +130,6 @@ const related = [
     id="formulario"
     variant="compact"
     heading={`¿Tienes una ${page.business}? Mira si encaja`}
-    lead="Unas preguntas rápidas. Si encajamos, eliges hueco para una llamada de 20 minutos."
+    lead="Unas preguntas rápidas. Si encajamos, te preparamos una auditoría gratuita de tu negocio."
   />
 </BaseLayout>

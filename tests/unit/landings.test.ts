@@ -46,7 +46,7 @@ describe('landings de servicio y ciudad', () => {
   });
   it('cada ciudad cuenta el viaje en la semana 2', () => {
     for (const c of CITIES) {
-      expect(c.sales.week2.text, c.slug).toMatch(/Girona|viaje|antelación/);
+      expect(c.sales.week2.text, c.slug).toMatch(/El Vendrell|viaje|antelación/);
       expect(c.sales.note, c.slug).toMatch(/^Plazos orientativos/);
     }
   });
@@ -60,10 +60,9 @@ describe('honestidad del copy de las landings', () => {
     expect(all).not.toMatch(/\berror\b/i);
     expect(all).not.toMatch(/Meta (Tech )?(Provider|Partner)/i);
   });
-  it('sin cifras ni resultados atribuidos a CEM Valderas', () => {
-    const cem = all.match(/[^"]*CEM Valderas[^"]*/g) ?? [];
-    expect(cem.length).toBeGreaterThan(0);
-    for (const s of cem) expect(s).not.toMatch(/\d+\s?%|\+\s?\d|pacientes nuevos|resultad|más citas|el doble|x\s?2/i);
+  it('sin nombrar clientes concretos ni llamar «cliente actual» a un caso anterior', () => {
+    expect(all).not.toMatch(/Valderas/i);
+    expect(all).not.toMatch(/cliente actual/i);
   });
 });
 

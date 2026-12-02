@@ -17,10 +17,10 @@ const org = {
   name: SITE.name, url: SITE.url, email: SITE.email, telephone: SITE.phoneE164,
   logo: SITE.url + '/brand/logo-icon.webp', image: SITE.url + '/brand/og-default.jpg',
   founder: { '@type': 'Person', name: SITE.founder },
-  address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, addressLocality: SITE.address.city, postalCode: SITE.address.postalCode, addressCountry: SITE.address.country },
+  address: { '@type': 'PostalAddress', addressLocality: SITE.address.city, postalCode: SITE.address.postalCode, addressCountry: SITE.address.country },
   areaServed: [
     { '@type': 'Country', name: 'España' },
-    ...['Barcelona', 'El Vendrell', 'Tarragona', 'Girona'].map((name) => ({ '@type': 'City', name })),
+    ...['Barcelona', 'El Vendrell', 'Tarragona', 'Baix Penedès'].map((name) => ({ '@type': 'City', name })),
   ],
   contactPoint: [{ '@type': 'ContactPoint', telephone: SITE.phoneE164, contactType: 'customer service', areaServed: 'ES', availableLanguage: ['es'] }],
   sameAs: [SITE.whatsapp],

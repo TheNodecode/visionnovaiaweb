@@ -1,5 +1,5 @@
 ---
-// Anuncios reales de un cliente actual (CEM Valderas) y, al lado, por qué están montados así.
+// Anuncios reales de un caso anterior (una clínica dental) y, al lado, por qué están montados así.
 // Sin cifras ni resultados del cliente; los precios de sus creatividades son de la clínica.
 import Eyebrow from '../ui/Eyebrow.astro';
 import Button from '../ui/Button.astro';
@@ -14,7 +14,7 @@ interface Props {
   lead: string;
   tone?: 'dark' | 'light';
 }
-const { id = 'anuncios-reales', notes, eyebrow = 'Anuncios reales · Cliente actual', titleHtml, lead, tone = 'light' } = Astro.props;
+const { id = 'anuncios-reales', notes, eyebrow = 'Anuncios reales · Caso anterior', titleHtml, lead, tone = 'light' } = Astro.props;
 const pieces = [CLIENT_ADS[0], CLIENT_REELS[0], CLIENT_ADS[1]];
 ---
 <section id={id} class:list={['an relative overflow-hidden bg-ink py-16 md:py-24', tone === 'light' && 'section-light']} aria-labelledby={`${id}-title`}>
@@ -26,7 +26,7 @@ const pieces = [CLIENT_ADS[0], CLIENT_REELS[0], CLIENT_ADS[1]];
         <span class="inline-flex h-7 items-center gap-2 rounded-full border border-white/10 bg-surface px-3 font-medium">
           <span class="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>{CLIENT.name}
         </span>
-        <span class="text-muted">{CLIENT.sector} · @{CLIENT.instagram}</span>
+        <span class="text-muted">{CLIENT.sector}</span>
       </p>
       <p class="max-w-xl text-base leading-relaxed text-muted text-pretty md:text-[17px]">{lead}</p>
       <ol class="mt-2 flex flex-col">
@@ -45,11 +45,11 @@ const pieces = [CLIENT_ADS[0], CLIENT_REELS[0], CLIENT_ADS[1]];
           Quiero anuncios así
           <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </Button>
-        <span class="text-center text-[13px] text-muted sm:text-left">Llamada de 20 minutos · sin compromiso</span>
+        <span class="text-center text-[13px] text-muted sm:text-left">Auditoría gratuita · sin compromiso</span>
       </div>
     </div>
 
-    <figure class="m-0 lg:col-span-6" aria-label={`Anuncios y vídeos reales de ${CLIENT.name}`}>
+    <figure class="m-0 lg:col-span-6" aria-label={`Anuncios y vídeos reales de un caso anterior`}>
       <ul class="an-board">
         {pieces.map((p, i) => (
           <li class={`an-piece an-piece-${i}`}>

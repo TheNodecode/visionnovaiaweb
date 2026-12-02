@@ -37,7 +37,7 @@ describe('copy de la oferta', () => {
   it('sin garantía de resultados y con la escasez exacta', () => {
     expect(RESULTS_NOTE).toContain('No garantizamos clientes, citas ni resultados');
     expect(JSON.stringify({ OFFER_ITEMS, FIRST_MONTH, OBJECTIONS, AFTER_BOOKING })).not.toMatch(/15 clientes filtrados|segundo mes va por nuestra cuenta|garantía de/i);
-    expect(SCARCITY_TEXT).toBe('Solo incorporamos 3 negocios nuevos al mes, porque cada implantación la montamos a mano.');
+    expect(SCARCITY_TEXT).toBe('Empezamos pocos pilotos a la vez, porque cada rodaje y cada campaña se montan a mano. Si ahora mismo no tenemos hueco, te lo decimos antes de empezar.');
     expect(OBJECTIONS.find((o) => o.q.includes('no funciona'))?.a).toContain(RESULTS_NOTE);
   });
   it('sin precios, sin «bono» y sin «error»', () => {

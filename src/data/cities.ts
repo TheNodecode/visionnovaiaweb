@@ -15,7 +15,7 @@ export type CityPage = {
   localAngle: { title: string; paragraphs: string[] }; // 2–3 párrafos genuinamente locales
   sectorsHighlight: string[]; // slugs de sectores con peso en esa ciudad
   faq: { q: string; a: string }[]; // 4–5, específicas de la ciudad
-  /** La oferta y el primer mes vistos desde esa ciudad (el rodaje implica viajar desde Girona). */
+  /** La oferta y el primer mes vistos desde esa ciudad (el rodaje implica viajar desde El Vendrell). */
     sales: {
       offerTitleHtml: string;
       offerLead: string;
@@ -55,14 +55,14 @@ export type CityPage = {
       offerLead: 'Lo mismo que montamos en cualquier ciudad, ajustado a cómo se compite en Madrid: rodaje en tu negocio, anuncios por barrio y una IA que contesta antes de que el cliente pruebe con el de la calle de al lado.',
       grabacion: 'Viajamos a tu negocio en Madrid una vez al mes y grabamos en un solo día, con los guiones escritos y el plan de rodaje cerrado contigo.',
       ads: 'Campañas limitadas a los barrios y radios de donde de verdad salen tus clientes, en lugar de a toda la Comunidad.',
-      week2: { title: 'Viajamos a Madrid a grabar', text: 'Organizamos el viaje desde Girona con antelación y elegimos contigo el día de menos movimiento. Grabamos en tu local y dirigimos cada toma.' },
+      week2: { title: 'Viajamos a Madrid a grabar', text: 'Organizamos el viaje desde El Vendrell con antelación y elegimos contigo el día de menos movimiento. Grabamos en tu local y dirigimos cada toma.' },
       note: 'Plazos orientativos: dependen de la fecha que cerremos para viajar a Madrid y de la revisión de los anuncios por parte de Meta.',
       proofTitleHtml: 'El mismo trabajo, <span class="text-gold">en tu negocio de Madrid.</span>',
-      proofLead: 'Son anuncios y vídeos reales de CEM Valderas, clínica dental y cliente actual. Es el tipo de material que grabaríamos en tu local madrileño.',
+      proofLead: 'Son anuncios y vídeos reales de una clínica dental (caso anterior). Es el tipo de material que grabaríamos en tu local madrileño.',
     },
     sectorsHighlight: ['clinicas-dentales', 'medicina-estetica', 'inmobiliarias'],
     faq: [
-      { q: '¿Tenéis oficina en Madrid?', a: 'No. Trabajamos desde Girona y viajamos a Madrid para rodar. Campañas, IA y CRM se gestionan en remoto, y el seguimiento contigo lo hacemos por videollamada.' },
+      { q: '¿Tenéis oficina en Madrid?', a: 'No. Trabajamos desde El Vendrell y viajamos a Madrid para rodar. Campañas, IA y CRM se gestionan en remoto, y el seguimiento contigo lo hacemos por videollamada.' },
       { q: '¿Podéis anunciar solo en mi barrio o en mi zona de Madrid?', a: 'Sí. Ajustamos el área de los anuncios a un radio alrededor de tu negocio o a zonas concretas, para no pagar por contactos de puntas opuestas de la Comunidad que difícilmente se acercarán.' },
       { q: 'En Madrid hay muchísima competencia en mi sector. ¿Merece la pena?', a: 'Precisamente ahí es donde más se nota. Cuando todos anuncian lo mismo, gana quien muestra a su equipo real y quien responde primero. Las dos cosas son el centro de nuestro sistema.' },
       { q: '¿Cada cuánto venís a grabar a Madrid?', a: 'Una vez al mes. Elegimos juntos un día de menos movimiento en tu negocio para que el rodaje no choque con tus horas punta.' },
@@ -79,30 +79,30 @@ export type CityPage = {
       title: 'Marketing en Barcelona con contenido',
       titleAccent: 'que tu clientela reconoce como suyo.',
       lead: 'Barcelona mezcla vecinos de toda la vida, gente llegada de fuera y un público que decide mirando Instagram. Grabamos en tu negocio contenido pensado para esa mezcla, lo movemos con anuncios en Meta y la IA atiende a tus contactos al momento, de día o de noche.',
-      bullets: ['Rodaje con agenda flexible desde Girona', 'Vídeos con tu equipo y tu local reales', 'Filtro con IA antes de cada llamada'],
+      bullets: ['Rodaje con agenda flexible desde El Vendrell', 'Vídeos con tu equipo y tu local reales', 'Filtro con IA antes de cada llamada'],
     },
     localAngle: {
       title: 'Por qué Barcelona pide un enfoque propio',
       paragraphs: [
         'En Barcelona conviven clientes que prefieren que les hables en catalán, otros que buscan en castellano y una parte importante que viene de fuera. Antes de grabar decidimos contigo a quién va dirigido cada vídeo y en qué idioma conviene hablarle.',
         'La ciudad tiene una oferta muy densa de clínicas, estética e inmobiliarias, con muchos negocios compartiendo calle y pantalla. Lo que te diferencia no es un anuncio más bonito, sino enseñar quién eres de verdad y contestar en minutos cuando otros tardan un día.',
-        'Al estar en Girona, Barcelona nos queda a un paso. Si un mes tu negocio tiene una novedad, una apertura o un cambio de última hora, es más fácil encontrar hueco para grabarlo sin esperar al siguiente rodaje.',
+        'Al estar en El Vendrell, Barcelona nos queda a un paso. Si un mes tu negocio tiene una novedad, una apertura o un cambio de última hora, es más fácil encontrar hueco para grabarlo sin esperar al siguiente rodaje.',
       ],
     },
     sales: {
       offerTitleHtml: 'NovaScale <span class="text-gold">en Barcelona.</span>',
-      offerLead: 'Pensado para negocios de Barcelona y su área metropolitana: un rodaje con margen para ajustar la fecha, porque desde Girona estamos a un paso, contenido pensado para la mezcla de público de la ciudad y la IA atendiendo desde el primer mensaje.',
-      grabacion: 'Una jornada al mes en tu negocio de Barcelona. Como venimos desde Girona, si te conviene otro día solemos poder ajustar la fecha.',
+      offerLead: 'Pensado para negocios de Barcelona y su área metropolitana: un rodaje con margen para ajustar la fecha, porque desde El Vendrell estamos a un paso, contenido pensado para la mezcla de público de la ciudad y la IA atendiendo desde el primer mensaje.',
+      grabacion: 'Una jornada al mes en tu negocio de Barcelona. Como venimos desde El Vendrell, si te conviene otro día solemos poder ajustar la fecha.',
       ads: 'Anuncios para Barcelona ciudad o para los municipios del área metropolitana de donde vienen tus clientes.',
-      week2: { title: 'Grabamos en Barcelona', text: 'Desde Girona nos plantamos en tu negocio el día acordado, con el equipo y los guiones. Si surge algo, solemos poder ajustar la fecha.' },
+      week2: { title: 'Grabamos en Barcelona', text: 'Desde El Vendrell nos plantamos en tu negocio el día acordado, con el equipo y los guiones. Si surge algo, solemos poder ajustar la fecha.' },
       note: 'Plazos orientativos: dependen del día de rodaje en Barcelona que encaje con tu agenda y de la revisión de los anuncios por parte de Meta.',
       proofTitleHtml: 'Trabajo real, <span class="text-gold">no una maqueta.</span>',
-      proofLead: 'Anuncios y vídeos de CEM Valderas, clínica dental y cliente actual. Así trabajamos con un negocio de verdad, y así trabajaríamos con el tuyo en Barcelona.',
+      proofLead: 'Anuncios y vídeos de una clínica dental (caso anterior). Así trabajamos con un negocio de verdad, y así trabajaríamos con el tuyo en Barcelona.',
     },
     sectorsHighlight: ['medicina-estetica', 'clinicas-dentales', 'reformas'],
     faq: [
       { q: '¿Podéis hacer contenido en catalán?', a: 'Lo hablamos en la llamada. Antes de grabar decidimos contigo en qué idioma habla cada pieza según tu clientela, y te decimos con claridad qué podemos preparar en catalán y qué en castellano.' },
-      { q: '¿Estáis cerca para grabar en Barcelona?', a: 'Sí. Desde Girona llegamos en poco tiempo, lo que nos da margen para mover la fecha del rodaje si a tu negocio le conviene otro día.' },
+      { q: '¿Estáis cerca para grabar en Barcelona?', a: 'Sí. Desde El Vendrell llegamos en poco tiempo, lo que nos da margen para mover la fecha del rodaje si a tu negocio le conviene otro día.' },
       { q: '¿Trabajáis también con negocios del área metropolitana?', a: 'Sí. Tanto si estás en Barcelona ciudad como en L’Hospitalet, Badalona, Sabadell o cualquier otro municipio, el sistema es el mismo y la grabación se hace en tu propio negocio.' },
       { q: 'Muchos de mis clientes son extranjeros. ¿La IA les atiende?', a: 'Depende de cómo la configuremos. En la llamada vemos en qué idiomas te escriben y, antes de activarla, comprobamos contigo cómo atiende en cada uno. Lo que no esté preparado pasa directamente a tu equipo.' },
     ],
@@ -136,7 +136,7 @@ export type CityPage = {
       week2: { title: 'Viajamos a Valencia a grabar', text: 'Cerramos la fecha con antelación, preparamos el viaje y grabamos en tu negocio en una sola jornada, con guion y sin parar tu día.' },
       note: 'Plazos orientativos: dependen de la fecha del viaje a Valencia y de la revisión de los anuncios por parte de Meta.',
       proofTitleHtml: 'Así trabajamos <span class="text-gold">con un cliente de verdad.</span>',
-      proofLead: 'Son piezas reales de CEM Valderas, una clínica dental que es cliente actual. En Valencia, el rodaje y los anuncios serían los de tu negocio.',
+      proofLead: 'Son piezas reales de una clínica dental (caso anterior). En Valencia, el rodaje y los anuncios serían los de tu negocio.',
     },
     sectorsHighlight: ['inmobiliarias', 'reformas', 'clinicas-dentales'],
     faq: [
@@ -172,10 +172,10 @@ export type CityPage = {
       offerLead: 'Pensado para la Costa del Sol: un rodaje que puede ir de Málaga capital a cualquier punto de la costa, campañas que siguen la temporada y una IA que contesta a quien escribe desde otro país a medianoche.',
       grabacion: 'Viajamos a Málaga o a la costa una vez al mes y grabamos en tu negocio, centrando el contenido en lo que toca contar cada temporada.',
       ads: 'Campañas que se ajustan a los meses fuertes y a los tranquilos, para residentes y para quien te busca desde fuera.',
-      week2: { title: 'Viajamos a la Costa del Sol', text: 'Organizamos el viaje desde Girona con margen y grabamos en tu local, en la capital o en la costa, en un único día.' },
+      week2: { title: 'Viajamos a la Costa del Sol', text: 'Organizamos el viaje desde El Vendrell con margen y grabamos en tu local, en la capital o en la costa, en un único día.' },
       note: 'Plazos orientativos: dependen de la fecha del viaje a Málaga y de la revisión de Meta. En temporada alta conviene reservar el rodaje con más antelación.',
       proofTitleHtml: 'Material real, <span class="text-gold">sin vídeos de stock.</span>',
-      proofLead: 'Anuncios y vídeos del doctor de CEM Valderas, clínica dental y cliente actual. Así se ve nuestro trabajo cuando sale publicado en Instagram.',
+      proofLead: 'Anuncios y vídeos del doctor de una clínica dental (caso anterior). Así se ve nuestro trabajo cuando sale publicado en Instagram.',
     },
     sectorsHighlight: ['inmobiliarias', 'medicina-estetica', 'reformas'],
     faq: [
@@ -211,17 +211,17 @@ export type CityPage = {
       offerLead: 'Lo mismo que montamos en cualquier ciudad, afinado para el Camp de Tarragona: rodaje en tu negocio, anuncios por municipio y una IA que atiende y filtra antes de que el cliente se vaya a probar con otro.',
       grabacion: 'Una jornada al mes en tu negocio de Tarragona, con los guiones escritos y el plan de rodaje cerrado contigo para aprovechar cada hora.',
       ads: 'Campañas para Tarragona ciudad, el Camp y la costa cercana, con la zona ajustada a de dónde vienen de verdad tus clientes.',
-      week2: { title: 'Viajamos a Tarragona a grabar', text: 'Cerramos contigo la fecha con antelación, viajamos desde Girona y grabamos en tu negocio con los guiones ya aprobados.' },
+      week2: { title: 'Viajamos a Tarragona a grabar', text: 'Cerramos contigo la fecha con antelación, viajamos desde El Vendrell y grabamos en tu negocio con los guiones ya aprobados.' },
       note: 'Plazos orientativos: dependen de la fecha que fijemos para ir a Tarragona y de la revisión de los anuncios por parte de Meta.',
       proofTitleHtml: 'Trabajo real, <span class="text-gold">con un cliente de hoy.</span>',
-      proofLead: 'Vídeos y anuncios de CEM Valderas, clínica dental y cliente actual. Es el estilo de contenido que prepararíamos en tu negocio de Tarragona.',
+      proofLead: 'Vídeos y anuncios de una clínica dental (caso anterior). Es el estilo de contenido que prepararíamos en tu negocio de Tarragona.',
     },
     sectorsHighlight: ['clinicas-dentales', 'inmobiliarias', 'reformas'],
     faq: [
       { q: '¿Grabáis solo en Tarragona ciudad?', a: 'No. Rodamos en tu negocio esté donde esté: Tarragona, Reus, Salou, Cambrils, Valls o cualquier punto del Camp y de la costa.' },
       { q: '¿Qué ventaja tiene contratar una agencia que no es de aquí?', a: 'Que vamos a grabar a tu local con el equipo ya preparado, y que el resto del trabajo (anuncios, redes, atención con IA y CRM) se hace a distancia sin que tengas que desplazarte. Lo que necesitas de nosotros presencialmente es el día de rodaje.' },
       { q: 'Mi negocio sube y baja con el turismo. ¿Sirve igualmente?', a: 'Sí, siempre que lo planifiquemos contigo. Concentramos la inversión en las semanas que más te importan y dejamos que la IA atienda el resto del año, para no perder los contactos que llegan fuera de temporada.' },
-      { q: '¿Puedo ver cómo trabajáis antes de decidir?', a: 'En la llamada de 20 minutos te enseñamos material real de un cliente actual, cómo se ve el NØVA y cómo preguntaría la IA a un contacto de tu sector. Si no encajamos, te lo decimos nosotros.' },
+      { q: '¿Puedo ver cómo trabajáis antes de decidir?', a: 'En tu auditoría gratuita te enseñamos material real de un trabajo anterior, cómo se ve el NØVA y cómo preguntaría la IA a un contacto de tu sector. Si no encajamos, te lo decimos nosotros.' },
     ],
   },
   {
@@ -250,10 +250,10 @@ export type CityPage = {
       offerLead: 'Para negocios del Baix Penedès y la costa: rodaje en tu local, anuncios para la comarca y una IA que atiende cada mensaje y separa a quien va en serio del que solo curiosea.',
       grabacion: 'Una jornada al mes en tu negocio de El Vendrell o de cualquier pueblo del Baix Penedès, con guiones y plan de rodaje acordados antes.',
       ads: 'Anuncios para El Vendrell, Calafell, Cunit, Coma-ruga y los municipios de los que de verdad salen tus clientes, no para toda la provincia.',
-      week2: { title: 'Viajamos al Baix Penedès a grabar', text: 'Fijamos contigo la fecha con antelación, viajamos desde Girona y grabamos en tu local con los guiones ya aprobados.' },
+      week2: { title: 'Viajamos al Baix Penedès a grabar', text: 'Fijamos contigo la fecha con antelación, viajamos desde El Vendrell y grabamos en tu local con los guiones ya aprobados.' },
       note: 'Plazos orientativos: dependen de la fecha de rodaje en El Vendrell y de la revisión de los anuncios por parte de Meta.',
       proofTitleHtml: 'Así se ve el trabajo, <span class="text-gold">no un catálogo.</span>',
-      proofLead: 'Anuncios y vídeos de CEM Valderas, clínica dental y cliente actual. Es el tipo de material que grabaríamos en tu negocio de El Vendrell.',
+      proofLead: 'Anuncios y vídeos de una clínica dental (caso anterior). Es el tipo de material que grabaríamos en tu negocio de El Vendrell.',
     },
     sectorsHighlight: ['inmobiliarias', 'reformas', 'clinicas-dentales'],
     faq: [
