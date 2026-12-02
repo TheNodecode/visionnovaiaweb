@@ -186,7 +186,7 @@ export const DENTAL_CITIES: DentalCity[] = [
 ];
 
 export const DENTAL_FAQ_COMMON = [
-  { q: '¿Garantizáis pacientes?', a: 'No prometemos pacientes ni un coste por contacto, porque dependen de tu oferta, tu zona y tu inversión. Lo que sí aseguramos es que, en el primer mes desde que tenemos fecha de rodaje y acceso a tu cuenta de anuncios, tienes los vídeos hechos y la campaña activa; si no, ese mes de gestión no se cobra.' },
+  { q: '¿Garantizáis pacientes?', a: 'No prometemos pacientes ni un coste por contacto, porque dependen de tu oferta, tu zona y tu inversión. Lo que sí aseguramos es que, en el primer mes desde que tenemos fecha de rodaje y acceso a tu cuenta de anuncios, tienes los vídeos hechos y la campaña activa; si no cumplimos, el siguiente mes no pagas la gestión.' },
   { q: '¿Quién paga los anuncios?', a: 'La clínica, directamente a Meta y desde su propia cuenta publicitaria. Nosotros los gestionamos y te contamos cada mes en qué se ha ido cada euro.' },
   { q: '¿Cumplís la normativa de publicidad sanitaria?', a: 'Evitamos promesas de resultado clínico, antes y después engañosos y cualquier mensaje que la normativa o las políticas de Meta no permitan. La publicidad sanitaria tiene reglas propias y conviene revisarla con tu asesoría.' },
   { q: '¿Qué incluye la auditoría gratuita?', a: 'Un informe o vídeo corto con cómo os encuentra un paciente (Google, Instagram y anuncios), qué contenido y reseñas tenéis y por dónde se os pueden escapar contactos. Sin compromiso.' },

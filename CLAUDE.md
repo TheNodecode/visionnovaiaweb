@@ -35,4 +35,4 @@ Notas detalladas, decisiones y pendientes en `docs/contexto/` (empieza por `INDI
 
 ## Actualización 2/12/2026
 
-Leer `docs/contexto/vision-nova-scale90-2026-12-02.md` para las decisiones actuales de NØVA Scale 90. Actualiza el enfoque de portada y estética, el rodaje mensual y el alcance; conserva URLs dentales, diseño y la política de precios privados. Stiven autorizó expresamente publicar los cambios de esta sesión. El repositorio es público: mantener análisis privados y transcripciones fuera.
+Leer `docs/contexto/vision-nova-scale90-2026-12-02.md` para las decisiones actuales. El programa se llama NØVA Scale (sin "90") y la garantía es: si no cumplimos, el siguiente mes no pagas la gestión. Actualiza el enfoque de portada y estética, el rodaje mensual y el alcance; conserva URLs dentales, diseño y la política de precios privados. Stiven autorizó expresamente publicar los cambios de esta sesión. El repositorio es público: mantener análisis privados y transcripciones fuera.

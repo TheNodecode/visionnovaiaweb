@@ -175,7 +175,7 @@ export const SECTOR_SALES: Record<SectorSlug, SectorSales> = {
     },
     brand: 'Tu clínica estética',
     offer: {
-      titleHtml: 'NØVA Scale 90 para <span class="text-gold">medicina estética.</span>',
+      titleHtml: 'NØVA Scale para <span class="text-gold">medicina estética.</span>',
       lead: 'Pensado para una clínica que quiere que la elijan por su equipo médico y no por el descuento del mes: contenido que explica, anuncios que dan confianza y seguimiento administrativo para facilitar la reserva de una valoración.',
       patch: {
         grabacion: {

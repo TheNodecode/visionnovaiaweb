@@ -6,6 +6,7 @@ import PageHero from '../../components/sections/PageHero.astro';
 import FeatureGrid from '../../components/sections/FeatureGrid.astro';
 import OfferStack from '../../components/sections/OfferStack.astro';
 import ScaleProgram from '../../components/sections/ScaleProgram.astro';
+import ScaleVsl from '../../components/sections/ScaleVsl.astro';
 import OfferFlow from '../../components/sections/OfferFlow.astro';
 import AdAngles from '../../components/sections/AdAngles.astro';
 import QualifyQuestions from '../../components/sections/QualifyQuestions.astro';
@@ -85,7 +86,7 @@ const weeks = page.slug === 'medicina-estetica'
 // Cuatro objeciones del sector + las dos que valen para todos: la garantía y el precio.
 const objections = [...sales.objections, ...OBJECTIONS.slice(4)];
 const scaleFaq = [
-  { q: '¿Para qué tipo de clínica es NØVA Scale 90?', a: 'Para clínicas de medicina estética en funcionamiento, con equipo médico, capacidad para nuevas valoraciones y una persona de recepción que participe en el seguimiento. Revisamos tu caso antes de proponer el programa.' },
+  { q: '¿Para qué tipo de clínica es NØVA Scale?', a: 'Para clínicas de medicina estética en funcionamiento, con equipo médico, capacidad para nuevas valoraciones y una persona de recepción que participe en el seguimiento. Revisamos tu caso antes de proponer el programa.' },
   { q: '¿Cuánto tiempo tengo que dedicar al rodaje?', a: 'Vamos una vez al mes. Normalmente son dos o tres horas, según las piezas acordadas. Preparamos los guiones y dirigimos las tomas; concretamos quién debe participar antes de ir.' },
   { q: '¿Incluye las redes sociales y el agente de voz?', a: 'Incluye las piezas acordadas para campañas, Meta Ads, una página de campaña, WhatsApp y NØVA. La publicación orgánica, el agente de voz, Google Ads y las integraciones a medida se acuerdan aparte.' },
   { q: '¿Qué paga la clínica además de la mensualidad?', a: 'La inversión publicitaria y las plantillas de WhatsApp. Los desplazamientos y cualquier extra quedan detallados por escrito antes de contratar. La preparación inicial está incluida en la mensualidad.' },
@@ -112,6 +113,7 @@ const related = [
        objeciones y FAQ forman siempre una sola hoja clara al final. */}
   <PageHero eyebrow={page.hero.eyebrow} title={page.hero.title} titleAccent={page.hero.titleAccent} lead={page.hero.lead} bullets={page.hero.bullets}
     visual={page.slug === 'clinicas-dentales' ? { ...CEM_CLIPS.hueso, label: 'Anuncio real de una clínica dental, caso anterior' } : page.slug === 'medicina-estetica' ? { ...BTS_PHOTO_SMALL, label: 'Stiven, filmmaker de Vision Nova. Imagen real de un rodaje.' } : undefined} />
+  {page.slug === 'medicina-estetica' && <ScaleVsl />}
 
   {sales.order.map((block) => (
     <>
