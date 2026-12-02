@@ -7,7 +7,7 @@ import type { IconName } from '../components/ui/icon-names';
 /** Nota de resultados: no se garantizan clientes, citas ni resultados publicitarios. */
 export const RESULTS_NOTE = 'No garantizamos clientes, citas ni resultados de los anuncios: dependen de tu negocio, tu oferta y tu inversión. Lo que montamos y medimos contigo cada mes es la cadena completa: grabación, anuncios, respuesta rápida y CRM.';
 /** Texto exacto de la escasez real. */
-export const SCARCITY_TEXT = 'Empezamos pocos pilotos a la vez, porque cada rodaje y cada campaña se montan a mano. Si ahora mismo no tenemos hueco, te lo decimos antes de empezar.';
+export const SCARCITY_TEXT = 'Hacemos pocos rodajes al mes, porque cada uno se prepara a mano. Si ahora mismo no tenemos hueco, te lo decimos antes de empezar.';
 export const PRICE_NOTE = 'Precio: propuesta a medida tras tu auditoría gratuita.';
 
 export type OfferId = 'grabacion' | 'redes' | 'ads' | 'whatsapp' | 'voz' | 'crm' | 'web' | 'informe' | 'aviso';

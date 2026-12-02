@@ -49,8 +49,8 @@ export const DENTAL_CITIES: DentalCity[] = [
       'Trabajamos con una jornada de rodaje en tu clínica, vídeos pensados para un tratamiento concreto y campañas en Meta dirigidas a Vilanova y su entorno. Cada mes, un informe claro de lo hecho y lo invertido.',
     ],
     faq: [
-      { q: '¿Cuánto tarda en estar en marcha un piloto en Vilanova?', a: 'Nuestro objetivo es tener, en 30 días desde que fijamos la fecha de rodaje y tenemos acceso a tu cuenta de anuncios, los vídeos hechos y la campaña activa.' },
-      { q: '¿Podéis llevar también las redes de la clínica?', a: 'Sí, como parte de la gestión mensual. En el piloto nos centramos en vídeo, campaña y seguimiento de contactos.' },
+      { q: '¿Cuánto tarda en estar en marcha el primer mes en Vilanova?', a: 'Nuestro objetivo es tener, en el primer mes desde que fijamos la fecha de rodaje y tenemos acceso a tu cuenta de anuncios, los vídeos hechos y la campaña activa.' },
+      { q: '¿Podéis llevar también las redes de la clínica?', a: 'Sí, como parte de la gestión mensual. Al empezar nos centramos en vídeo, campaña y seguimiento de contactos.' },
     ],
   },
   {
@@ -75,7 +75,7 @@ export const DENTAL_CITIES: DentalCity[] = [
       'Grabamos al doctor y al equipo en tu clínica, trabajamos un tratamiento concreto cada vez y lanzamos campañas segmentadas para Reus y los pueblos de alrededor.',
     ],
     faq: [
-      { q: '¿Puedo centrar el piloto en un solo tratamiento?', a: 'Sí, y es lo que recomendamos: implantes u ortodoncia invisible, por ejemplo. Así medimos qué funciona antes de ampliar.' },
+      { q: '¿Puedo centrar el primer mes en un solo tratamiento?', a: 'Sí, y es lo que recomendamos: implantes u ortodoncia invisible, por ejemplo. Así medimos qué funciona antes de ampliar.' },
       { q: '¿Quién paga los anuncios?', a: 'Siempre la clínica, directamente a Meta y desde su propia cuenta. Nosotros los gestionamos.' },
     ],
   },
@@ -111,7 +111,7 @@ export const DENTAL_CITIES: DentalCity[] = [
     angleTitle: 'Estamos en El Vendrell: grabamos en tu clínica sin desplazamientos largos.',
     paragraphs: [
       'El Vendrell es nuestra base. Eso significa rodajes sin viaje, más flexibilidad de fecha y una forma de trabajar cercana con clínicas del Baix Penedès, la costa de Calafell y Cunit y los municipios de alrededor.',
-      'Empezamos por una auditoría gratuita de tu clínica y, si encaja, hacemos un piloto de 30 días con vídeos, campaña y seguimiento de contactos. Sin letra pequeña ni promesas que no podamos cumplir.',
+      'Empezamos por una auditoría gratuita de tu clínica y, si encaja, empezamos directamente: vídeos, campaña y seguimiento de contactos. Sin letra pequeña ni promesas que no podamos cumplir.',
     ],
     faq: [
       { q: '¿Ya habéis trabajado con clínicas de la zona?', a: 'Hemos trabajado con una clínica dental como caso anterior. No inventamos casos: si quieres ver ese material y sus datos, te lo enseñamos en la auditoría.' },
@@ -141,7 +141,7 @@ export const DENTAL_CITIES: DentalCity[] = [
     ],
     faq: [
       { q: '¿Qué tratamientos se anuncian mejor?', a: 'Depende de tu clínica. Solemos empezar por implantes u ortodoncia invisible, y lo confirmamos con los datos del primer mes.' },
-      { q: '¿Hay permanencia?', a: 'El piloto es de 30 días y lo que viene después lo decidimos juntos según lo que veamos.' },
+      { q: '¿Hay permanencia?', a: 'Lo hablamos en la auditoría gratuita, antes de empezar, con las condiciones por escrito.' },
     ],
   },
   {
@@ -180,13 +180,13 @@ export const DENTAL_CITIES: DentalCity[] = [
     ],
     faq: [
       { q: '¿Cubrís clínicas de Lleida?', a: 'Sí. Trabajamos en toda Cataluña y el desplazamiento se organiza con antelación.' },
-      { q: '¿Cómo empezamos?', a: 'Con una auditoría gratuita de tu clínica. Si encaja, hacemos un piloto de 30 días.' },
+      { q: '¿Cómo empezamos?', a: 'Con una auditoría gratuita de tu clínica. Si encaja, empezamos directamente.' },
     ],
   },
 ];
 
 export const DENTAL_FAQ_COMMON = [
-  { q: '¿Garantizáis pacientes?', a: 'No prometemos pacientes ni un coste por contacto, porque dependen de tu oferta, tu zona y tu inversión. Lo que sí aseguramos es que, en 30 días desde que tenemos fecha de rodaje y acceso a tu cuenta de anuncios, tienes los vídeos hechos y la campaña activa; si no, ese mes de gestión no se cobra.' },
+  { q: '¿Garantizáis pacientes?', a: 'No prometemos pacientes ni un coste por contacto, porque dependen de tu oferta, tu zona y tu inversión. Lo que sí aseguramos es que, en el primer mes desde que tenemos fecha de rodaje y acceso a tu cuenta de anuncios, tienes los vídeos hechos y la campaña activa; si no, ese mes de gestión no se cobra.' },
   { q: '¿Quién paga los anuncios?', a: 'La clínica, directamente a Meta y desde su propia cuenta publicitaria. Nosotros los gestionamos y te contamos cada mes en qué se ha ido cada euro.' },
   { q: '¿Cumplís la normativa de publicidad sanitaria?', a: 'Evitamos promesas de resultado clínico, antes y después engañosos y cualquier mensaje que la normativa o las políticas de Meta no permitan. La publicidad sanitaria tiene reglas propias y conviene revisarla con tu asesoría.' },
   { q: '¿Qué incluye la auditoría gratuita?', a: 'Un informe o vídeo corto con cómo os encuentra un paciente (Google, Instagram y anuncios), qué contenido y reseñas tenéis y por dónde se os pueden escapar contactos. Sin compromiso.' },
