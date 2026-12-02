@@ -5,6 +5,7 @@ import LeadForm from '../../components/form/LeadForm.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import FeatureGrid from '../../components/sections/FeatureGrid.astro';
 import OfferStack from '../../components/sections/OfferStack.astro';
+import OfferFlow from '../../components/sections/OfferFlow.astro';
 import AdAngles from '../../components/sections/AdAngles.astro';
 import QualifyQuestions from '../../components/sections/QualifyQuestions.astro';
 import AIDemo from '../../components/sections/AIDemo.astro';
@@ -103,7 +104,8 @@ const related = [
         <PhaseStrip id={sig.id} eyebrow={sig.eyebrow} titleHtml={sig.titleHtml} lead={sig.lead} phases={sig.phases} note={sig.note} />
       )}
       {block === 'pains' && <FeatureGrid id="problema" eyebrow="El problema" title={`Lo que vemos en ${page.name}`} items={pains} />}
-      {block === 'offer' && <OfferStack eyebrow={`La oferta para ${page.name}`} titleHtml={sales.offer.titleHtml} lead={sales.offer.lead} items={offerItems} />}
+      {block === 'offer' && page.slug === 'clinicas-dentales' && <OfferFlow eyebrow="La oferta para clínicas dentales" />}
+      {block === 'offer' && page.slug !== 'clinicas-dentales' && <OfferStack eyebrow={`La oferta para ${page.name}`} titleHtml={sales.offer.titleHtml} lead={sales.offer.lead} items={offerItems} />}
       {block === 'angles' && <AdAngles brand={sales.brand} lead={sales.angles.lead} note={sales.angles.note} items={sales.angles.items} />}
       {block === 'qualify' && <QualifyQuestions lead={sales.qualify.lead} questions={sales.qualify.questions} card={sales.qualify.card} note={sales.qualify.note ?? page.complianceNote} />}
       {block === 'demo' && <AIDemo scenario={page.aiScenario} audios={audios} audioNote={page.audioNote} titleHtml={sales.demo?.titleHtml} lead={sales.demo?.lead} />}

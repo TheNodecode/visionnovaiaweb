@@ -1,0 +1,85 @@
+---
+// La oferta como recorrido visual (sustituye al listado de texto): del rodaje a la cita, en 5 pasos con icono,
+// y debajo lo que va incluido siempre. Sin precios. Claro por defecto para respirar tras las secciones oscuras.
+import Eyebrow from '../ui/Eyebrow.astro';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import type { IconName } from '../ui/icon-names';
+
+interface Step { icon: IconName; title: string; text: string }
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  titleHtml?: string;
+  lead?: string;
+  steps?: Step[];
+  included?: string[];
+  tone?: 'dark' | 'light';
+  cta?: string;
+}
+const {
+  id = 'oferta',
+  eyebrow = 'Cómo funciona',
+  titleHtml = 'Del rodaje a la cita, <span class="text-gold">en 5 pasos.</span>',
+  lead = 'Un solo flujo, sin piezas sueltas. Esto es lo que montamos en tu clínica.',
+  steps = [
+    { icon: 'camera', title: 'Rodamos', text: 'Una jornada en tu clínica con tu equipo. Guiones preparados, 12 piezas.' },
+    { icon: 'megaphone', title: 'Anunciamos', text: 'Tus vídeos, en anuncios de Meta para tu zona. La inversión la pagas tú.' },
+    { icon: 'chat', title: 'Contestamos', text: 'Cada contacto recibe respuesta por WhatsApp y entra en tu panel.' },
+    { icon: 'calendar', title: 'Citamos', text: 'Propuesta de hueco y recordatorios. Tu equipo atiende a pacientes.' },
+    { icon: 'chart', title: 'Medimos', text: 'Informe mensual claro: contactos, coste por contacto y citas.' },
+  ],
+  included = ['Acceso a NØVA (nuestro CRM), incluido', 'Bot de WhatsApp configurado para tu clínica', 'Redes e historias en el plan completo'],
+  tone = 'light',
+  cta = 'Pedir auditoría gratuita de mi clínica',
+} = Astro.props;
+---
+<section id={id} class:list={['of relative overflow-hidden bg-ink py-16 md:py-24', tone === 'light' && 'section-light']} aria-labelledby={`${id}-title`}>
+  <div class="container-x relative">
+    <div class="flex max-w-3xl flex-col gap-4" data-reveal>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 id={`${id}-title`} class="font-display text-[clamp(2.25rem,6vw,4rem)] italic leading-[1.02] text-cream text-balance" set:html={titleHtml} />
+      <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty md:text-lg">{lead}</p>
+    </div>
+
+    <ol class="of-flow mt-12 grid gap-4 md:mt-16 lg:grid-cols-5 lg:gap-0" data-reveal-stagger>
+      {steps.map((s, i) => (
+        <li class="of-step">
+          <span class="of-icon" aria-hidden="true"><Icon name={s.icon} size={22} /></span>
+          <p class="of-n">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="font-display text-[26px] italic leading-[1.05] text-cream">{s.title}</h3>
+          <p class="mt-2 text-[14.5px] leading-relaxed text-muted text-pretty">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-10 flex flex-col gap-6 rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:mt-14 md:flex-row md:items-center md:justify-between md:p-8" data-reveal>
+      <ul class="flex flex-col gap-2.5 text-[15px] text-cream/85">
+        {included.map((t) => (
+          <li class="flex items-start gap-2.5">
+            <svg viewBox="0 0 20 20" class="mt-[3px] h-4 w-4 shrink-0 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>{t}
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-col items-start gap-2 md:items-end">
+        <Button data-open-form size="lg" class="w-full md:w-auto">{cta}</Button>
+        <p class="text-[13px] text-muted">Precio a medida tras tu auditoría gratuita</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .of-step { position: relative; padding: 22px 20px 24px; border: 1px solid rgb(255 255 255 / 0.1); border-radius: 24px; background: rgb(255 255 255 / 0.03); }
+  .section-light .of-step { border-color: rgb(10 10 10 / 0.08); background: rgb(255 255 255 / 0.7); }
+  .of-icon { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid rgb(217 178 102 / 0.55); color: var(--color-gold-400); background: var(--color-ink); margin-bottom: 14px; }
+  .section-light .of-icon { background: #fff; }
+  .of-n { font-size: 11px; letter-spacing: 0.24em; color: var(--color-gold-400); margin-bottom: 4px; }
+  @media (min-width: 1024px) {
+    .of-step { border-radius: 0; border-left-width: 0; }
+    .of-step:first-child { border-left-width: 1px; border-top-left-radius: 24px; border-bottom-left-radius: 24px; }
+    .of-step:last-child { border-top-right-radius: 24px; border-bottom-right-radius: 24px; }
+    /* conector entre pasos */
+    .of-step:not(:last-child)::after { content: ''; position: absolute; top: 46px; right: -9px; width: 18px; height: 2px; background: var(--color-gold-400); z-index: 1; opacity: 0.8; }
+  }
+</style>
