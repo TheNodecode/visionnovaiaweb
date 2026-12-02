@@ -1,9 +1,19 @@
 ---
 import { SITE } from '../../config/site';
 import Logo from './Logo.astro';
-import { NAV, SERVICES_NAV, SECTORS_NAV, COMPANY_NAV } from '../../data/nav';
+import { SERVICES_NAV, SECTORS_NAV, COMPANY_NAV } from '../../data/nav';
 
-const linkCls = 'inline-flex min-h-11 items-center shrink-0 whitespace-nowrap px-2.5 text-[11px] uppercase tracking-[0.18em] xl:px-3.5 xl:tracking-[0.2em] text-muted transition-colors hover:text-cream';
+const linkCls = 'inline-flex min-h-10 items-center shrink-0 whitespace-nowrap rounded-full px-3 text-[13.5px] font-medium text-cream/75 transition-colors hover:bg-white/10 hover:text-cream aria-[current=page]:bg-white/10 aria-[current=page]:text-gold-200 xl:px-4 xl:text-sm';
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const main = [
+  { href: '/sectores/clinicas-dentales', label: 'Dental' },
+  { href: '/sectores/medicina-estetica', label: 'Estética' },
+];
+const rest = [
+  { href: '/trabajos', label: 'Trabajos' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/blog', label: 'Blog' },
+];
 ---
 <header id="site-header" data-scrolled="false"
   class="site-header fixed left-1/2 z-50 w-[94%] max-w-[1200px] -translate-x-1/2 rounded-full glass glass-blur"
@@ -11,7 +21,8 @@ const linkCls = 'inline-flex min-h-11 items-center shrink-0 whitespace-nowrap px
   <div class="hdr-inner flex items-center justify-between gap-2 py-1.5 pl-4 pr-1.5 lg:pl-5 lg:pr-2 xl:pl-6">
     <Logo class="shrink-0" />
 
-    <nav aria-label="Principal" class="hidden items-center lg:flex">
+    <nav aria-label="Principal" class="hidden items-center gap-0.5 lg:flex">
+      {main.map((l) => <a href={l.href} class={linkCls} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a>)}
       <div class="dd relative" data-dd>
         <button type="button" class={linkCls + ' gap-1.5'} aria-expanded="false" aria-controls="dd-servicios">
           Servicios
@@ -34,13 +45,13 @@ const linkCls = 'inline-flex min-h-11 items-center shrink-0 whitespace-nowrap px
           ))}
         </ul>
       </div>
-      {NAV.links.map((l) => <a href={l.href} class={linkCls}>{l.label}</a>)}
+      {rest.map((l) => <a href={l.href} class={linkCls} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a>)}
     </nav>
 
     <div class="flex shrink-0 items-center gap-1">
       <a href="/contacto#formulario" data-open-form
-        class="hidden min-h-11 items-center rounded-full bg-white whitespace-nowrap px-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-black xl:px-6 transition duration-300 hover:bg-gold-200 active:scale-[0.97] sm:inline-flex">
-        Auditoría gratuita
+        class="bg-gold hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-5 text-[13px] font-semibold shadow-[0_8px_26px_-8px_rgb(217_178_102/0.7)] transition duration-300 hover:brightness-110 active:scale-[0.97] sm:inline-flex xl:px-6">
+        Auditoría gratuita <span aria-hidden="true">→</span>
       </a>
       <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú"
         class="relative flex h-11 w-11 items-center justify-center rounded-full text-cream transition-colors hover:bg-white/10 lg:hidden">
@@ -61,6 +72,9 @@ const linkCls = 'inline-flex min-h-11 items-center shrink-0 whitespace-nowrap px
     </div>
 
     <nav aria-label="Móvil" class="mt-8 flex flex-1 flex-col gap-1">
+      <div class="m-item mb-5 grid grid-cols-2 gap-2" style="--i:0">
+        {main.map((l) => <a href={l.href} data-menu-link class="flex min-h-16 items-center justify-center rounded-2xl border border-gold-400/40 bg-white/5 font-display text-2xl italic text-gold-200">{l.label}</a>)}
+      </div>
       <div class="m-item" style="--i:0">
         <p class="mb-1 text-[11px] uppercase tracking-[0.25em] text-gold-400">Servicios</p>
         <ul class="mb-4 grid gap-0.5">
@@ -99,7 +113,7 @@ const linkCls = 'inline-flex min-h-11 items-center shrink-0 whitespace-nowrap px
   .site-header[data-scrolled='true'] .hdr-inner { padding-top: 0; padding-bottom: 0; }
   .site-header[data-scrolled='true'] {
     top: calc(env(safe-area-inset-top) + 10px) !important;
-    background: rgb(10 10 10 / 0.82);
+    background: rgb(10 10 10 / 0.94);
     box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.7);
   }
   .dd-panel {

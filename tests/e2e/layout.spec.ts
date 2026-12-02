@@ -48,7 +48,7 @@ test('hero: lo esencial queda sobre el pliegue', async ({ browser }) => {
     expect(await bottomOf('h1 + p')).toBeLessThanOrEqual(h);
     expect(await bottomOf('[data-open-form]')).toBeLessThanOrEqual(h);
     if (w >= 1024) {
-      expect(await bottomOf('a[href="#sistema"]')).toBeLessThanOrEqual(h);
+      expect(await bottomOf('a[href="#video"]')).toBeLessThanOrEqual(h);
       expect(await topOf('.hp-phone')).toBeLessThan(h - 120);
     }
     await ctx.close();
