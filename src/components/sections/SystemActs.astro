@@ -191,6 +191,27 @@ const acts = [
     .act-visual { flex: 1 1 45%; }
   }
 
+  /* En móvil el recorrido se mantiene horizontal, pero en una versión más contenida:
+     motion.ts fija la sección mientras se avanza con el scroll vertical. */
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .acts-mobile-horizontal { height: 100svh; padding: 0; overflow: hidden; display: flex; align-items: center; }
+    .acts-mobile-horizontal .acts-track {
+      flex-direction: row; align-items: stretch; gap: 20px; width: max-content; max-width: none; margin: 0;
+      padding: 72px 20px 20px;
+    }
+    .acts-mobile-horizontal .act-intro,
+    .acts-mobile-horizontal .act-close { width: calc(100vw - 40px); padding: 0; display: flex; flex-direction: column; justify-content: center; }
+    .acts-mobile-horizontal .acts-hint { display: flex; }
+    .acts-mobile-horizontal .act {
+      width: calc(100vw - 40px); height: min(calc(100svh - 108px), 620px); padding: 30px 24px; gap: 0;
+      justify-content: center; border-radius: 28px;
+    }
+    /* La tarjeta visual se omite aquí para que cada acto quepa completo en pantallas bajas. */
+    .acts-mobile-horizontal .act-visual { display: none; }
+    .acts-mobile-horizontal .act .text-outline-gold { font-size: 96px; }
+    .acts-mobile-horizontal .act h3 { font-size: 42px; }
+  }
+
   /* Escritorio con movimiento: pista horizontal fijada (motion.ts la desplaza) */
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .acts { height: 100svh; padding: 0; overflow: hidden; display: flex; align-items: center; }

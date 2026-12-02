@@ -89,6 +89,22 @@ function counters() {
 
 function scrollLinked() {
   const mm = gsap.matchMedia();
+  const pinHorizontal = (sec: HTMLElement, mobile = false) => {
+    const track = sec.querySelector<HTMLElement>('[data-track]');
+    if (!track) return;
+    if (mobile) sec.classList.add('acts-mobile-horizontal');
+    const dist = () => Math.max(0, track.scrollWidth - window.innerWidth + (mobile ? 20 : 80));
+    const tween = gsap.to(track, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), scrub: true, pin: true, refreshPriority: 1, invalidateOnRefresh: true,
+        // la capa compuesta solo mientras la pista se mueve
+        onToggle: (self) => { track.style.willChange = self.isActive ? 'transform' : ''; } } });
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      track.style.willChange = '';
+      if (mobile) sec.classList.remove('acts-mobile-horizontal');
+    };
+  };
   // parallax solo en tablet/escritorio: en móvil desplazaría elementos dentro de carruseles
   mm.add('(min-width: 768px)', () => {
     gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
@@ -116,15 +132,14 @@ function scrollLinked() {
       gsap.fromTo(target, { clipPath: 'inset(18% 22% round 28px)' }, { clipPath: 'inset(0% 0% round 0px)', ease: 'none', scrollTrigger: st });
     });
   });
+  // Móvil: mismo relato por scroll, con tarjetas condensadas para que ningún acto quede fuera de pantalla.
+  mm.add('(max-width: 767px) and (min-height: 500px) and (prefers-reduced-motion: no-preference)', () => {
+    const cleanups = gsap.utils.toArray<HTMLElement>('[data-pin-horizontal]').map((sec) => pinHorizontal(sec, true));
+    return () => cleanups.forEach((cleanup) => cleanup?.());
+  });
   mm.add('(min-width: 1024px)', () => {
     gsap.utils.toArray<HTMLElement>('[data-pin-horizontal]').forEach((sec) => {
-      const track = sec.querySelector<HTMLElement>('[data-track]');
-      if (!track) return;
-      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth + 80);
-      gsap.to(track, { x: () => -dist(), ease: 'none',
-        scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), scrub: true, pin: true, refreshPriority: 1, invalidateOnRefresh: true,
-          // la capa compuesta solo mientras la pista se mueve
-          onToggle: (self) => { track.style.willChange = self.isActive ? 'transform' : ''; } } });
+      pinHorizontal(sec);
     });
   });
   mm.add('(hover: hover) and (pointer: fine)', () => {

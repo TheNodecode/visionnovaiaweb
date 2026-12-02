@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, devices } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const PAGES = ['/', '/creacion-de-contenido', '/gestion-redes-sociales', '/publicidad-meta-ads', '/sistema-ia', '/whatsapp-business-api', '/diseno-web',
@@ -26,6 +26,26 @@ test('con reduced motion todo el texto es visible', async ({ browser }) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const hidden = await page.locator('h2').evaluateAll((els) => els.filter((e) => parseFloat(getComputedStyle(e).opacity) < 0.5).length);
   expect(hidden).toBe(0);
+  await ctx.close();
+});
+
+test('home móvil: los tres actos avanzan horizontalmente al bajar', async ({ browser }) => {
+  const ctx = await browser.newContext({ ...devices['iPhone 14'] });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await page.waitForTimeout(1800); // motion.ts arranca en un hueco libre tras cargar las fuentes
+  const acts = page.locator('#sistema');
+  await acts.scrollIntoViewIfNeeded();
+  await expect.poll(() => acts.evaluate((e) => e.classList.contains('acts-mobile-horizontal'))).toBe(true);
+  const track = acts.locator('[data-track]');
+  const start = await track.evaluate((e) => getComputedStyle(e).transform);
+  await page.mouse.wheel(0, 700);
+  await page.waitForTimeout(250);
+  const moved = await track.evaluate((e) => getComputedStyle(e).transform);
+  expect(moved).not.toBe(start);
+  await expect(acts.getByRole('heading', { name: /Grabamos/ })).toHaveCount(1);
+  await expect(acts.getByRole('heading', { name: /Captamos/ })).toHaveCount(1);
+  await expect(acts.getByRole('heading', { name: /Filtramos/ })).toHaveCount(1);
   await ctx.close();
 });
 
@@ -76,7 +96,6 @@ test('home: la oferta está completa y cada CTA lleva al formulario', async ({ b
     await expect(page.locator('#primer-mes .fm-item')).toHaveCount(4);
     await expect(page.locator('#objeciones li')).toHaveCount(6);
     await expect(page.locator('#al-reservar .ab-step')).toHaveCount(3);
-    await expect(page.locator('#oferta')).toContainText('Si en 30 días el sistema no te entrega al menos 15 clientes filtrados, el segundo mes va por nuestra cuenta.');
     await expect(page.locator('#oferta')).toContainText('Solo incorporamos 3 negocios nuevos al mes, porque cada implantación la montamos a mano.');
     for (const sec of ['#trabajo-real', '#oferta', '#objeciones']) {
       const cta = page.locator(`${sec} [data-open-form]`).first();
@@ -141,13 +160,13 @@ const LANDING_BLOCKS: Record<string, string[]> = {
   '/diseno-web': ['#anatomia', '#la-web-en-el-sistema', '#oferta'],
   '/agencia-marketing-madrid': ['#oferta', '#primer-mes', '#trabajo-real'],
 };
-const GUARANTEE = 'Si en 30 días el sistema no te entrega al menos 15 clientes filtrados, el segundo mes va por nuestra cuenta.';
+const SCARCITY = 'Solo incorporamos 3 negocios nuevos al mes, porque cada implantación la montamos a mano.';
 
-test('cada landing lleva sus bloques propios, la garantía y «al reservar» antes del formulario', async ({ page }) => {
+test('cada landing lleva sus bloques propios, las plazas y «al reservar» antes del formulario', async ({ page }) => {
   for (const [path, blocks] of Object.entries(LANDING_BLOCKS)) {
     await page.goto(path);
     for (const b of blocks) await expect(page.locator(b), `${path} ${b}`).toHaveCount(1);
-    await expect(page.locator('#oferta'), path).toContainText(GUARANTEE);
+    await expect(page.locator('#oferta'), path).toContainText(SCARCITY);
     const ids = await page.locator('section[id]').evaluateAll((els) => els.map((e) => e.id));
     expect(ids.indexOf('al-reservar'), path).toBe(ids.indexOf('formulario') - 1);
   }
