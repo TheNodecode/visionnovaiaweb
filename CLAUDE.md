@@ -32,3 +32,7 @@ Notas detalladas, decisiones y pendientes en `docs/contexto/` (empieza por `INDI
 - Aprobación de Stiven antes de: fichas/directorios, guest posts, mensajes a terceros.
 - Rama `wip/tres-actos-movil`: recorrido horizontal de los 3 actos en móvil; su test falla en el proyecto iPhone; **no fusionar en master hasta que pase en iPhone**.
 - Consulta mensual a ChatGPT/Perplexity/Gemini sobre «CRM con WhatsApp para clínica en España» (anotar resultado tal cual).
+
+## Actualización 2/12/2026
+
+Leer `docs/contexto/vision-nova-scale90-2026-12-02.md` para las decisiones actuales de NØVA Scale 90. Actualiza el enfoque de portada y estética, el rodaje mensual y el alcance; conserva URLs dentales, diseño y la política de precios privados. Stiven autorizó expresamente publicar los cambios de esta sesión. El repositorio es público: mantener análisis privados y transcripciones fuera.

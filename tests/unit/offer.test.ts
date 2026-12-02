@@ -34,10 +34,10 @@ describe('tailorList', () => {
 
 describe('copy de la oferta', () => {
   const all = JSON.stringify({ OFFER_ITEMS, FIRST_MONTH, OBJECTIONS, AFTER_BOOKING, PRICE_NOTE });
-  it('sin garantía de resultados y con la escasez exacta', () => {
+  it('sin garantía de resultados y con el rodaje mensual explicado', () => {
     expect(RESULTS_NOTE).toContain('No garantizamos clientes, citas ni resultados');
     expect(JSON.stringify({ OFFER_ITEMS, FIRST_MONTH, OBJECTIONS, AFTER_BOOKING })).not.toMatch(/15 clientes filtrados|segundo mes va por nuestra cuenta|garantía de/i);
-    expect(SCARCITY_TEXT).toBe('Hacemos pocos rodajes al mes, porque cada uno se prepara a mano. Si ahora mismo no tenemos hueco, te lo decimos antes de empezar.');
+    expect(SCARCITY_TEXT).toBe('Vamos a tu clínica una vez al mes. Normalmente grabamos las piezas acordadas en una sesión de dos o tres horas, según lo que toque preparar.');
     expect(OBJECTIONS.find((o) => o.q.includes('no funciona'))?.a).toContain(RESULTS_NOTE);
   });
   it('sin precios, sin «bono» y sin «error»', () => {

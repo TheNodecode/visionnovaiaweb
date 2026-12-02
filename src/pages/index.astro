@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from '../components/form/LeadForm.astro';
 import HeroHome from '../components/sections/HeroHome.astro';
+import ScaleProgram from '../components/sections/ScaleProgram.astro';
 import RealWork from '../components/sections/RealWork.astro';
 import ProblemFilter from '../components/sections/ProblemFilter.astro';
 import SystemActs from '../components/sections/SystemActs.astro';
@@ -20,8 +21,8 @@ import { SITE } from '../config/site';
 const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Visión Nova', url: SITE.url }];
 ---
 <BaseLayout
-  title="Captación de pacientes para clínicas dentales | Visión Nova"
-  description="Vídeo en tu clínica, anuncios en Meta y respuesta rápida a cada contacto. Agencia en El Vendrell para clínicas dentales de Barcelona, Tarragona y el Baix Penedès."
+  title="Captación y seguimiento para clínicas | Visión Nova"
+  description="Rodaje mensual, Meta Ads y seguimiento con NØVA para clínicas dentales y de medicina estética. Desde El Vendrell, con una propuesta clara para tu clínica."
   path="/"
   schema={schema}
   preloadImage={{ href: '/video/hero-poster-1280.webp', srcset: '/video/hero-poster-640.webp 640w, /video/hero-poster-1280.webp 1280w, /video/hero-poster-1920.webp 1920w', sizes: '100vw' }}
@@ -30,6 +31,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'V
        (primer mes, IA, CRM, ROI, garantía) → clara (objeciones + para quién) → oscuro (al reservar + formulario)
        → clara (FAQ + software, una sola hoja) → pie. */}
   <HeroHome />
+  <ScaleProgram compact />
   <RealWork />
   <ProblemFilter />
   <SystemActs />

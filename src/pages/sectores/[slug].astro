@@ -5,6 +5,7 @@ import LeadForm from '../../components/form/LeadForm.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import FeatureGrid from '../../components/sections/FeatureGrid.astro';
 import OfferStack from '../../components/sections/OfferStack.astro';
+import ScaleProgram from '../../components/sections/ScaleProgram.astro';
 import OfferFlow from '../../components/sections/OfferFlow.astro';
 import AdAngles from '../../components/sections/AdAngles.astro';
 import QualifyQuestions from '../../components/sections/QualifyQuestions.astro';
@@ -26,7 +27,7 @@ import { SECTORS, type SectorPage } from '../../data/sectors';
 import { SECTOR_SALES } from '../../data/sector-sales';
 import { OFFER_ITEMS, FIRST_MONTH, OBJECTIONS, tailorOffer, tailorList, type OfferId } from '../../data/offer';
 import { GUARANTEE_FAQ } from '../../data/faqs';
-import { AUDIO_DEMOS, CEM_CLIPS } from '../../data/media';
+import { AUDIO_DEMOS, CEM_CLIPS, BTS_PHOTO_SMALL } from '../../data/media';
 import { SERVICES_NAV, SECTORS_NAV } from '../../data/nav';
 import { SITE, appLink } from '../../config/site';
 
@@ -73,9 +74,26 @@ const offerItems = tailorOffer(OFFER_ITEMS, {
   only: first ? [first, ...OFFER_ITEMS.map((i) => i.id).filter((id): id is OfferId => id !== first)] : undefined,
 });
 const sig = sales.signature;
-const weeks = tailorList(FIRST_MONTH, sales.firstMonth.weeks);
+const weeks = page.slug === 'medicina-estetica'
+  ? [
+      { title: 'Tratamiento, accesos y guiones', text: 'Revisamos la oferta, el margen y la capacidad con tu equipo. Acordamos el calendario de rodajes y quién aprueba cada pieza.', deliverable: 'Plan y guiones para revisar' },
+      { title: 'Primer rodaje y piezas de campaña', text: 'Dirigimos a tu equipo en cámara y preparamos el contenido acordado. El rodaje se repite cada mes durante el programa.', deliverable: 'Primer lote de contenido' },
+      { title: 'Campaña, WhatsApp y NØVA', text: 'Preparamos la página de campaña y probamos respuestas, agenda y recordatorios. Activamos los anuncios tras su aprobación.', deliverable: 'Recorrido probado y campaña activa' },
+      { title: 'Primer informe y ajustes', text: 'Revisamos contactos, citas y datos registrados por recepción. Acordamos qué mantener y qué mejorar en el siguiente periodo.', deliverable: 'Informe y próximos pasos' },
+    ]
+  : tailorList(FIRST_MONTH, sales.firstMonth.weeks);
 // Cuatro objeciones del sector + las dos que valen para todos: la garantía y el precio.
 const objections = [...sales.objections, ...OBJECTIONS.slice(4)];
+const scaleFaq = [
+  { q: '¿Para qué tipo de clínica es NØVA Scale 90?', a: 'Para clínicas de medicina estética en funcionamiento, con equipo médico, capacidad para nuevas valoraciones y una persona de recepción que participe en el seguimiento. Revisamos tu caso antes de proponer el programa.' },
+  { q: '¿Cuánto tiempo tengo que dedicar al rodaje?', a: 'Vamos una vez al mes. Normalmente son dos o tres horas, según las piezas acordadas. Preparamos los guiones y dirigimos las tomas; concretamos quién debe participar antes de ir.' },
+  { q: '¿Incluye las redes sociales y el agente de voz?', a: 'Incluye las piezas acordadas para campañas, Meta Ads, una página de campaña, WhatsApp y NØVA. La publicación orgánica, el agente de voz, Google Ads y las integraciones a medida se acuerdan aparte.' },
+  { q: '¿Qué paga la clínica además de la mensualidad?', a: 'La inversión publicitaria y las plantillas de WhatsApp. Los desplazamientos y cualquier extra quedan detallados por escrito antes de contratar. La preparación inicial está incluida en la mensualidad.' },
+  { q: 'Ya tengo agencia o una agenda, ¿podemos trabajar juntos?', a: 'Sí, si podemos definir responsabilidades sin duplicar campañas, contactos o recordatorios. Revisamos tu agenda y su compatibilidad antes de prometer una conexión. Tu clínica conserva sus cuentas.' },
+  { q: '¿Qué hace la IA y qué sigue haciendo mi equipo?', a: 'La IA se configura para consultas administrativas, seguimiento y propuestas de cita. La clínica realiza las valoraciones, responde a cuestiones médicas y registra asistencias y ventas. No sustituye a un profesional sanitario.' },
+  { q: '¿Tengo que bajar precios o mostrar pacientes?', a: 'No. Podemos trabajar con tu equipo, la clínica y explicaciones del proceso. Cualquier uso de imágenes de pacientes requiere derechos y revisión de la normativa; el consentimiento por sí solo no autoriza cualquier anuncio.' },
+  { q: '¿Garantizáis pacientes o ventas en 90 días?', a: 'No. Los 90 días son el periodo inicial del programa. La garantía de 30 días cubre los vídeos y la activación de la campaña en las condiciones acordadas; no garantiza pacientes, facturación ni coste por contacto.' },
+];
 
 const audios = AUDIO_DEMOS.filter((a) => page.audioFilter.includes(a.sector)).map(({ src, label }) => ({ src, label }));
 
@@ -93,7 +111,7 @@ const related = [
   {/* Cada sector compone su propia secuencia (sales.order en sector-sales.ts), alternando hojas claras y oscuras;
        objeciones y FAQ forman siempre una sola hoja clara al final. */}
   <PageHero eyebrow={page.hero.eyebrow} title={page.hero.title} titleAccent={page.hero.titleAccent} lead={page.hero.lead} bullets={page.hero.bullets}
-    visual={page.slug === 'clinicas-dentales' ? { ...CEM_CLIPS.hueso, label: 'Anuncio real de una clínica dental, caso anterior' } : undefined} />
+    visual={page.slug === 'clinicas-dentales' ? { ...CEM_CLIPS.hueso, label: 'Anuncio real de una clínica dental, caso anterior' } : page.slug === 'medicina-estetica' ? { ...BTS_PHOTO_SMALL, label: 'Stiven, filmmaker de Vision Nova. Imagen real de un rodaje.' } : undefined} />
 
   {sales.order.map((block) => (
     <>
@@ -103,9 +121,10 @@ const related = [
       {block === 'signature' && sig?.kind === 'phases' && (
         <PhaseStrip id={sig.id} eyebrow={sig.eyebrow} titleHtml={sig.titleHtml} lead={sig.lead} phases={sig.phases} note={sig.note} />
       )}
-      {block === 'pains' && <FeatureGrid id="problema" eyebrow="El problema" title={`Lo que vemos en ${page.name}`} items={pains} />}
+      {block === 'pains' && <FeatureGrid id="problema" eyebrow="El problema" title={page.slug === 'medicina-estetica' ? '¿Dónde se interrumpe el recorrido de tu paciente?' : `Lo que vemos en ${page.name}`}  items={pains} />}
       {block === 'offer' && page.slug === 'clinicas-dentales' && <OfferFlow eyebrow="La oferta para clínicas dentales" />}
-      {block === 'offer' && page.slug !== 'clinicas-dentales' && <OfferStack eyebrow={`La oferta para ${page.name}`} titleHtml={sales.offer.titleHtml} lead={sales.offer.lead} items={offerItems} />}
+      {block === 'offer' && page.slug === 'medicina-estetica' && <ScaleProgram />}
+      {block === 'offer' && page.slug !== 'clinicas-dentales' && page.slug !== 'medicina-estetica' && <OfferStack eyebrow={`La oferta para ${page.name}`} titleHtml={sales.offer.titleHtml} lead={sales.offer.lead} items={offerItems} />}
       {block === 'angles' && <AdAngles brand={sales.brand} lead={sales.angles.lead} note={sales.angles.note} items={sales.angles.items} />}
       {block === 'qualify' && <QualifyQuestions lead={sales.qualify.lead} questions={sales.qualify.questions} card={sales.qualify.card} note={sales.qualify.note ?? page.complianceNote} />}
       {block === 'demo' && <AIDemo scenario={page.aiScenario} audios={audios} audioNote={page.audioNote} titleHtml={sales.demo?.titleHtml} lead={sales.demo?.lead} />}
@@ -118,14 +137,16 @@ const related = [
       {block === 'guarantee' && <Guarantee />}
       {block === 'objections' && (
         <>
-          <Objections items={objections} eyebrow={`Dudas de ${page.name}`} lead={`Las que más oímos cuando hablamos con una ${page.business}, respondidas sin rodeos.`} />
-          <Faq title={`Dudas frecuentes de ${page.name}`} items={[...page.faq, GUARANTEE_FAQ]} />
+          {page.slug === 'medicina-estetica'
+            ? <Faq title="Lo esencial, antes de decidir" items={scaleFaq} />
+            : <><Objections items={objections} eyebrow={`Dudas de ${page.name}`} lead={`Las que más oímos cuando hablamos con una ${page.business}, respondidas sin rodeos.`} /><Faq title={`Dudas frecuentes de ${page.name}`} items={[...page.faq, GUARANTEE_FAQ]} /></>}
+
         </>
       )}
     </>
   ))}
 
-  <RelatedLinks title="Servicios que usamos aquí y otros sectores" items={related} />
+  {page.slug !== 'medicina-estetica' && <RelatedLinks title="Servicios que usamos aquí y otros sectores" items={related} />}
 
   <AfterBooking />
   <LeadForm

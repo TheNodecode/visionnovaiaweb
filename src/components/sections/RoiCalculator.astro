@@ -22,8 +22,8 @@ const fmtVal = (v: number, unit: string) => v.toLocaleString('es-ES') + unit;
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-5">
         <div data-reveal><Eyebrow>Calculadora</Eyebrow></div>
-        <h2 id="roi-title" data-split class="mt-5 font-display text-[44px] italic leading-[1.02] text-cream text-balance md:text-[68px]">¿Cuánto dinero se te escapa cada mes?</h2>
-        <p class="mt-6 max-w-md text-base leading-relaxed text-muted text-pretty" data-reveal>Mueve los tres valores con los datos de tu clínica. Sin registro y sin enviar nada: el cálculo se hace en tu pantalla.</p>
+        <h2 id="roi-title" data-split class="mt-5 font-display text-[44px] italic leading-[1.02] text-cream text-balance md:text-[68px]">Explora un escenario de seguimiento.</h2>
+        <p class="mt-6 max-w-md text-base leading-relaxed text-muted text-pretty" data-reveal>Ajusta los valores para explorar un supuesto. No estima pérdidas reales ni ventas garantizadas. El cálculo se hace en tu pantalla, sin enviar los datos.</p>
 
         <div class="mt-10 flex flex-col gap-7" role="group" aria-label="Datos de tu negocio">
           {sliders.map((s) => (
@@ -48,7 +48,7 @@ const fmtVal = (v: number, unit: string) => v.toLocaleString('es-ES') + unit;
             <p class="mt-6 font-display text-[clamp(56px,13vw,128px)] italic leading-[0.9] tabular-nums">
               <span class="text-gold" data-roi-mes>{r.euroMes.toLocaleString('es-ES')}</span>
             </p>
-            <p class="mt-3 text-lg text-cream/85 md:text-xl">€ que se te escapan al mes</p>
+            <p class="mt-3 text-lg text-cream/85 md:text-xl">€ de facturación hipotética al mes</p>
 
             <div class="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-8">
               <div>
@@ -63,8 +63,8 @@ const fmtVal = (v: number, unit: string) => v.toLocaleString('es-ES') + unit;
           </div>
 
           <div class="relative mt-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <p class="max-w-xs text-xs leading-relaxed text-muted">Calculado con una tasa de cierre conservadora del 20&nbsp;%</p>
-            <Button data-open-form data-magnetic size="lg" class="w-full md:w-auto">Quiero recuperar ese dinero</Button>
+            <p class="max-w-xs text-xs leading-relaxed text-muted">Supuesto de cierre del 20&nbsp;%, no validado para tu clínica. No descuenta publicidad, honorarios ni costes del tratamiento.</p>
+            <Button data-open-form data-magnetic size="lg" class="w-full md:w-auto">Revisar mi caso</Button>
           </div>
         </div>
       </div>

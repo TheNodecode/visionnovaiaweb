@@ -6,8 +6,8 @@ import type { IconName } from '../components/ui/icon-names';
 
 /** Nota de resultados: no se garantizan clientes, citas ni resultados publicitarios. */
 export const RESULTS_NOTE = 'No garantizamos clientes, citas ni resultados de los anuncios: dependen de tu negocio, tu oferta y tu inversión. Lo que montamos y medimos contigo cada mes es la cadena completa: grabación, anuncios, respuesta rápida y CRM.';
-/** Texto exacto de la escasez real. */
-export const SCARCITY_TEXT = 'Hacemos pocos rodajes al mes, porque cada uno se prepara a mano. Si ahora mismo no tenemos hueco, te lo decimos antes de empezar.';
+/** Explicación del rodaje mensual; se conserva el identificador para los componentes existentes. */
+export const SCARCITY_TEXT = 'Vamos a tu clínica una vez al mes. Normalmente grabamos las piezas acordadas en una sesión de dos o tres horas, según lo que toque preparar.';
 export const PRICE_NOTE = 'Precio: propuesta a medida tras tu auditoría gratuita.';
 
 export type OfferId = 'grabacion' | 'redes' | 'ads' | 'whatsapp' | 'voz' | 'crm' | 'web' | 'informe' | 'aviso';
@@ -105,11 +105,11 @@ export const FIRST_MONTH: Week[] = [
   },
   {
     title: 'Lanzamos anuncios, activamos la IA y el CRM',
-    text: 'Las campañas salen con tus vídeos. El WhatsApp con IA y el agente de voz empiezan a atender, y cada contacto entra en NØVA.',
+    text: 'Las campañas salen con tus vídeos. Activamos el WhatsApp con IA y NØVA según el alcance acordado. El agente de voz se añade si lo has contratado.',
     deliverable: 'Desde aquí empieza a medirse el sistema',
   },
   {
-    title: 'Primeros clientes filtrados y primer informe',
+    title: 'Seguimiento y primer informe',
     text: 'Tu equipo empieza a hablar con contactos que ya han pasado el filtro. Cerramos la semana con el primer informe: qué funciona y qué ajustamos.',
     deliverable: 'Tu primer informe mensual',
   },

@@ -151,7 +151,7 @@ export const SECTOR_SALES: Record<SectorSlug, SectorSales> = {
 
   // ───────────────────────────── Medicina estética
   'medicina-estetica': {
-    order: ['pains', 'signature', 'demo', 'qualify', 'angles', 'offer', 'firstMonth', 'proof', 'roi', 'guarantee', 'objections'],
+    order: ['pains', 'offer', 'proof', 'firstMonth', 'guarantee', 'objections'],
     signature: {
       kind: 'split',
       id: 'tratamiento-explicado',
@@ -175,8 +175,8 @@ export const SECTOR_SALES: Record<SectorSlug, SectorSales> = {
     },
     brand: 'Tu clínica estética',
     offer: {
-      titleHtml: 'NovaScale para <span class="text-gold">medicina estética.</span>',
-      lead: 'Pensado para una clínica que quiere que la elijan por su equipo médico y no por el descuento del mes: contenido que explica, anuncios que dan confianza y una IA que convierte cada consulta de precio en una valoración.',
+      titleHtml: 'NØVA Scale 90 para <span class="text-gold">medicina estética.</span>',
+      lead: 'Pensado para una clínica que quiere que la elijan por su equipo médico y no por el descuento del mes: contenido que explica, anuncios que dan confianza y seguimiento administrativo para facilitar la reserva de una valoración.',
       patch: {
         grabacion: {
           title: 'Una jornada de grabación al mes en tu clínica estética',
@@ -260,7 +260,7 @@ export const SECTOR_SALES: Record<SectorSlug, SectorSales> = {
       },
       {
         q: '¿Y las fotos de antes y después?',
-        short: 'Se usan poco, con cuidado y solo con consentimiento.',
+        short: 'Requieren revisión normativa y derechos de uso.',
         a: 'Las normas sanitarias y las de Meta limitan mucho cómo se enseñan. La confianza la construimos con el equipo, el proceso y las explicaciones, que no dependen de mostrar a ningún paciente.',
       },
       {

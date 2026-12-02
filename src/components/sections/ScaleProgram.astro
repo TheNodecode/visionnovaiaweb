@@ -1,0 +1,56 @@
+---
+import Button from '../ui/Button.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const steps = [
+  { title: 'Un tratamiento con sentido para tu clínica', text: 'Revisamos margen, capacidad y demanda contigo. El equipo médico decide qué puede ofrecer y valida la información.' },
+  { title: 'Tu equipo en cámara, cada mes', text: 'Preparamos los guiones y dirigimos una sesión mensual, normalmente de dos o tres horas según las piezas acordadas. Entregamos el contenido listo para tus anuncios.' },
+  { title: 'Anuncios conectados con el seguimiento', text: 'Gestionamos Meta Ads y una página de campaña. NØVA reúne las consultas, las respuestas y el estado de cada oportunidad.' },
+  { title: 'Decisiones con datos de tu clínica', text: 'Revisamos contactos, citas y asistencias. Las ventas y los cobros se muestran cuando tu equipo los registra.' },
+];
+---
+<section id={compact ? 'scale-90' : 'oferta'} class="section-light bg-ink py-16 md:py-24" aria-labelledby="scale-title">
+  <div class="container-x">
+    <div class="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+      <div>
+        <Eyebrow>Medicina estética · NØVA Scale 90</Eyebrow>
+        <h2 id="scale-title" class="mt-4 font-display text-[clamp(2rem,4.5vw,3.8rem)] italic leading-[1.08] text-cream text-balance">Rodaje mensual. Captación. <span class="text-gold">Seguimiento hasta la cita.</span></h2>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">Un programa de 90 días para clínicas que quieren conectar su contenido, sus anuncios y la atención de cada consulta. Con NØVA incluido y un responsable de Vision Nova que coordina el trabajo.</p>
+        <p class="mt-4 text-base leading-relaxed text-muted">Desde El Vendrell, con desplazamientos acordados según tu ubicación. Conservas tus cuentas publicitarias y tu equipo mantiene el control de la atención.</p>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-surface p-6 sm:p-8">
+        <h3 class="font-display text-2xl italic text-cream">Una propuesta clara desde el principio.</h3>
+        <ul class="mt-5 space-y-3 text-base leading-relaxed text-cream/85">
+          <li>Rodaje cada mes y piezas acordadas por escrito.</li>
+          <li>Meta Ads, página de campaña, WhatsApp y CRM NØVA.</li>
+          <li>Preparación inicial incluida en la mensualidad.</li>
+          <li>Publicidad, plantillas de WhatsApp y desplazamientos detallados antes de contratar.</li>
+        </ul>
+        <div class="mt-6">
+          {compact ? <Button href="/sectores/medicina-estetica" class="w-full sm:w-auto">Ver el programa para estética</Button> : <Button data-open-form class="w-full sm:w-auto">Pedir mi auditoría gratuita</Button>}
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-muted">Precio y alcance cerrados tras revisar tu clínica. Sin cuota separada de puesta en marcha.</p>
+      </div>
+    </div>
+    {!compact && <>
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {steps.map(step => <article class="rounded-3xl border border-white/10 p-6 sm:p-8">
+          <h3 class="font-display text-2xl italic text-cream">{step.title}</h3>
+          <p class="mt-3 text-base leading-relaxed text-muted">{step.text}</p>
+        </article>)}
+      </div>
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        <details class="rounded-2xl border border-white/10 p-6">
+          <summary class="cursor-pointer text-base font-medium text-cream">Qué queda incluido y qué se acuerda aparte</summary>
+          <p class="mt-4 text-base leading-relaxed text-muted">El programa incluye rodaje mensual, producción acordada, gestión de Meta Ads, una página de campaña, NØVA y seguimiento administrativo. La publicación orgánica, el agente de voz, Google Ads, otras sedes y las integraciones a medida se presupuestan si los necesitas. Las plantillas de WhatsApp las paga la clínica; el desplazamiento queda acordado por escrito.</p>
+        </details>
+        <details class="rounded-2xl border border-white/10 p-6">
+          <summary class="cursor-pointer text-base font-medium text-cream">Qué necesitamos de tu equipo</summary>
+          <p class="mt-4 text-base leading-relaxed text-muted">Una persona que apruebe los guiones, disponibilidad para el rodaje y recepción que atienda las derivaciones y registre citas y ventas. Comprobamos la agenda y los recordatorios existentes antes de activar los nuestros. La IA no diagnostica ni sustituye una valoración médica.</p>
+        </details>
+      </div>
+      <p class="mt-8 max-w-4xl text-sm leading-relaxed text-muted">Los 90 días son el periodo inicial de trabajo, no una promesa de pacientes o facturación. Revisamos entregas y resultados contigo para decidir cómo continuar.</p>
+    </>}
+  </div>
+</section>

@@ -111,35 +111,35 @@ export const SECTORS: SectorPage[] = [
       'Marketing para clínicas de medicina estética: vídeos con tu equipo médico, anuncios en Instagram y una IA que atiende cada consulta y propone valoración.',
     hero: {
       eyebrow: 'Marketing para medicina estética',
-      title: 'Que te elijan por confianza,',
-      titleAccent: 'no por el precio más bajo de Instagram.',
-      lead: 'En estética, el paciente compara durante semanas antes de pedir valoración. Grabamos a tu equipo médico explicando cómo trabaja, convertimos esas piezas en campañas para tu zona y ponemos una IA a responder los mensajes con la información que tú apruebas, para que a valoración lleguen personas que ya te conocen.',
+      title: 'Tu clínica inspira confianza.',
+      titleAccent: 'Conecta esa confianza con cada consulta.',
+      lead: 'Grabamos a tu equipo una vez al mes, creamos tus anuncios y conectamos cada consulta con WhatsApp y NØVA. Un programa de 90 días para clínicas de medicina estética que quieren mejorar captación y seguimiento, con entregas claras.',
       bullets: [
-        'Contenido grabado con tu propio equipo médico',
-        'WhatsApp configurado para responder en menos de 60 s, también de noche',
+        'Rodaje mensual con tu propio equipo médico',
+        'Seguimiento administrativo por WhatsApp y NØVA incluido',
         'Aviso inmediato cuando hace falta una persona',
       ],
     },
     pains: [
       {
         icon: 'chat',
-        title: 'Mensajes de "¿cuánto cuesta?" que no piden cita',
-        text: 'Llegan muchas consultas con una pregunta de precio y poco más. Recepción contesta una por una y casi nadie da el paso de reservar valoración.',
+        title: 'Consultas que se quedan en un precio',
+        text: 'Si las consultas se quedan en un precio, revisamos qué información recibe la persona y cómo puede reservar una valoración.',
       },
       {
         icon: 'chart',
-        title: 'Competencia que vende a golpe de descuento',
-        text: 'Cadenas y centros de bajo coste llenan Instagram de ofertas. Si tu comunicación también gira en torno al precio, entras en una carrera que no te conviene ganar.',
+        title: 'Contenido que no explica tu diferencia',
+        text: 'Mostramos a tu equipo y su forma de trabajar para que puedas explicar tu propuesta sin depender de descuentos.',
       },
       {
         icon: 'bolt',
-        title: 'Consultas de madrugada que se enfrían',
-        text: 'Mucha gente se decide de noche, con el móvil en la mano y tras ver tres perfiles. Si a la mañana siguiente nadie le ha contestado, ya ha escrito a otro centro.',
+        title: 'Seguimiento que se interrumpe',
+        text: 'Organizamos respuestas, recordatorios y derivaciones para que recepción sepa qué consulta necesita atención y qué cita sigue pendiente.',
       },
       {
         icon: 'camera',
-        title: 'Un perfil bonito que no explica nada',
-        text: 'Imágenes cuidadas y frases inspiradoras, pero ni rastro de quién es la doctora, qué formación tiene el equipo o cómo es una primera valoración. Sin eso, la confianza no aparece.',
+        title: 'Anuncios sin una lectura clara del negocio',
+        text: 'Reunimos inversión, contactos y citas. Cuando registras asistencias y ventas, puedes revisar qué ocurre después del anuncio.',
       },
     ],
     contentIdeas: [
@@ -156,7 +156,7 @@ export const SECTORS: SectorPage[] = [
     faq: [
       {
         q: '¿Se pueden publicar fotos de antes y después?',
-        a: 'Es un terreno delicado: las normas de publicidad sanitaria y las de Meta limitan mucho cómo se muestran. Preferimos construir confianza con el equipo, el proceso y las explicaciones. Si quieres usar un caso real, lo revisamos contigo y solo con el consentimiento por escrito del paciente.',
+        a: 'Es un terreno delicado: las normas de publicidad sanitaria y las de Meta limitan mucho cómo se muestran. Preferimos construir confianza con el equipo, el proceso y las explicaciones. Antes de utilizar un caso real revisamos la normativa y los derechos de uso; el consentimiento del paciente, por sí solo, no autoriza cualquier anuncio.',
       },
       {
         q: '¿Qué contesta la IA cuando le piden el precio de un tratamiento?',
