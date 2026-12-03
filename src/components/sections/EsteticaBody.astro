@@ -118,3 +118,14 @@ const faq = [
 <Guarantee />
 
 <Faq title="Antes de decidir" items={faq} />
+
+<section class="bg-ink py-12 md:py-16" aria-labelledby="guides-title">
+  <div class="container-x">
+    <h2 id="guides-title" class="font-display text-2xl italic text-cream md:text-3xl">Guías para tu clínica</h2>
+    <ul class="mt-5 grid gap-3 md:grid-cols-3">
+      {[['como-conseguir-pacientes-clinica-medicina-estetica', 'Pacientes para tu clínica de estética: qué revisar primero'], ['recepcionista-virtual-ia-clinicas', 'Recepcionista virtual para clínicas: qué hace y qué no'], ['jornada-de-grabacion-contenido-negocio-local', 'Cómo preparar una jornada de grabación']].map(([slug, t]) => (
+        <li><a href={`/blog/${slug}`} class="flex min-h-16 items-center rounded-2xl border border-white/10 px-5 py-4 text-[15px] text-cream transition-colors hover:border-gold-400">{t}</a></li>
+      ))}
+    </ul>
+  </div>
+</section>

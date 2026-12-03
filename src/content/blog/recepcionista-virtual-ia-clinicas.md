@@ -2,11 +2,16 @@
 title: "Recepcionista virtual para clínicas: qué hace y qué no"
 description: "Qué puede hacer una recepcionista virtual con IA en una clínica dental o estética, qué no debe hacer y cómo combinarla con WhatsApp y una agenda real."
 date: 2026-07-22
-updated: 2026-11-05
+updated: 2026-12-03
 tags: ["Clínicas", "Recepcionista virtual"]
 readTime: 7
-related: ["/sistema-ia", "/whatsapp-business-api"]
+related: ["/sistema-ia", "/whatsapp-business-api", "/sectores/medicina-estetica"]
 readNext: ["whatsapp-clinicas-organizar-recepcion", "como-captar-pacientes-sin-perderlos-en-whatsapp"]
+author: "stiven"
+cta:
+  title: "¿Software o servicio?"
+  lead: "Cuéntanos cómo atiende hoy tu clínica y te decimos si necesitas solo el software o también captación y seguimiento."
+  button: "Revisar mi caso"
 ---
 Una **recepcionista virtual con IA** atiende los primeros mensajes de una clínica: responde dudas frecuentes con la información que tú apruebas, propone horas libres de la agenda y avisa a una persona cuando hace falta. No diagnostica, no da consejo clínico y no sustituye a tu equipo de recepción: le quita el trabajo repetitivo.
 
@@ -26,6 +31,18 @@ Una **recepcionista virtual con IA** atiende los primeros mensajes de una clíni
 
 - **WhatsApp y chat de tu web.** Con [NØVA](https://app.visionnovaia.com/empezar?sector=clinica&utm_source=visionnovaia&utm_medium=blog&utm_campaign=recepcionista-virtual-ia-clinicas), nuestro software, un asistente de IA atiende por WhatsApp y por el chat de la web, califica el contacto y propone horas de la agenda sin dobles reservas.
 - **Teléfono.** Para las llamadas, Visión Nova ofrece un [agente de voz con IA](/sistema-ia) como servicio aparte.
+
+## ¿Solo el software o el servicio completo?
+
+Son dos necesidades distintas. Conviene saber cuál es la tuya antes de contratar.
+
+| | Solo software (NØVA) | Servicio de Visión Nova |
+|---|---|---|
+| Para quién | Ya te llegan consultas y tu equipo quiere ordenarlas | Además necesitas que te conozca más gente |
+| Quién lo configura y lo usa | Tu equipo | Lo montamos contigo; tu equipo atiende a los pacientes |
+| Incluye grabación y anuncios | No | Sí, según lo acordado |
+
+Si buscas un sistema de atención a medida, mira [Sistema IA](/sistema-ia). Si diriges una clínica de medicina estética y quieres captación y seguimiento juntos, mira [el programa para estética](/sectores/medicina-estetica).
 
 ## Lo que una recepcionista virtual no debe hacer
 

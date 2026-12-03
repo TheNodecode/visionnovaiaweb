@@ -2,10 +2,16 @@
 title: "Captar pacientes dentales con Meta Ads: guía paso a paso"
 description: "Guía paso a paso para captar pacientes en una clínica dental con anuncios en Instagram y Facebook: oferta, creatividades, zona, seguimiento y qué medir."
 date: 2026-10-28
+updated: 2026-12-03
 tags: ["Clínicas dentales", "Meta Ads"]
 readTime: 9
-related: ["/publicidad-meta-ads", "/sistema-ia"]
+related: ["/publicidad-meta-ads", "/sistema-ia", "/sectores/clinicas-dentales"]
 readNext: ["ideas-de-videos-para-clinicas-dentales", "como-filtrar-contactos-cliente-cualificado"]
+author: "stiven"
+cta:
+  title: "¿Revisamos tus anuncios?"
+  lead: "Miramos tus anuncios y cómo recibes las consultas de tu clínica dental, y te decimos qué cambiaríamos."
+  button: "Auditoría para mi clínica dental"
 ---
 **Resumen rápido:** para conseguir pacientes con Meta Ads necesitas cuatro cosas bien hechas: una oferta de entrada clara (normalmente una valoración), vídeos en los que se vea a tu equipo, una zona de anuncios ajustada a tu radio real y una respuesta rápida a cada persona que escribe. Los anuncios solo abren la conversación. Lo que decide si hay cita es lo que pasa después.
 
@@ -63,7 +69,7 @@ La publicidad de servicios sanitarios tiene reglas propias que varían según la
 
 ## Cómo lo hacemos
 
-En [Visión Nova](/sectores/clinicas-dentales) grabamos el contenido en tu clínica, lo convertimos en anuncios y dejamos un sistema que atiende y filtra los contactos. Puedes ver material real de un cliente actual en la página del sector.
+En [Visión Nova](/sectores/clinicas-dentales) grabamos el contenido en tu clínica, lo convertimos en anuncios y dejamos un sistema que atiende y filtra los contactos. En la [página para clínicas dentales](/sectores/clinicas-dentales) puedes ver material real de un caso anterior.
 
 ## Preguntas frecuentes
 

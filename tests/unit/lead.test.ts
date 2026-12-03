@@ -50,6 +50,11 @@ describe('buildPayload', () => {
     expect(String(p.mensaje)).toContain('todo el sistema');
     expect(String(p.mensaje)).toContain('Clínica dental');
   });
+  it('anota por qué página entró y desde qué web, sin datos personales', () => {
+    const p = buildPayload(base, { pagina: '/contacto', search: '', attribution: { entrada: '/blog/x', procedencia: 'www.google.com' } });
+    expect(p).toMatchObject({ entrada: '/blog/x', procedencia: 'www.google.com' });
+    expect(String(p.mensaje)).toContain('Entró por /blog/x desde www.google.com.');
+  });
   it('usa sector_otro cuando el sector es "Otro"', () => {
     const p = buildPayload({ ...base, sector: 'Otro', sector_otro: 'Gimnasio' }, { pagina: '/', search: '' });
     expect(p.sector).toBe('Gimnasio');

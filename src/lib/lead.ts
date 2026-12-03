@@ -52,14 +52,19 @@ export function buildPayload(i: LeadInput, ctx: { pagina: string; search: string
   for (const k of ['utm_content', 'utm_term', 'fbclid', 'gclid']) { const v = attr(k); if (v) extra[k] = v; }
   const sector = i.sector === 'Otro' && i.sector_otro?.trim() ? i.sector_otro.trim() : i.sector;
   const servicio = i.servicio.join(', ');
-  const mensaje = i.mensaje?.trim() ||
+  const entrada = ctx.attribution?.entrada ?? '';
+  const procedencia = ctx.attribution?.procedencia ?? '';
+  const origenVisita = entrada ? ` Entró por ${entrada} desde ${procedencia}.` : '';
+  const base = i.mensaje?.trim() ||
     `Quiere: ${servicio}. Sector: ${sector}. Ticket medio: ${i.ticket_medio}. Publicidad: ${i.publicidad_actual}.`;
+  const mensaje = base + origenVisita;
   return {
     nombre: i.nombre.trim(), email: i.email.trim(), telefono: normalizePhone(i.telefono) ?? i.telefono.trim(),
     mensaje, origen: 'Web', servicio, sector, ticket_medio: i.ticket_medio, publicidad_actual: i.publicidad_actual,
     empresa: i.empresa.trim(), web: i.web?.trim() ?? '', pagina: ctx.pagina,
     utm_source: attr('utm_source'), utm_medium: attr('utm_medium'), utm_campaign: attr('utm_campaign'), ...extra,
     cualificado: isQualified(i),
+    ...(entrada ? { entrada, procedencia, fecha_solicitud: new Date().toISOString().slice(0, 10) } : {}),
   };
 }
 

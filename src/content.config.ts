@@ -12,6 +12,8 @@ const blog = defineCollection({
     readTime: z.number().optional(),
     related: z.array(z.string()).default([]),
     readNext: z.array(z.string()).default([]),
+    author: z.enum(['stiven']).optional(),
+    cta: z.object({ title: z.string(), lead: z.string(), button: z.string() }).optional(),
   }),
 });
 

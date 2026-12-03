@@ -20,6 +20,13 @@ export function captureAttribution() {
       const v = q.get(k);
       if (v && !saved[k]) { saved[k] = v.slice(0, 200); changed = true; }
     }
+    // Primera página de la visita y web de procedencia (solo el dominio): sin datos personales.
+    if (!saved.entrada) {
+      saved.entrada = location.pathname.slice(0, 200);
+      const ref = document.referrer ? new URL(document.referrer).hostname : '';
+      saved.procedencia = ref && ref !== location.hostname ? ref : 'directo';
+      changed = true;
+    }
     if (changed) sessionStorage.setItem(KEY, JSON.stringify(saved));
   } catch { /* almacenamiento no disponible */ }
 }

@@ -2,11 +2,16 @@
 title: "20 ideas de vídeos para clínicas dentales que dan confianza"
 description: "20 ideas de vídeo para redes y anuncios de clínicas dentales: tratamientos, equipo y dudas frecuentes. Con consejos de grabación y de normativa."
 date: 2026-10-28
-updated: 2026-11-05
+updated: 2026-12-03
 tags: ["Clínicas dentales", "Contenido"]
 readTime: 7
-related: ["/creacion-de-contenido", "/gestion-redes-sociales"]
+related: ["/creacion-de-contenido", "/gestion-redes-sociales", "/sectores/clinicas-dentales"]
 readNext: ["como-conseguir-pacientes-clinica-dental-meta-ads", "jornada-de-grabacion-contenido-negocio-local"]
+author: "stiven"
+cta:
+  title: "¿Lo grabamos en tu clínica?"
+  lead: "Revisamos tu contenido y tus anuncios y te decimos qué grabaríamos primero."
+  button: "Auditoría para mi clínica dental"
 ---
 Estas 20 ideas de vídeo sirven para que un paciente que no te conoce vea quién eres antes de pedir cita: quitar el miedo, explicar tratamientos, presentar al equipo y animar a reservar. Se pueden grabar en una sola jornada y reutilizar como anuncios.
 

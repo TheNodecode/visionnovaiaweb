@@ -2,10 +2,16 @@
 title: "Jornada de grabación para tu negocio: cómo prepararla"
 description: "Cómo preparar una jornada de grabación en tu negocio: guion, orden de planos, qué llevar, cómo aprovechar el día y cómo reutilizar el material."
 date: 2026-10-28
+updated: 2026-12-03
 tags: ["Contenido", "Vídeo"]
 readTime: 8
 related: ["/creacion-de-contenido", "/gestion-redes-sociales"]
 readNext: ["ideas-de-videos-para-clinicas-dentales", "meta-ads-inmobiliarias-captar-compradores-y-propietarios"]
+author: "stiven"
+cta:
+  title: "¿Grabamos en tu negocio?"
+  lead: "Cuéntanos qué quieres enseñar y vemos disponibilidad y qué entraría en una visita."
+  button: "Consultar disponibilidad"
 ---
 **Idea central:** una buena jornada de grabación se gana antes de encender la cámara. Con guiones, un orden de planos y el equipo del negocio avisado, un día de rodaje puede dar material para varias semanas de contenido y de anuncios.
 
@@ -17,6 +23,23 @@ readNext: ["ideas-de-videos-para-clinicas-dentales", "meta-ads-inmobiliarias-cap
 4. **Elige el día adecuado.** El de menos movimiento, para poder grabar con calma.
 5. **Avisa al equipo.** Quién sale, cómo vestir, qué traer.
 6. **Prepara el espacio.** Orden, buena luz, sin objetos que distraigan.
+
+## Cuánto tiempo hace falta
+
+En nuestro programa para clínicas de medicina estética hacemos una visita al mes, normalmente de dos a tres horas según las piezas acordadas. No cualquier producción cabe en ese tiempo: depende de cuántas personas salen, cuántos espacios se usan y qué hay que preparar.
+
+Este es un ejemplo de planificación, orientativo:
+
+| Tramo | Qué se hace |
+|---|---|
+| Primeros 20 minutos | Montaje, luz, sonido y repaso de guiones |
+| Siguiente hora | Explicaciones a cámara del responsable |
+| 40 minutos | Equipo, recepción y espacios |
+| Últimos 20 minutos | Planos de detalle y tomas que falten |
+
+![Stiven prepara la cámara durante un rodaje](/video/rodaje/detras.webp)
+
+*Foto de un rodaje nuestro.*
 
 ## Qué grabar en un mismo día
 
@@ -37,7 +60,7 @@ readNext: ["ideas-de-videos-para-clinicas-dentales", "meta-ads-inmobiliarias-cap
 
 ## Después de grabar
 
-El trabajo no termina con el rodaje. Hay que seleccionar, montar, subtitular y programar. Con una sola jornada se pueden producir piezas distintas: vídeos para redes, creatividades para anuncios y material para la web.
+El trabajo no termina con el rodaje. Hay que seleccionar, montar, subtitular y programar. Con una visita bien preparada se pueden producir piezas distintas: vídeos para redes, creatividades para anuncios y material para la web.
 
 ## Cómo reutilizar el material
 

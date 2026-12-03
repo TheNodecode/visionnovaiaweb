@@ -214,7 +214,7 @@ const novaLink = slug ? NOVA_LINKS[slug] : undefined;
   <RelatedLinks
     eyebrow={props.kind === 'city' ? `Para negocios de ${props.page.city}` : 'Sigue explorando'}
     title={props.kind === 'city' ? 'Sectores donde más encaja y todos los servicios' : 'Servicios y sectores relacionados'}
-    items={[...related.map((r) => ({ href: r.href, label: r.label, kind: r.sector ? 'Sector' : 'Servicio' })), ...(novaLink ? [{ ...novaLink, kind: 'Software' }] : [])]}
+    items={[...related.map((r) => ({ href: r.href, label: r.label, kind: r.sector ? 'Sector' : 'Servicio' })), ...(Astro.url.pathname.includes('agencia-marketing-el-vendrell') ? [{ href: '/blog/marketing-digital-el-vendrell-negocios-locales', label: 'Guía de marketing digital en El Vendrell', kind: 'Guía' }] : []), ...(novaLink ? [{ ...novaLink, kind: 'Software' }] : [])]}
   />
 
   {props.kind === 'city' && <Faq title={`Dudas de negocios de ${props.page.city}`} items={props.page.faq} />}

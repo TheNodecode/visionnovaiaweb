@@ -52,6 +52,17 @@ const schema = [
     areaServed: { '@type': 'Country', name: 'España' },
     audience: { '@type': 'BusinessAudience', name: label },
   },
+  ...(page.slug === 'medicina-estetica' ? [{
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: 'Cómo funciona NØVA Scale para clínicas de medicina estética',
+    description: 'Del anuncio a la cita: grabación, anuncios y seguimiento de consultas. Las pantallas y conversaciones son ejemplos de demostración.',
+    thumbnailUrl: SITE.url + '/video/scale/nova-scale-poster.jpg',
+    contentUrl: SITE.url + '/video/scale/nova-scale.mp4',
+    uploadDate: '2026-12-02T00:00:00+01:00',
+    duration: 'PT1M43S',
+    inLanguage: 'es-ES',
+  }] : []),
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
