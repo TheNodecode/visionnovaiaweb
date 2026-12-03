@@ -16,7 +16,6 @@ mkdirSync(IMG, { recursive: true });
 
 // [id, archivo origen, segundo de inicio]
 const clips = [
-  ['premium', 'Cem Valderas ads v/_Esta clínica no es para todos_ — Ángulo C Premium.mp4', 0],
   ['despacho', 'Cem Valderas ads v/El problema no es que un buen implante.mp4', 0],
   ['emocional', 'Cem Valderas ads v/No va de dientes_ — Ángulo A Emocional.mp4', 0],
   ['hueso', 'ads videos oct/clip 1 hueso.mp4', 1],

@@ -23,7 +23,6 @@ const clip = (id: string, label: string, alt: string): ClientPiece => ({
 
 /** Clips reales de una clínica dental (12 s, 540×960, sin audio). Selección sin pacientes: solo el equipo y la clínica. */
 export const CEM_CLIPS = {
-  premium: clip('premium', 'Anuncio: «Esta clínica no es para todos»', 'Anuncio en vídeo de una clínica dental: el doctor, con el rótulo de la clínica a su espalda, explica cómo trabajan, con subtítulos'),
   despacho: clip('despacho', 'El doctor da la cara', 'El doctor de una clínica dental habla a cámara desde su despacho, con subtítulos'),
   emocional: clip('emocional', 'Explicado desde su consulta', 'El doctor de una clínica dental habla a cámara sentado en el gabinete, con subtítulos'),
   hueso: clip('hueso', 'Motion graphics para anuncios', 'Pieza animada de una clínica dental: «cuando falta un diente, los demás se mueven», con el doctor y rótulos animados'),
@@ -49,7 +48,7 @@ export const CEM_CLINIC: ClientPiece[] = [
 ];
 
 /** Anuncios en vídeo. */
-export const CLIENT_ADS: ClientPiece[] = [CEM_CLIPS.premium, CEM_CLIPS.hueso];
+export const CLIENT_ADS: ClientPiece[] = [CEM_CLIPS.padres, CEM_CLIPS.hueso];
 
 /** Vídeos del doctor hablando a cámara, con subtítulos. */
 export const CLIENT_REELS: ClientPiece[] = [CEM_CLIPS.despacho, CEM_CLIPS.emocional, CEM_CLIPS.escaner];
@@ -61,7 +60,7 @@ export const HERO_BTS_POSTER = BTS_PHOTO.src;
 
 export interface Reel { src?: string; poster: string; label: string; alt?: string }
 /** Piezas del muro de contenido: el material real del cliente. */
-export const CONTENT_REELS: Reel[] = [...CLIENT_REELS, CEM_CLIPS.padres, CEM_CLIPS.premium].map((r) => ({ src: r.video, poster: r.src, label: r.label, alt: r.alt }));
+export const CONTENT_REELS: Reel[] = [...CLIENT_REELS, CEM_CLIPS.padres].map((r) => ({ src: r.video, poster: r.src, label: r.label, alt: r.alt }));
 
 /** Captura real de NØVA. Sin imagen, se dibuja un panel de ejemplo en HTML. */
 export const CRM_IMAGE: string | undefined = undefined;

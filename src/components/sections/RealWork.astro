@@ -43,8 +43,8 @@ const phone = (p: ClientPiece): Piece => ({ ...p, kind: 'phone' });
 // La portada ya enseña el anuncio de «motion graphics» y al doctor en su despacho; aquí, piezas distintas.
 const waiting: Piece = { ...CEM_CLINIC[1], kind: 'photo', tag: 'Donde grabamos', sizes: '(min-width: 1024px) 180px, 46vw' };
 const SETS: Record<'home' | 'dental', Piece[]> = {
-  home: [waiting, phone(CEM_CLIPS.emocional), phone(CEM_CLIPS.premium), phone(CEM_CLIPS.escaner), phone(CEM_CLIPS.padres)],
-  dental: [phone(CEM_CLIPS.despacho), phone(CEM_CLIPS.escaner), phone(CEM_CLIPS.padres), phone(CEM_CLIPS.premium), phone(CEM_CLIPS.emocional)],
+  home: [waiting, phone(CEM_CLIPS.emocional), phone(CEM_CLIPS.despacho), phone(CEM_CLIPS.escaner), phone(CEM_CLIPS.padres)],
+  dental: [phone(CEM_CLIPS.despacho), phone(CEM_CLIPS.escaner), phone(CEM_CLIPS.padres), phone(CEM_CLIPS.emocional)],
 };
 const all = SETS[set];
 const pieces = compact ? all.slice(0, 3) : all;
