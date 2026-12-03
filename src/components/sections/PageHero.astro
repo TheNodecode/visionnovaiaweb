@@ -1,12 +1,16 @@
 ---
 import Button from '../ui/Button.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
+import HeroTrio from './HeroTrio.astro';
+import { TRIOS } from '../../data/trios';
 import type { ClientPiece } from '../../data/media';
 
 interface Props { eyebrow: string; title: string; titleAccent?: string; lead: string; ctaLabel?: string; bullets?: string[];
   /** Pieza real del cliente en un móvil (solo el cartel: no pesa en el LCP). */
-  visual?: ClientPiece }
-const { eyebrow, title, titleAccent, lead, ctaLabel = 'Ver si mi negocio encaja', bullets = [], visual } = Astro.props;
+  visual?: ClientPiece;
+  /** Tres móviles con el detrás de cámaras (landing dental). */
+  trio?: keyof typeof TRIOS }
+const { eyebrow, title, titleAccent, lead, ctaLabel = 'Ver si mi negocio encaja', bullets = [], visual, trio } = Astro.props;
 ---
 <section class="relative isolate overflow-hidden bg-ink grain" aria-labelledby="page-title">
   <div class="starfield -z-10 opacity-60" aria-hidden="true"></div>
@@ -14,7 +18,7 @@ const { eyebrow, title, titleAccent, lead, ctaLabel = 'Ver si mi negocio encaja'
   <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-b from-transparent to-ink" aria-hidden="true"></div>
 
   <div class="container-x relative pb-16 pt-[calc(env(safe-area-inset-top)+150px)] md:pb-24 md:pt-48">
-    <div class:list={['max-w-4xl', visual && 'lg:max-w-[60%]']}>
+    <div class:list={['max-w-4xl', (visual || trio) && 'lg:max-w-[56%]']}>
       <div data-intro><Eyebrow>{eyebrow}</Eyebrow></div>
       <h1 id="page-title" data-intro style="--intro-delay: 80ms" class="mt-5 font-display text-[42px] italic leading-[1.03] text-cream text-balance md:mt-7 md:text-[76px]">
         {title}{titleAccent && <> <span class="text-gold">{titleAccent}</span></>}
@@ -35,6 +39,7 @@ const { eyebrow, title, titleAccent, lead, ctaLabel = 'Ver si mi negocio encaja'
         )}
       </div>
     </div>
+    {trio && <div class="mt-10 lg:absolute lg:right-5 lg:top-1/2 lg:mt-0 lg:w-[40%] lg:max-w-[460px] lg:-translate-y-[44%]"><HeroTrio {...TRIOS[trio]} /></div>}
     {visual && (
       <figure class="ph-visual" data-intro style="--intro-delay: 360ms">
         <div class="ph-phone">

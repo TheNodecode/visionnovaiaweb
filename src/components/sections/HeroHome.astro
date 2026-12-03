@@ -1,7 +1,8 @@
 ---
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
-import HeroShoot from './HeroShoot.astro';
+import HeroTrio from './HeroTrio.astro';
+import { TRIOS } from '../../data/trios';
 import { SITE } from '../../config/site';
 
 // Fila de confianza: lo que hacemos, en fichas compactas.
@@ -59,7 +60,7 @@ const sectors = ['Rodaje mensual', 'Anuncios en redes', 'WhatsApp y NØVA', 'Seg
     </div>
 
     <div class="w-full lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1" data-intro style="--intro-delay: 320ms">
-      <HeroShoot />
+      <HeroTrio {...TRIOS.home} />
     </div>
 
     <!-- una sola lista: bajo los móviles en el teléfono, bajo los botones en escritorio -->

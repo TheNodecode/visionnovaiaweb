@@ -3,7 +3,8 @@
 // propuesta → vídeo → problemas → cómo trabajamos → prueba → qué incluye → garantía → dudas → auditoría.
 import Button from '../ui/Button.astro';
 import ScaleVsl from './ScaleVsl.astro';
-import HeroShoot from './HeroShoot.astro';
+import HeroTrio from './HeroTrio.astro';
+import { TRIOS } from '../../data/trios';
 import AiAssistant from './AiAssistant.astro';
 import RealWork from './RealWork.astro';
 import Guarantee from './Guarantee.astro';
@@ -52,7 +53,7 @@ const faq = [
 ---
 <section class="relative isolate overflow-hidden bg-ink grain" aria-labelledby="page-title">
   <div class="starfield -z-10 opacity-60" aria-hidden="true"></div>
-  <div class="container-x grid items-center gap-10 pb-14 pt-[calc(env(safe-area-inset-top)+128px)] md:pb-20 md:pt-40 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+  <div class="container-x grid items-center gap-10 pb-14 pt-[calc(env(safe-area-inset-top)+128px)] md:pb-20 md:pt-40 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
     <div>
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400" data-intro>Marketing para clínicas de medicina estética</p>
       <h1 id="page-title" data-intro style="--intro-delay: 80ms" class="mt-4 font-display text-[34px] italic leading-[1.06] text-cream text-balance md:text-[52px] xl:text-[58px]">
@@ -67,7 +68,7 @@ const faq = [
         {['Una visita al mes', 'Normalmente 2–3 horas de grabación', 'Guiones y edición incluidos'].map((t) => <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>{t}</li>)}
       </ul>
     </div>
-    <HeroShoot />
+    <HeroTrio {...TRIOS.estetica} />
   </div>
 </section>
 
