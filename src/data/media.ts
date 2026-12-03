@@ -54,12 +54,6 @@ export const CLIENT_ADS: ClientPiece[] = [CEM_CLIPS.premium, CEM_CLIPS.hueso];
 /** Vídeos del doctor hablando a cámara, con subtítulos. */
 export const CLIENT_REELS: ClientPiece[] = [CEM_CLIPS.despacho, CEM_CLIPS.emocional, CEM_CLIPS.escaner];
 
-/** El detrás de cámaras en tamaño de móvil (300/440 px de ancho) para marcos pequeños. */
-export const BTS_PHOTO_SMALL: ClientPiece = {
-  src: '/img/clientes/stiven-detras-de-camaras-440.webp',
-  srcset: '/img/clientes/stiven-detras-de-camaras-300.webp 300w, /img/clientes/stiven-detras-de-camaras-440.webp 440w',
-  width: 440, height: 770, label: 'Detrás de cámaras', alt: BTS_PHOTO.alt,
-};
 
 /** Vídeo detrás de cámaras (sección que crece tras el hero). Sin vídeo, se muestra la foto real. */
 export const HERO_BTS_VIDEO: string | undefined = undefined;
@@ -85,9 +79,16 @@ export const AUDIO_DEMOS: AudioDemo[] = [
   { src: '/audio/demo-pizza.mp3', label: 'Pizzería', sector: 'restauracion' },
 ];
 
+/** El detrás de cámaras en tamaño de móvil (300/440 px de ancho) para marcos pequeños. */
+export const BTS_PHOTO_SMALL: ClientPiece = {
+  src: '/img/clientes/stiven-detras-de-camaras-440.webp',
+  srcset: '/img/clientes/stiven-detras-de-camaras-300.webp 300w, /img/clientes/stiven-detras-de-camaras-440.webp 440w',
+  width: 440, height: 770, label: 'Detrás de cámaras', alt: BTS_PHOTO.alt,
+};
+
 /** Composición de móviles del hero: material real de una clínica dental y el detrás de cámaras. */
 export const HERO_PHONES: ClientPiece[] = [
-  { ...CEM_CLIPS.hueso, label: 'Anuncio en Meta' },
-  BTS_PHOTO_SMALL,
-  { ...CEM_CLIPS.despacho, label: 'El doctor a cámara' },
+  { src: '/img/estetica/anuncio-piel.webp', width: 540, height: 1110, label: 'Anuncio de ejemplo', alt: 'Anuncio de ejemplo para una clínica de medicina estética' },
+  { src: '/img/estetica/asistente-ia.webp', width: 540, height: 1110, label: 'Asistente de IA', alt: 'Conversación de demostración con el asistente de IA de la clínica' },
+  { ...BTS_PHOTO_SMALL, label: 'Rodaje real' },
 ];

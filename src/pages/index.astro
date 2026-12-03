@@ -4,7 +4,7 @@ import LeadForm from '../components/form/LeadForm.astro';
 import HeroHome from '../components/sections/HeroHome.astro';
 import ScaleVsl from '../components/sections/ScaleVsl.astro';
 import ClinicPaths from '../components/sections/ClinicPaths.astro';
-import RealWork from '../components/sections/RealWork.astro';
+import AestheticShowcase from '../components/sections/AestheticShowcase.astro';
 import ProblemFilter from '../components/sections/ProblemFilter.astro';
 import OfferFlow from '../components/sections/OfferFlow.astro';
 import FirstMonth from '../components/sections/FirstMonth.astro';
@@ -26,11 +26,11 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'V
   schema={schema}
   preloadImage={{ href: '/video/hero-poster-1280.webp', srcset: '/video/hero-poster-640.webp 640w, /video/hero-poster-1280.webp 1280w, /video/hero-poster-1920.webp 1920w', sizes: '100vw' }}
 >
-  {/* Embudo: gancho → vídeo → elige tu clínica → prueba real → problema → oferta → primer mes → garantía → dudas → formulario. */}
+  {/* Embudo: gancho → vídeo → elige tu clínica → anuncios y asistente → problema → oferta → primer mes → garantía → dudas → formulario. */}
   <HeroHome />
   <ScaleVsl title="Del anuncio a la cita: míralo funcionando" kicker="Menos de dos minutos · Programa de medicina estética" />
   <ClinicPaths />
-  <RealWork />
+  <AestheticShowcase />
   <ProblemFilter />
   <span id="sistema" class="block scroll-mt-24"></span>
   <OfferFlow />

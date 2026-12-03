@@ -1,4 +1,5 @@
 ---
+import Button from '../ui/Button.astro';
 // VSL (home y landing de estética). Sin barra nativa: el vídeo lleva su propia barra de avance.
 interface Props { title?: string; kicker?: string }
 const { title = 'Cómo funciona NØVA Scale, en menos de dos minutos', kicker = 'Medicina estética · Con sonido' } = Astro.props;
@@ -15,7 +16,16 @@ const { title = 'Cómo funciona NØVA Scale, en menos de dos minutos', kicker = 
       <button type="button" data-vsl-play class="absolute inset-0 flex items-center justify-center bg-black/20" aria-label="Reproducir el vídeo con sonido">
         <span class="flex items-center gap-3 rounded-full bg-gold px-6 py-4 text-sm font-semibold shadow-xl transition-transform group-hover:scale-105 md:px-9 md:py-5 md:text-lg">▶ Ver el vídeo</span>
       </button>
+      <div data-vsl-end class="absolute inset-0 hidden flex-col items-center justify-center gap-3 bg-black/95 p-4 text-center">
+        <p class="font-display text-2xl italic text-white md:text-4xl">¿Lo vemos en tu clínica?</p>
+        <button type="button" data-open-form data-vsl-cta class="rounded-full bg-gold px-6 py-3 text-sm font-semibold md:px-9 md:py-4 md:text-lg">Pedir auditoría gratuita →</button>
+        <button type="button" data-vsl-again class="min-h-10 text-sm text-white underline underline-offset-4">Ver otra vez</button>
+      </div>
       <button type="button" data-vsl-full class="absolute right-2 top-2 hidden h-8 w-8 rounded-full bg-black/45 text-base leading-none text-white md:h-10 md:w-10" aria-label="Ver a pantalla completa">⛶</button>
+    </div>
+    <div class="mt-7 flex flex-col items-center gap-2">
+      <Button data-open-form size="lg" class="w-full sm:w-auto">Pedir auditoría gratuita de mi clínica →</Button>
+      <span class="text-sm text-muted">Revisamos tu caso y te decimos si encaja. Sin compromiso.</span>
     </div>
     <p class="mt-4 text-center text-sm opacity-70">Las pantallas, anuncios y conversaciones del vídeo son ejemplos de demostración.</p>
   </div>
@@ -27,7 +37,15 @@ const { title = 'Cómo funciona NØVA Scale, en menos de dos minutos', kicker = 
     play.addEventListener('click', () => void video.play());
     video.addEventListener('click', () => (video.paused ? void video.play() : video.pause()));
     video.addEventListener('play', () => { play.classList.add('hidden'); full.classList.remove('hidden'); });
-    video.addEventListener('pause', () => play.classList.remove('hidden'));
+    const end = box.querySelector<HTMLElement>('[data-vsl-end]')!;
+    const showEnd = (on: boolean) => { end.classList.toggle('hidden', !on); end.classList.toggle('flex', on); };
+    video.addEventListener('pause', () => { if (!video.ended) play.classList.remove('hidden'); });
+    video.addEventListener('play', () => showEnd(false));
+    video.addEventListener('ended', () => {
+      if (document.fullscreenElement) void document.exitFullscreen();
+      play.classList.add('hidden'); full.classList.add('hidden'); showEnd(true);
+    });
+    box.querySelector('[data-vsl-again]')!.addEventListener('click', () => { video.currentTime = 0; void video.play(); });
     full.addEventListener('click', () => {
       const v = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
       if (v.requestFullscreen) void v.requestFullscreen(); else v.webkitEnterFullscreen?.();
