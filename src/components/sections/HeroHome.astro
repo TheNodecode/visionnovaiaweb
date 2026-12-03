@@ -1,18 +1,18 @@
 ---
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
-import HeroPhones from './HeroPhones.astro';
+import HeroShoot from './HeroShoot.astro';
 import { SITE } from '../../config/site';
 
 // Fila de confianza: lo que hacemos, en fichas compactas.
 const chips = [
   { icon: 'camera' as const, text: 'Vídeo en tu clínica' },
-  { icon: 'megaphone' as const, text: 'Anuncios en Meta' },
+  { icon: 'megaphone' as const, text: 'Anuncios en Instagram y Facebook' },
   { icon: 'spark' as const, text: 'Respuesta rápida' },
   { icon: 'chart' as const, text: 'Informe claro' },
   { icon: 'chat' as const, text: SITE.metaPartner ? 'Meta Tech Provider' : 'WhatsApp Business API oficial' },
 ];
-const sectors = ['Rodaje mensual', 'Campañas de Meta', 'WhatsApp y NØVA', 'Seguimiento de citas'];
+const sectors = ['Rodaje mensual', 'Anuncios en redes', 'WhatsApp y NØVA', 'Seguimiento de citas'];
 ---
 <section class="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink" aria-labelledby="hero-title">
   <!-- Imagen de portada = elemento LCP: llega desde el HTML con prioridad alta (WebP 640/1280/1920) y el vídeo la sustituye con un fundido -->
@@ -37,28 +37,29 @@ const sectors = ['Rodaje mensual', 'Campañas de Meta', 'WhatsApp y NØVA', 'Seg
         Captación y seguimiento para clínicas
       </p>
 
-      <h1 id="hero-title" data-intro style="--intro-delay: 80ms" class="text-silver mt-6 max-w-[11em] font-display text-[44px] italic leading-[1.02] tracking-[-0.01em] text-balance md:text-[64px] lg:mt-7 lg:max-w-[12.5em] lg:text-[68px] xl:text-[76px]">
-        Haz que tu clínica se vea.
-        <span class="text-gold mt-1 block">Y que cada consulta tenga respuesta.</span>
+      <h1 id="hero-title" data-intro style="--intro-delay: 80ms" class="text-silver mt-6 max-w-[11em] font-display text-[36px] italic leading-[1.02] tracking-[-0.01em] text-balance md:text-[54px] lg:mt-7 lg:max-w-[12.5em] lg:text-[56px] xl:text-[62px]">
+        Damos a conocer tu clínica.
+        <span class="text-gold mt-1 block">Y acompañamos cada consulta hasta la reserva.</span>
       </h1>
 
       <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-cream/75 text-pretty md:mt-6 md:text-lg" data-intro style="--intro-delay: 200ms">
-        Grabamos a tu equipo, lanzamos los anuncios en Meta y damos seguimiento a cada contacto para que no se enfríe. Desde El Vendrell, para clínicas de Cataluña.
+        Grabamos contenido, gestionamos tus anuncios y damos seguimiento por WhatsApp. Para clínicas dentales y de medicina estética.
       </p>
 
       <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row" data-intro style="--intro-delay: 280ms">
         <Button size="lg" data-open-form data-magnetic class="w-full sm:w-auto">
-          Pedir auditoría gratuita de mi clínica
+          Solicitar mi auditoría gratuita
           <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </Button>
-        <Button size="lg" variant="glass" href="#video" class="w-full sm:w-auto">▶ Ver el vídeo (2 min)</Button>
+        <Button size="lg" variant="glass" href="#video" class="w-full sm:w-auto">Ver cómo funciona</Button>
       </div>
-      <a href="#tu-clinica" class="mt-5 text-sm text-cream underline decoration-gold-400/60 underline-offset-4">Para clínicas dentales y de medicina estética</a>
+      <a href="#tu-clinica" class="mt-5 text-sm text-cream underline decoration-gold-400/60 underline-offset-4">Elige tu clínica: dental o estética</a>
+      <p class="mt-2 text-xs text-muted">Desde El Vendrell, para clínicas de Cataluña.</p>
 
     </div>
 
     <div class="w-full lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1" data-intro style="--intro-delay: 320ms">
-      <HeroPhones />
+      <HeroShoot />
     </div>
 
     <!-- una sola lista: bajo los móviles en el teléfono, bajo los botones en escritorio -->

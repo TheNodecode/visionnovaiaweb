@@ -10,11 +10,11 @@ test('la portada general conduce al programa estético sin tarifa pública', asy
   await expect(page.getByRole('heading', { level: 1 })).toContainText('tu clínica');
   await page.getByRole('link', {name:'Ver el programa para estética', exact:true}).click();
   await expect(page).toHaveURL(/\/sectores\/medicina-estetica$/);
-  await expect(page.locator('#oferta')).toContainText('Rodaje cada mes');
-  await expect(page.locator('#oferta')).not.toContainText('1.480');
-  await page.getByText('Qué queda incluido y qué se acuerda aparte', {exact:true}).click();
-  await expect(page.locator('#oferta details[open]')).toContainText('Las plantillas de WhatsApp las paga la clínica');
-  await expect(page.locator('#primer-mes')).not.toContainText('agente de voz');
+  await expect(page.locator('#oferta')).toContainText('Una visita de grabación al mes');
+  await expect(page.locator('#oferta')).toContainText('plantillas de WhatsApp');
+  await expect(page.locator('main')).not.toContainText('1.480');
+  await expect(page.locator('#oferta')).toContainText('agente de voz');
+  await expect(page.locator('#oferta')).toContainText('se presupuestan si los necesitas');
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://www.visionnovaia.com/sectores/medicina-estetica');
 });
 
@@ -22,9 +22,9 @@ test('una solicitud estética conserva el sector y la atribución sin envíos re
   let body: any;
   await page.route('https://app.visionnovaia.com/api/conectar/**', async r => {body=r.request().postDataJSON();await r.fulfill({status:200,body:'{}'});});
   await page.goto('/sectores/medicina-estetica?utm_source=prueba-local&utm_campaign=scale90');
-  await page.locator('#oferta [data-open-form]').click();
+  await page.locator('#asistente [data-open-form]').click();
   const form=page.locator('#formulario');
-  await form.getByRole('button',{name:/todo el sistema/i}).click();
+  await form.getByRole('button',{name:/todo: grabación/i}).click();
   await form.getByRole('button',{name:/siguiente/i}).click();
   await form.getByRole('button',{name:/medicina estética/i}).click();
   await form.getByRole('button',{name:/más de 2.000/i}).click();

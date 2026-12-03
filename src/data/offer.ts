@@ -26,7 +26,7 @@ export interface OfferItem {
 export const OFFER_ITEMS: OfferItem[] = [
   {
     id: 'grabacion', icon: 'camera',
-    title: 'Una jornada de grabación al mes en tu negocio',
+    title: 'Una visita de grabación al mes en tu negocio',
     outcome: 'Te llevas los vídeos del mes hechos: guiones escritos para tu sector, filmmaker en tu local y edición en vertical lista para publicar.',
     tags: ['Guiones', 'Filmmaker', 'Edición'],
   },
@@ -99,7 +99,7 @@ export const FIRST_MONTH: Week[] = [
     deliverable: 'Guiones aprobados por ti',
   },
   {
-    title: 'Jornada de grabación en tu negocio',
+    title: 'Grabación en tu negocio',
     text: 'Vamos a tu local con el equipo. Tú y tu equipo dais la cara; nosotros llevamos el guion y dirigimos cada toma.',
     deliverable: 'Los vídeos del mes, editados',
   },
@@ -135,7 +135,7 @@ export const OBJECTIONS: Objection[] = [
   },
   {
     q: 'No tengo tiempo para grabar.',
-    short: 'Te pedimos un día al mes, el que acordemos contigo, y solo te necesitamos en tus tomas.',
+    short: 'Te pedimos una visita al mes, normalmente de dos o tres horas, y solo te necesitamos en tus tomas.',
     a: 'Llegamos con los guiones escritos y dirigimos cada toma. Tú solo haces lo que ya haces cada día: explicar tu trabajo. El resto del mes no tienes que pensar en contenido.',
   },
   {
@@ -160,14 +160,14 @@ export interface Step { title: string; text: string }
 export const AFTER_BOOKING: Step[] = [
   {
     title: 'Auditoría gratuita de tu negocio',
-    text: 'Vemos tu negocio, cómo te llegan hoy los clientes y dónde se pierden. Si no encajamos, te lo decimos en la misma llamada.',
+    text: 'Revisamos tus anuncios, tu contenido y cómo recibes las consultas. Te explicamos qué mejoraríamos y si podemos ayudarte.',
   },
   {
     title: 'Propuesta cerrada, sin letra pequeña',
-    text: 'Qué incluye, cuánto cuesta y qué cuenta como cliente filtrado en tu caso. Todo por escrito, para que decidas con calma.',
+    text: 'Qué incluye, cuánto cuesta y qué se paga aparte. Todo por escrito, para que decidas con calma.',
   },
   {
-    title: 'Si te encaja, reservas tu plaza',
-    text: 'Entras en la siguiente incorporación del mes y empezamos por la semana 1: auditoría y guiones.',
+    title: 'Si te encaja, ponemos fecha',
+    text: 'Acordamos el rodaje y los accesos, y empezamos por los guiones.',
   },
 ];

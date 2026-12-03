@@ -1,0 +1,119 @@
+---
+// Landing de estética: cada bloque responde una pregunta distinta.
+// propuesta → vídeo → problemas → cómo trabajamos → prueba → qué incluye → garantía → dudas → auditoría.
+import Button from '../ui/Button.astro';
+import ScaleVsl from './ScaleVsl.astro';
+import HeroShoot from './HeroShoot.astro';
+import AiAssistant from './AiAssistant.astro';
+import RealWork from './RealWork.astro';
+import Guarantee from './Guarantee.astro';
+import Faq from './Faq.astro';
+import type { SectorPage } from '../../data/sectors';
+
+interface Props { page: SectorPage }
+const { page } = Astro.props;
+const h2 = 'font-display text-[clamp(2rem,4.5vw,3.4rem)] italic leading-[1.08] text-cream text-balance';
+const card = 'rounded-3xl border border-white/10 bg-surface p-6 sm:p-8';
+const problems = [
+  { title: 'Preguntan, pero no reservan', text: 'La persona pide información y la conversación se queda a medias antes de la valoración.' },
+  { title: 'Cuesta mantener el contenido', text: 'Entre paciente y paciente, grabar, editar y tener los anuncios al día se va aplazando.' },
+  { title: 'No sabes qué acaba en cita', text: 'Llegan consultas, pero no está claro cuáles terminan reservando ni de qué anuncio venían.' },
+];
+const steps = [
+  { title: 'Grabamos a tu equipo', text: 'Una visita al mes, normalmente de 2 a 3 horas. Traemos los guiones preparados, dirigimos las tomas y editamos.' },
+  { title: 'Lanzamos tus anuncios', text: 'Anuncios en Instagram y Facebook, con una página dedicada al tratamiento que anunciamos.' },
+  { title: 'Damos seguimiento', text: 'Respondemos las consultas por WhatsApp y ayudamos a reservar. Tu equipo atiende al paciente.' },
+];
+const included = [
+  'Una visita de grabación al mes y las piezas acordadas, con guion y edición',
+  'Gestión de tus anuncios en Instagram y Facebook',
+  'Una página dedicada al tratamiento que anunciamos',
+  'Seguimiento por WhatsApp y NØVA, el panel de cada consulta',
+  'Preparación inicial, dentro de la mensualidad',
+  'Revisión mensual de contactos, citas y asistencias',
+];
+const clinic = [
+  'Una persona que apruebe los guiones y la información',
+  'Las personas que vayan a salir en cámara, el día del rodaje',
+  'Acceso a vuestra cuenta de anuncios',
+  'Recepción que atienda los avisos y anote citas, asistencias y ventas',
+  'Las valoraciones y las preguntas médicas, siempre con tus profesionales',
+];
+const faq = [
+  { q: '¿Qué recibo con la auditoría gratuita?', a: 'Revisamos tus anuncios, tu contenido y cómo recibes las consultas. Te explicamos qué mejoraríamos y si podemos ayudarte.' },
+  { q: '¿Cuánto tiempo tengo que dedicar al rodaje?', a: 'Vamos una vez al mes. Normalmente son dos o tres horas, según las piezas acordadas. Antes de ir concretamos quién tiene que participar.' },
+  { q: '¿Qué se paga aparte de la mensualidad?', a: 'La inversión publicitaria, las plantillas de WhatsApp, los desplazamientos y las ampliaciones. Todo queda detallado en la propuesta antes de contratar.' },
+  { q: '¿Incluye publicar en mis redes o un agente de voz?', a: 'No de serie. La publicación orgánica, el agente de voz, Google Ads, otras sedes y las integraciones especiales se presupuestan aparte.' },
+  { q: '¿Garantizáis pacientes o ventas?', a: 'No. La garantía cubre tener los vídeos hechos y la campaña en marcha en treinta días. No garantizamos pacientes, facturación, coste por contacto ni resultados médicos.' },
+  { q: '¿Cuánto dura el programa?', a: 'El periodo inicial es de 90 días. Al terminar revisamos contigo lo entregado y lo ocurrido para decidir cómo seguir.' },
+  { q: '¿Qué hace la IA y qué hace mi equipo?', a: 'La IA responde dudas habituales, propone cita y avisa a tu equipo cuando debe intervenir. No hace diagnósticos ni sustituye una valoración médica.' },
+  ...page.faq.filter((f) => /antes y después|pacientes/.test(f.q)),
+];
+---
+<section class="relative isolate overflow-hidden bg-ink grain" aria-labelledby="page-title">
+  <div class="starfield -z-10 opacity-60" aria-hidden="true"></div>
+  <div class="container-x grid items-center gap-10 pb-14 pt-[calc(env(safe-area-inset-top)+128px)] md:pb-20 md:pt-40 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400" data-intro>Marketing para clínicas de medicina estética</p>
+      <h1 id="page-title" data-intro style="--intro-delay: 80ms" class="mt-4 font-display text-[34px] italic leading-[1.06] text-cream text-balance md:text-[52px] xl:text-[58px]">
+        Más personas interesadas en tu clínica. <span class="text-gold">Un seguimiento que les ayude a reservar.</span>
+      </h1>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-muted text-pretty md:text-lg" data-intro style="--intro-delay: 160ms">Grabamos a tu equipo, creamos tus anuncios y atendemos las consultas por WhatsApp para ayudar a convertir el interés en una valoración. Tú y tu equipo os encargáis de atender al paciente.</p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row" data-intro style="--intro-delay: 240ms">
+        <Button size="lg" data-open-form class="w-full sm:w-auto">Solicitar mi auditoría gratuita</Button>
+        <Button size="lg" variant="glass" href="#video" class="w-full sm:w-auto">Ver cómo funciona</Button>
+      </div>
+      <ul class="mt-6 flex flex-col gap-1.5 text-sm text-cream/85 sm:flex-row sm:flex-wrap sm:gap-x-6">
+        {['Una visita al mes', 'Normalmente 2–3 horas de grabación', 'Guiones y edición incluidos'].map((t) => <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>{t}</li>)}
+      </ul>
+    </div>
+    <HeroShoot />
+  </div>
+</section>
+
+<ScaleVsl title="Así funciona, en menos de dos minutos" kicker="Con sonido" />
+
+<section id="problema" class="bg-ink py-16 md:py-24" aria-labelledby="problems-title">
+  <div class="container-x">
+    <h2 id="problems-title" class={h2}>¿Te pasa <span class="text-gold">alguna de estas?</span></h2>
+    <ul class="mt-8 grid gap-5 md:grid-cols-3">
+      {problems.map((p) => <li class={card}><h3 class="font-display text-2xl italic text-cream">{p.title}</h3><p class="mt-3 text-base leading-relaxed text-muted">{p.text}</p></li>)}
+    </ul>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted">No todas las clínicas tienen el mismo problema: algunas necesitan que las conozca más gente y otras, atender mejor a quien ya pregunta.</p>
+  </div>
+</section>
+
+<section id="como-trabajamos" class="section-light py-16 md:py-24" aria-labelledby="how-title">
+  <div class="container-x">
+    <h2 id="how-title" class={h2}>Cómo <span class="text-gold">trabajamos.</span></h2>
+    <ol class="mt-8 grid gap-5 md:grid-cols-3">
+      {steps.map((s, i) => <li class={card}><span class="font-display text-3xl italic text-gold-400" aria-hidden="true">{i + 1}</span><h3 class="mt-2 font-display text-2xl italic text-cream">{s.title}</h3><p class="mt-3 text-base leading-relaxed text-muted">{s.text}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<AiAssistant />
+
+<RealWork compact set="dental" cta={false}
+  titleHtml='Cómo se ve <span class="text-gold">nuestra producción.</span>'
+  lead="Piezas de una colaboración anterior con una clínica dental. Demuestran cómo grabamos y editamos; no son resultados en medicina estética." />
+
+<section id="oferta" class="bg-ink py-16 md:py-24" aria-labelledby="offer-title">
+  <div class="container-x">
+    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">NØVA Scale · Nuestro programa para estética</p>
+    <h2 id="offer-title" class:list={[h2, 'mt-3']}>Qué incluye y <span class="text-gold">qué pones tú.</span></h2>
+    <div class="mt-8 grid gap-5 lg:grid-cols-2">
+      {[['Nosotros ponemos', included], ['Tu clínica aporta', clinic]].map(([t, items]) => (
+        <div class={card}>
+          <h3 class="font-display text-2xl italic text-cream">{t}</h3>
+          <ul class="mt-5 flex flex-col gap-3">{(items as string[]).map((x) => <li class="flex gap-3 text-base leading-relaxed text-cream/85"><span class="text-gold-400" aria-hidden="true">✓</span>{x}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 max-w-3xl text-sm leading-relaxed text-muted">Aparte: inversión publicitaria, plantillas de WhatsApp, desplazamientos y ampliaciones, detallados en la propuesta. Publicación orgánica, agente de voz, Google Ads e integraciones especiales se presupuestan si los necesitas.</p>
+  </div>
+</section>
+
+<Guarantee />
+
+<Faq title="Antes de decidir" items={faq} />

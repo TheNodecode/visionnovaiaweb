@@ -8,3 +8,4 @@
 - [CEM media 9/11/2026](vision-nova-cem-media-2026-11-09.md) — vídeos/anuncios reales de CEM en home y dental, sin pacientes; script y pendientes
 - [Plan enlaces y artículos 16/11/2026](vision-nova-seo-2026-11-16.md) — borradores pendientes de OK, Search Console, 15 backlinks
 - [NØVA Scale 90 · 2/12/2026](vision-nova-scale90-2026-12-02.md) — portada general, landing estética, rodaje mensual, garantía a 30 días, validación y publicación autorizada por Stiven.
+- [Estética y portada 3/12/2026](vision-nova-estetica-2026-12-03.md) — textos, estructura, imágenes y pendientes vigentes

@@ -226,7 +226,7 @@ export const SECTOR_SALES: Record<SectorSlug, SectorSales> = {
         { q: '¿Te va bien pasar por una valoración con la doctora?', why: 'Convierte la pregunta de precio en una cita, que es donde se decide de verdad.' },
       ],
       card: {
-        name: 'Laura M.',
+        name: 'Ana M.',
         source: 'Instagram · anuncio de valoración facial · 23:40',
         fields: [
           { k: 'Quiere tratar', v: 'Manchas en la cara' },

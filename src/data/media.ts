@@ -86,9 +86,3 @@ export const BTS_PHOTO_SMALL: ClientPiece = {
   width: 440, height: 770, label: 'Detrás de cámaras', alt: BTS_PHOTO.alt,
 };
 
-/** Composición de móviles del hero: material real de una clínica dental y el detrás de cámaras. */
-export const HERO_PHONES: ClientPiece[] = [
-  { src: '/img/estetica/anuncio-piel.webp', width: 540, height: 1110, label: 'Anuncio de ejemplo', alt: 'Anuncio de ejemplo para una clínica de medicina estética' },
-  { src: '/img/estetica/asistente-ia.webp', width: 540, height: 1110, label: 'Asistente de IA', alt: 'Conversación de demostración con el asistente de IA de la clínica' },
-  { ...BTS_PHOTO_SMALL, label: 'Rodaje real' },
-];

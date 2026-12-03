@@ -4,7 +4,7 @@ import LeadForm from '../components/form/LeadForm.astro';
 import HeroHome from '../components/sections/HeroHome.astro';
 import ScaleVsl from '../components/sections/ScaleVsl.astro';
 import ClinicPaths from '../components/sections/ClinicPaths.astro';
-import AestheticShowcase from '../components/sections/AestheticShowcase.astro';
+import AiAssistant from '../components/sections/AiAssistant.astro';
 import ProblemFilter from '../components/sections/ProblemFilter.astro';
 import OfferFlow from '../components/sections/OfferFlow.astro';
 import FirstMonth from '../components/sections/FirstMonth.astro';
@@ -26,11 +26,11 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'V
   schema={schema}
   preloadImage={{ href: '/video/hero-poster-1280.webp', srcset: '/video/hero-poster-640.webp 640w, /video/hero-poster-1280.webp 1280w, /video/hero-poster-1920.webp 1920w', sizes: '100vw' }}
 >
-  {/* Embudo: gancho → vídeo → elige tu clínica → anuncios y asistente → problema → oferta → primer mes → garantía → dudas → formulario. */}
+  {/* Embudo: gancho → vídeo → elige tu clínica → seguimiento → problema → oferta → primer mes → garantía → dudas → formulario. */}
   <HeroHome />
-  <ScaleVsl title="Del anuncio a la cita: míralo funcionando" kicker="Menos de dos minutos · Programa de medicina estética" />
+  <ScaleVsl title="Del anuncio a la cita, paso a paso" kicker="Menos de dos minutos · Programa de medicina estética" />
   <ClinicPaths />
-  <AestheticShowcase />
+  <AiAssistant />
   <ProblemFilter />
   <span id="sistema" class="block scroll-mt-24"></span>
   <OfferFlow />
@@ -40,6 +40,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'V
   <ForWho tone="light" />
   <Faq items={HOME_FAQ} />
   <AfterBooking />
-  <LeadForm id="formulario" variant="full" heading="Pide la auditoría gratuita de tu clínica" lead="5 preguntas rápidas. Si encajamos, te preparamos una auditoría gratuita de tu negocio." />
+  <LeadForm id="formulario" variant="full" heading="Solicita tu auditoría gratuita" lead="Revisamos tus anuncios, tu contenido y cómo recibes las consultas. Te explicamos qué mejoraríamos y si podemos ayudarte." />
   <SoftwareNova tone="light" compact />
 </BaseLayout>

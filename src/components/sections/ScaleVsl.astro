@@ -1,15 +1,15 @@
 ---
 import Button from '../ui/Button.astro';
-// VSL (home y landing de estética). Sin barra nativa: el vídeo lleva su propia barra de avance.
+// VSL (home y landing de estética). Tras pulsar «Ver» aparecen los controles nativos: pausa, avance, volumen y pantalla completa.
 interface Props { title?: string; kicker?: string }
 const { title = 'Cómo funciona NØVA Scale, en menos de dos minutos', kicker = 'Medicina estética · Con sonido' } = Astro.props;
 ---
-<section id="video" class="section-light py-16 md:py-24">
+<section id="video" class="section-light scroll-mt-20 py-16 md:py-24">
   <div class="container-x">
     <p class="text-center text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">{kicker}</p>
     <h2 class="mx-auto mt-3 max-w-3xl text-center font-display text-3xl italic leading-tight text-balance md:text-5xl">{title}</h2>
     <div data-vsl class="group relative mx-auto mt-8 max-w-5xl overflow-hidden rounded-3xl shadow-2xl ring-1 ring-black/10">
-      <video class="block aspect-video w-full cursor-pointer" playsinline preload="none" poster="/video/scale/nova-scale-poster.jpg"
+      <video class="block aspect-video w-full scroll-mt-28" tabindex="0" playsinline preload="none" poster="/video/scale/nova-scale-poster.jpg"
         aria-label="Vídeo explicativo de NØVA Scale para clínicas de medicina estética">
         <source src="/video/scale/nova-scale.mp4" type="video/mp4" />
       </video>
@@ -21,10 +21,9 @@ const { title = 'Cómo funciona NØVA Scale, en menos de dos minutos', kicker = 
         <button type="button" data-open-form data-vsl-cta class="rounded-full bg-gold px-6 py-3 text-sm font-semibold md:px-9 md:py-4 md:text-lg">Pedir auditoría gratuita →</button>
         <button type="button" data-vsl-again class="min-h-10 text-sm text-white underline underline-offset-4">Ver otra vez</button>
       </div>
-      <button type="button" data-vsl-full class="absolute right-2 top-2 hidden h-8 w-8 rounded-full bg-black/45 text-base leading-none text-white md:h-10 md:w-10" aria-label="Ver a pantalla completa">⛶</button>
     </div>
     <div class="mt-7 flex flex-col items-center gap-2">
-      <Button data-open-form size="lg" class="w-full sm:w-auto">Pedir auditoría gratuita de mi clínica →</Button>
+      <Button data-open-form size="lg" class="w-full sm:w-auto">Solicitar mi auditoría gratuita →</Button>
       <span class="text-sm text-muted">Revisamos tu caso y te decimos si encaja. Sin compromiso.</span>
     </div>
     <p class="mt-4 text-center text-sm opacity-70">Las pantallas, anuncios y conversaciones del vídeo son ejemplos de demostración.</p>
@@ -33,23 +32,16 @@ const { title = 'Cómo funciona NØVA Scale, en menos de dos minutos', kicker = 
   document.querySelectorAll<HTMLElement>('[data-vsl]').forEach((box) => {
     const video = box.querySelector('video')!;
     const play = box.querySelector<HTMLButtonElement>('[data-vsl-play]')!;
-    const full = box.querySelector<HTMLButtonElement>('[data-vsl-full]')!;
-    play.addEventListener('click', () => void video.play());
-    video.addEventListener('click', () => (video.paused ? void video.play() : video.pause()));
-    video.addEventListener('play', () => { play.classList.add('hidden'); full.classList.remove('hidden'); });
+    play.addEventListener('click', () => { video.controls = true; void video.play(); video.focus(); });
+    video.addEventListener('play', () => { play.classList.add('hidden'); });
     const end = box.querySelector<HTMLElement>('[data-vsl-end]')!;
     const showEnd = (on: boolean) => { end.classList.toggle('hidden', !on); end.classList.toggle('flex', on); };
-    video.addEventListener('pause', () => { if (!video.ended) play.classList.remove('hidden'); });
     video.addEventListener('play', () => showEnd(false));
     video.addEventListener('ended', () => {
       if (document.fullscreenElement) void document.exitFullscreen();
-      play.classList.add('hidden'); full.classList.add('hidden'); showEnd(true);
+      showEnd(true);
     });
     box.querySelector('[data-vsl-again]')!.addEventListener('click', () => { video.currentTime = 0; void video.play(); });
-    full.addEventListener('click', () => {
-      const v = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
-      if (v.requestFullscreen) void v.requestFullscreen(); else v.webkitEnterFullscreen?.();
-    });
   });
 </script>
 </section>

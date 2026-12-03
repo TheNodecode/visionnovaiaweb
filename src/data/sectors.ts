@@ -110,15 +110,11 @@ export const SECTORS: SectorPage[] = [
     seoDescription:
       'Marketing para clínicas de medicina estética: vídeos con tu equipo médico, anuncios en Instagram y una IA que atiende cada consulta y propone valoración.',
     hero: {
-      eyebrow: 'Marketing para medicina estética',
-      title: 'Tu clínica inspira confianza.',
-      titleAccent: 'Conecta esa confianza con cada consulta.',
-      lead: 'Grabamos a tu equipo una vez al mes, creamos tus anuncios y conectamos cada consulta con WhatsApp y NØVA. Un programa de 90 días para clínicas de medicina estética que quieren mejorar captación y seguimiento, con entregas claras.',
-      bullets: [
-        'Rodaje mensual con tu propio equipo médico',
-        'Seguimiento administrativo por WhatsApp y NØVA incluido',
-        'Aviso inmediato cuando hace falta una persona',
-      ],
+      eyebrow: 'Marketing para clínicas de medicina estética',
+      title: 'Más personas interesadas en tu clínica.',
+      titleAccent: 'Un seguimiento que les ayude a reservar.',
+      lead: 'Grabamos a tu equipo, creamos tus anuncios y atendemos las consultas por WhatsApp para ayudar a convertir el interés en una valoración. Tú y tu equipo os encargáis de atender al paciente.',
+      bullets: ['Una visita al mes', 'Normalmente 2–3 horas de grabación', 'Guiones y edición incluidos'],
     },
     pains: [
       {

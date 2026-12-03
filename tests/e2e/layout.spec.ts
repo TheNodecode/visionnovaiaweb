@@ -49,7 +49,7 @@ test('hero: lo esencial queda sobre el pliegue', async ({ browser }) => {
     expect(await bottomOf('[data-open-form]')).toBeLessThanOrEqual(h);
     if (w >= 1024) {
       expect(await bottomOf('a[href="#video"]')).toBeLessThanOrEqual(h);
-      expect(await topOf('.hp-phone')).toBeLessThan(h - 120);
+      expect(await topOf('.hero-shot')).toBeLessThan(h - 120);
     }
     await ctx.close();
   }
@@ -130,7 +130,7 @@ const lightContrastFails = (page: import('@playwright/test').Page) => page.evalu
 // Cada landing tiene su propia composición: bloques que solo ella lleva.
 const LANDING_BLOCKS: Record<string, string[]> = {
   '/sectores/clinicas-dentales': ['#oferta', '#angulos', '#preguntas-ia', '#trabajo-real', '#primer-mes', '#objeciones'],
-  '/sectores/medicina-estetica': ['#tratamiento-explicado', '#oferta', '#angulos', '#preguntas-ia', '#asi-grabamos', '#primer-mes', '#objeciones'],
+  '/sectores/medicina-estetica': ['#video', '#problema', '#como-trabajamos', '#asistente', '#trabajo-real', '#oferta'],
   '/sectores/inmobiliarias': ['#dos-frentes', '#oferta', '#angulos', '#preguntas-ia', '#asi-grabamos', '#primer-mes', '#objeciones'],
   '/sectores/reformas': ['#obra-en-fases', '#oferta', '#angulos', '#preguntas-ia', '#asi-grabamos', '#primer-mes', '#objeciones'],
   '/creacion-de-contenido': ['#jornada', '#trabajo-real', '#oferta'],
@@ -149,7 +149,7 @@ test('cada landing lleva sus bloques propios, la garantía y «al reservar» ant
     for (const b of blocks) await expect(page.locator(b), `${path} ${b}`).toHaveCount(1);
     await expect(page.locator('#oferta'), path).toContainText(GUARANTEE);
     const ids = await page.locator('section[id]').evaluateAll((els) => els.map((e) => e.id));
-    expect(ids.indexOf('al-reservar'), path).toBe(ids.indexOf('formulario') - 1);
+    if (path !== '/sectores/medicina-estetica') expect(ids.indexOf('al-reservar'), path).toBe(ids.indexOf('formulario') - 1);
   }
   await page.goto('/sectores/reformas');
   await expect(page.locator('#angulos li')).toHaveCount(3);

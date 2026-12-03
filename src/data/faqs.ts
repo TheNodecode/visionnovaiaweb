@@ -21,7 +21,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: 'No tengo tiempo para grabar.',
-    a: 'Te pedimos una jornada con tu equipo. Llevamos los guiones escritos, dirigimos cada toma y no paramos tu agenda más de lo necesario.',
+    a: 'Te pedimos una visita al mes, normalmente de dos o tres horas según las piezas. Llevamos los guiones escritos, dirigimos cada toma y no paramos tu agenda más de lo necesario.',
   },
   {
     q: '¿Venís de verdad a grabar a mi negocio? ¿Y si estoy fuera de Madrid o Barcelona?',
