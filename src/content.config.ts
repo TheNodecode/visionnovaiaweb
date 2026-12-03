@@ -13,6 +13,8 @@ const blog = defineCollection({
     related: z.array(z.string()).default([]),
     readNext: z.array(z.string()).default([]),
     author: z.enum(['stiven']).optional(),
+    answer: z.string().optional(),
+    image: z.object({ src: z.string(), alt: z.string(), caption: z.string() }).optional(),
     cta: z.object({ title: z.string(), lead: z.string(), button: z.string() }).optional(),
   }),
 });

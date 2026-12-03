@@ -7,6 +7,8 @@ import { formatDate } from '../../lib/blog';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
 
+const estetica = posts.filter((p) => p.data.tags.includes('Medicina estética'));
+
 const schema = [{
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -33,6 +35,22 @@ const schema = [{
       <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted text-pretty md:text-lg" data-reveal>
         Artículos prácticos sobre chatbots, agentes de voz y visibilidad en asistentes de IA, escritos para quien dirige un negocio y no tiene tiempo para jerga.
       </p>
+    </div>
+  </section>
+
+  <section class="relative bg-ink pb-12 md:pb-16" aria-labelledby="blog-estetica">
+    <div class="container-x">
+      <h2 id="blog-estetica" class="font-display text-[28px] italic text-cream md:text-[36px]">Para clínicas de medicina estética</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {estetica.map((p) => (
+          <li>
+            <a href={`/blog/${p.id}`} class="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface transition-colors hover:border-gold-400/40">
+              {p.data.image && <img src={p.data.image.src} alt="" class="aspect-[16/10] w-full object-cover" loading="lazy" decoding="async" />}
+              <span class="p-4 text-[15px] leading-snug text-cream group-hover:text-gold-200">{p.data.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

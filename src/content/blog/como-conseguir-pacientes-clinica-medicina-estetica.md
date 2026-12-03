@@ -5,15 +5,15 @@ date: 2026-12-03
 author: "stiven"
 tags: ["Medicina estética", "Captación"]
 readTime: 6
+image: { src: "/img/estetica/aparato.webp", alt: "Aparato de tratamiento estético", caption: "Imagen ilustrativa de banco. No es una clínica cliente." }
+answer: "Antes de pagar más publicidad, averigua dónde se pierde la oportunidad: llegan pocas consultas, las consultas no reservan o las personas que reservan no acuden. Cada causa se arregla de forma distinta."
 related: ["/sectores/medicina-estetica"]
-readNext: ["recepcionista-virtual-ia-clinicas", "jornada-de-grabacion-contenido-negocio-local"]
+readNext: ["seguimiento-consultas-whatsapp-clinica-estetica", "videos-clinica-medicina-estetica-rodaje-mensual"]
 cta:
   title: "¿Dónde se te pierden?"
   lead: "En la auditoría gratuita revisamos tus anuncios, tu contenido y cómo recibes las consultas, y te decimos qué mejoraríamos."
   button: "Revisar mi caso"
 ---
-**Antes de pagar más publicidad, averigua en qué punto se pierde la oportunidad.** Una agenda con huecos puede tener tres causas distintas, y cada una se arregla de forma diferente: llegan pocas consultas, las consultas no reservan o las personas que reservan no acuden.
-
 ## Los tres números que necesitas
 
 Mira las últimas cuatro semanas y apunta:
