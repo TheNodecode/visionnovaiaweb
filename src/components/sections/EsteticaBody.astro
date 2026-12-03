@@ -1,12 +1,11 @@
 ---
 // Landing de estética: cada bloque responde una pregunta distinta.
-// propuesta → vídeo → problemas → cómo trabajamos → prueba → qué incluye → garantía → dudas → auditoría.
+// promesa y garantía → vídeo → cómo trabajamos → qué incluye → garantía → producción → asistente → dudas → auditoría.
 import Button from '../ui/Button.astro';
 import ScaleVsl from './ScaleVsl.astro';
 import HeroTrio from './HeroTrio.astro';
 import { TRIOS } from '../../data/trios';
 import AiAssistant from './AiAssistant.astro';
-import RealWork from './RealWork.astro';
 import Guarantee from './Guarantee.astro';
 import Faq from './Faq.astro';
 import type { SectorPage } from '../../data/sectors';
@@ -15,39 +14,36 @@ interface Props { page: SectorPage }
 const { page } = Astro.props;
 const h2 = 'font-display text-[clamp(2rem,4.5vw,3.4rem)] italic leading-[1.08] text-cream text-balance';
 const card = 'rounded-3xl border border-white/10 bg-surface p-6 sm:p-8';
-const problems = [
-  { title: 'Preguntan, pero no reservan', text: 'La persona pide información y la conversación se queda a medias antes de la valoración.' },
-  { title: 'Cuesta mantener el contenido', text: 'Entre paciente y paciente, grabar, editar y tener los anuncios al día se va aplazando.' },
-  { title: 'No sabes qué acaba en cita', text: 'Llegan consultas, pero no está claro cuáles terminan reservando ni de qué anuncio venían.' },
-];
 const steps = [
-  { title: 'Grabamos a tu equipo', text: 'Una visita al mes, normalmente de 2 a 3 horas. Traemos los guiones preparados, dirigimos las tomas y editamos.' },
-  { title: 'Lanzamos tus anuncios', text: 'Anuncios en Instagram y Facebook, con una página dedicada al tratamiento que anunciamos.' },
-  { title: 'Damos seguimiento', text: 'Respondemos las consultas por WhatsApp y ayudamos a reservar. Tu equipo atiende al paciente.' },
+  { title: 'Grabamos', text: 'Una visita al mes a tu clínica. Guiones y edición incluidos.' },
+  { title: 'Anunciamos', text: 'Tus vídeos en Instagram y Facebook, con una página para el tratamiento.' },
+  { title: 'Hacemos seguimiento', text: 'Cada consulta se responde por WhatsApp y queda anotada hasta la cita.' },
 ];
 const included = [
-  'Una visita de grabación al mes y las piezas acordadas, con guion y edición',
-  'Gestión de tus anuncios en Instagram y Facebook',
-  'Una página dedicada al tratamiento que anunciamos',
+  'Una visita de grabación al mes, con guion y edición',
+  'Tus anuncios en Instagram y Facebook',
+  'Una página para el tratamiento que anunciamos',
   'Seguimiento por WhatsApp y NØVA, el panel de cada consulta',
   'Preparación inicial, dentro de la mensualidad',
   'Revisión mensual de contactos, citas y asistencias',
 ];
 const clinic = [
-  'Una persona que apruebe los guiones y la información',
-  'Las personas que vayan a salir en cámara, el día del rodaje',
+  'Quien apruebe los guiones',
+  'Quien salga en cámara el día del rodaje',
   'Acceso a vuestra cuenta de anuncios',
-  'Recepción que atienda los avisos y anote citas, asistencias y ventas',
-  'Las valoraciones y las preguntas médicas, siempre con tus profesionales',
+  'Recepción que atienda avisos y anote citas',
+  'Las preguntas médicas, siempre vosotros',
+];
+const clips = [
+  { id: 'consulta', label: 'A cámara, en consulta' },
+  { id: 'camara', label: 'Plano cercano' },
 ];
 const faq = [
   { q: '¿Qué recibo con la auditoría gratuita?', a: 'Revisamos tus anuncios, tu contenido y cómo recibes las consultas. Te explicamos qué mejoraríamos y si podemos ayudarte.' },
   { q: '¿Cuánto tiempo tengo que dedicar al rodaje?', a: 'Vamos una vez al mes. Normalmente son dos o tres horas, según las piezas acordadas. Antes de ir concretamos quién tiene que participar.' },
   { q: '¿Qué se paga aparte de la mensualidad?', a: 'La inversión publicitaria, las plantillas de WhatsApp, los desplazamientos y las ampliaciones. Todo queda detallado en la propuesta antes de contratar.' },
-  { q: '¿Incluye publicar en mis redes o un agente de voz?', a: 'No de serie. La publicación orgánica, el agente de voz, Google Ads, otras sedes y las integraciones especiales se presupuestan aparte.' },
   { q: '¿Garantizáis pacientes o ventas?', a: 'No. La garantía cubre tener los vídeos hechos y la campaña en marcha en treinta días. No garantizamos pacientes, facturación, coste por contacto ni resultados médicos.' },
   { q: '¿Cuánto dura el programa?', a: 'El periodo inicial es de 90 días. Al terminar revisamos contigo lo entregado y lo ocurrido para decidir cómo seguir.' },
-  { q: '¿Qué hace la IA y qué hace mi equipo?', a: 'La IA responde dudas habituales, propone cita y avisa a tu equipo cuando debe intervenir. No hace diagnósticos ni sustituye una valoración médica.' },
   ...page.faq.filter((f) => /antes y después|pacientes/.test(f.q)),
 ];
 ---
@@ -59,11 +55,12 @@ const faq = [
       <h1 id="page-title" data-intro style="--intro-delay: 80ms" class="mt-4 font-display text-[34px] italic leading-[1.06] text-cream text-balance md:text-[52px] xl:text-[58px]">
         Más personas interesadas en tu clínica. <span class="text-gold">Un seguimiento que les ayude a reservar.</span>
       </h1>
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-muted text-pretty md:text-lg" data-intro style="--intro-delay: 160ms">Grabamos a tu equipo, creamos tus anuncios y atendemos las consultas por WhatsApp para ayudar a convertir el interés en una valoración. Tú y tu equipo os encargáis de atender al paciente.</p>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-muted text-pretty md:text-lg" data-intro style="--intro-delay: 160ms">Grabamos a tu equipo, llevamos tus anuncios y damos seguimiento a cada consulta por WhatsApp hasta la cita.</p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row" data-intro style="--intro-delay: 240ms">
         <Button size="lg" data-open-form class="w-full sm:w-auto">Solicitar mi auditoría gratuita</Button>
         <Button size="lg" variant="glass" href="#video" class="w-full sm:w-auto">Ver cómo funciona</Button>
       </div>
+      <p class="mt-5 max-w-xl rounded-2xl border border-gold-400/30 bg-surface px-4 py-3 text-sm leading-relaxed text-cream" data-intro style="--intro-delay: 280ms"><strong class="text-gold-200">Garantía:</strong> vídeos hechos y campaña en marcha en 30 días desde la fecha de rodaje y el acceso a tus anuncios. Si no cumplimos, el siguiente mes no pagas la gestión.</p>
       <ul class="mt-6 flex flex-col gap-1.5 text-sm text-cream/85 sm:flex-row sm:flex-wrap sm:gap-x-6">
         {['Una visita al mes', 'Normalmente 2–3 horas de grabación', 'Guiones y edición incluidos'].map((t) => <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>{t}</li>)}
       </ul>
@@ -74,30 +71,14 @@ const faq = [
 
 <ScaleVsl title="Así funciona, en menos de dos minutos" kicker="Con sonido" />
 
-<section id="problema" class="bg-ink py-16 md:py-24" aria-labelledby="problems-title">
-  <div class="container-x">
-    <h2 id="problems-title" class={h2}>¿Te pasa <span class="text-gold">alguna de estas?</span></h2>
-    <ul class="mt-8 grid gap-5 md:grid-cols-3">
-      {problems.map((p) => <li class={card}><h3 class="font-display text-2xl italic text-cream">{p.title}</h3><p class="mt-3 text-base leading-relaxed text-muted">{p.text}</p></li>)}
-    </ul>
-    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-muted">No todas las clínicas tienen el mismo problema: algunas necesitan que las conozca más gente y otras, atender mejor a quien ya pregunta.</p>
-  </div>
-</section>
-
 <section id="como-trabajamos" class="section-light py-16 md:py-24" aria-labelledby="how-title">
   <div class="container-x">
-    <h2 id="how-title" class={h2}>Cómo <span class="text-gold">trabajamos.</span></h2>
+    <h2 id="how-title" class={h2}>Tres pasos. <span class="text-gold">Tú atiendes al paciente.</span></h2>
     <ol class="mt-8 grid gap-5 md:grid-cols-3">
       {steps.map((s, i) => <li class={card}><span class="font-display text-3xl italic text-gold-400" aria-hidden="true">{i + 1}</span><h3 class="mt-2 font-display text-2xl italic text-cream">{s.title}</h3><p class="mt-3 text-base leading-relaxed text-muted">{s.text}</p></li>)}
     </ol>
   </div>
 </section>
-
-<AiAssistant />
-
-<RealWork compact set="dental" cta={false}
-  titleHtml='Cómo se ve <span class="text-gold">nuestra producción.</span>'
-  lead="Piezas de una colaboración anterior con una clínica dental. Demuestran cómo grabamos y editamos; no son resultados en medicina estética." />
 
 <section id="oferta" class="bg-ink py-16 md:py-24" aria-labelledby="offer-title">
   <div class="container-x">
@@ -117,15 +98,38 @@ const faq = [
 
 <Guarantee />
 
+<section id="trabajo-real" class="section-light py-16 md:py-24" aria-labelledby="work-title">
+  <div class="container-x">
+    <h2 id="work-title" class={h2}>Cómo se ve <span class="text-gold">nuestra producción.</span></h2>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">Dos planos de un rodaje anterior en una clínica dental. Enseñan cómo grabamos; no son un caso ni un resultado de medicina estética.</p>
+    <ul class="mt-8 grid max-w-4xl grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+      {clips.map((c) => (
+        <li>
+          <video class="aspect-[9/16] w-full rounded-3xl object-cover" data-inview-video src={`/video/cem/limpio-${c.id}.mp4`} poster={`/video/cem/limpio-${c.id}.jpg`} muted loop playsinline preload="none" aria-label={`${c.label}: rodaje anterior en una clínica dental`}></video>
+          <p class="mt-2 text-center text-[13px] text-muted">{c.label} · rodaje anterior</p>
+        </li>
+      ))}
+      <li class="col-span-2 md:col-span-1">
+        <img src="/img/estetica/tratamiento.webp" alt="Tratamiento facial en cabina" class="aspect-[4/3] w-full rounded-3xl object-cover md:aspect-[9/16]" loading="lazy" decoding="async" />
+        <p class="mt-2 text-center text-[13px] text-muted">Estética · imagen ilustrativa</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<AiAssistant />
+
 <Faq title="Antes de decidir" items={faq} />
 
 <section class="bg-ink py-12 md:py-16" aria-labelledby="guides-title">
   <div class="container-x">
     <h2 id="guides-title" class="font-display text-2xl italic text-cream md:text-3xl">Guías para tu clínica</h2>
     <ul class="mt-5 grid gap-3 md:grid-cols-3">
-      {[['como-conseguir-pacientes-clinica-medicina-estetica', 'Qué revisar primero si faltan pacientes'], ['seguimiento-consultas-whatsapp-clinica-estetica', 'Responder consultas por WhatsApp'], ['videos-clinica-medicina-estetica-rodaje-mensual', 'Preparar el rodaje de tus vídeos'], ['publicidad-medicina-estetica-instagram-google-normas', 'Qué no poner en un anuncio'], ['como-elegir-agencia-marketing-clinica-estetica', '9 preguntas antes de contratar agencia'], ['cuanto-invertir-anuncios-clinica-estetica', 'Cuánto invertir en anuncios']].map(([slug, t]) => (
+      {[['como-conseguir-pacientes-clinica-medicina-estetica', 'Qué revisar primero si faltan pacientes'], ['publicidad-medicina-estetica-instagram-google-normas', 'Qué no poner en un anuncio'], ['como-elegir-agencia-marketing-clinica-estetica', '9 preguntas antes de contratar agencia']].map(([slug, t]) => (
         <li><a href={`/blog/${slug}`} class="flex min-h-16 items-center rounded-2xl border border-white/10 px-5 py-4 text-[15px] text-cream transition-colors hover:border-gold-400">{t}</a></li>
       ))}
     </ul>
   </div>
 </section>
+
+<script>import '../../scripts/inview-video.ts';</script>

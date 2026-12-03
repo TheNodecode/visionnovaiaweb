@@ -130,7 +130,7 @@ const lightContrastFails = (page: import('@playwright/test').Page) => page.evalu
 // Cada landing tiene su propia composición: bloques que solo ella lleva.
 const LANDING_BLOCKS: Record<string, string[]> = {
   '/sectores/clinicas-dentales': ['#oferta', '#angulos', '#preguntas-ia', '#trabajo-real', '#primer-mes', '#objeciones'],
-  '/sectores/medicina-estetica': ['#video', '#problema', '#como-trabajamos', '#asistente', '#trabajo-real', '#oferta'],
+  '/sectores/medicina-estetica': ['#video', '#como-trabajamos', '#oferta', '#trabajo-real', '#asistente'],
   '/sectores/inmobiliarias': ['#dos-frentes', '#oferta', '#angulos', '#preguntas-ia', '#asi-grabamos', '#primer-mes', '#objeciones'],
   '/sectores/reformas': ['#obra-en-fases', '#oferta', '#angulos', '#preguntas-ia', '#asi-grabamos', '#primer-mes', '#objeciones'],
   '/creacion-de-contenido': ['#jornada', '#trabajo-real', '#oferta'],
