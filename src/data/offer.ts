@@ -171,3 +171,8 @@ export const AFTER_BOOKING: Step[] = [
     text: 'Acordamos el rodaje y los accesos, y empezamos por los guiones.',
   },
 ];
+
+// Garantía aprobada para NØVA Scale (medicina estética), no para el resto de ofertas.
+export const SCALE_GUARANTEE_START = 'desde el rodaje o desde que recibamos acceso a tu cuenta publicitaria, lo que ocurra más tarde';
+export const SCALE_GUARANTEE_WAIVER = 'Si no cumplimos, no cobramos la gestión del mes siguiente.';
+export const SCALE_GUARANTEE_COPY = `En 30 días naturales ${SCALE_GUARANTEE_START}, entregamos los vídeos acordados y activamos la campaña. ${SCALE_GUARANTEE_WAIVER}`;
