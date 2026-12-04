@@ -1,10 +1,11 @@
 ---
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
-import { SCARCITY_TEXT } from '../../data/offer';
+import { SCARCITY_TEXT, SCALE_GUARANTEE_START, SCALE_GUARANTEE_WAIVER } from '../../data/offer';
 
-interface Props { tone?: 'dark' | 'light' }
-const { tone = 'dark' } = Astro.props;
+interface Props { tone?: 'dark' | 'light'; variant?: 'default' | 'scale' | 'home' }
+const { tone = 'dark', variant = 'default' } = Astro.props;
+const isScale = variant !== 'default';
 ---
 <section class:list={['relative isolate overflow-hidden bg-ink py-14 md:py-20', tone === 'light' && 'section-light']} aria-labelledby="guarantee-title">
   <div class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[520px] w-[900px] max-w-[160vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(217_178_102/0.11),transparent)]" aria-hidden="true"></div>
@@ -17,9 +18,9 @@ const { tone = 'dark' } = Astro.props;
           <Icon name="shield" size={28} />
         </span>
         <div>
-          <h2 id="guarantee-title" class="text-[11px] font-medium uppercase tracking-[0.3em] text-gold-400">Garantía del primer mes</h2>
+          <h2 id="guarantee-title" class="text-[11px] font-medium uppercase tracking-[0.3em] text-gold-400">{variant === 'home' ? 'Garantía de NØVA Scale · Medicina estética' : 'Garantía del primer mes'}</h2>
           <p class="mt-3 font-display text-[28px] italic leading-[1.12] text-cream text-balance md:text-[36px] xl:text-[40px]">
-            En el primer mes, los vídeos hechos y la campaña en marcha. <span class="text-gold">Si no cumplimos, el siguiente mes no pagas la gestión.</span>
+            {isScale ? 'Entregamos los vídeos acordados y activamos la campaña.' : 'En el primer mes, los vídeos hechos y la campaña en marcha.'} <span class="text-gold">{isScale ? SCALE_GUARANTEE_WAIVER : 'Si no cumplimos, el siguiente mes no pagas la gestión.'}</span>
           </p>
         </div>
       </div>
@@ -27,9 +28,9 @@ const { tone = 'dark' } = Astro.props;
       <div class="flex flex-col justify-center gap-5 border-t border-white/10 bg-white/[0.02] p-7 sm:p-9 md:border-l md:border-t-0 md:p-10">
         <p class="flex items-baseline gap-3">
           <span class="font-display text-[56px] italic leading-none text-gold-200">30</span>
-          <span class="text-[11px] font-medium uppercase tracking-[0.24em] text-cream/80">días para tenerlo en marcha</span>
+          <span class="text-[11px] font-medium uppercase tracking-[0.24em] text-cream/80">{isScale ? 'días naturales' : 'días para tenerlo en marcha'}</span>
         </p>
-        <p class="text-[15px] leading-relaxed text-muted text-pretty">El mes cuenta desde que tenemos fecha de rodaje y acceso a tu cuenta de anuncios. No prometemos un número de pacientes ni un coste por contacto: dependen de tu oferta y de tu inversión, que siempre pagas tú. {SCARCITY_TEXT}</p>
+        <p class="text-[15px] leading-relaxed text-muted text-pretty">{isScale ? `El plazo se cuenta ${SCALE_GUARANTEE_START}.` : 'El mes cuenta desde que tenemos fecha de rodaje y acceso a tu cuenta de anuncios.'} No prometemos un número de pacientes ni un coste por contacto: dependen de tu oferta y de tu inversión, que siempre pagas tú. {SCARCITY_TEXT}</p>
         <Button data-open-form class="w-full sm:w-auto sm:self-start">
           Solicitar mi auditoría gratuita
           <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>

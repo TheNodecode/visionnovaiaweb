@@ -8,6 +8,7 @@ import { TRIOS } from '../../data/trios';
 import AiAssistant from './AiAssistant.astro';
 import Guarantee from './Guarantee.astro';
 import Faq from './Faq.astro';
+import { SCALE_GUARANTEE_COPY } from '../../data/offer';
 import type { SectorPage } from '../../data/sectors';
 
 interface Props { page: SectorPage }
@@ -42,7 +43,7 @@ const faq = [
   { q: '¿Qué recibo con la auditoría gratuita?', a: 'Revisamos tus anuncios, tu contenido y cómo recibes las consultas. Te explicamos qué mejoraríamos y si podemos ayudarte.' },
   { q: '¿Cuánto tiempo tengo que dedicar al rodaje?', a: 'Vamos una vez al mes. Normalmente son dos o tres horas, según las piezas acordadas. Antes de ir concretamos quién tiene que participar.' },
   { q: '¿Qué se paga aparte de la mensualidad?', a: 'La inversión publicitaria, las plantillas de WhatsApp, los desplazamientos y las ampliaciones. Todo queda detallado en la propuesta antes de contratar.' },
-  { q: '¿Garantizáis pacientes o ventas?', a: 'No. La garantía cubre tener los vídeos hechos y la campaña en marcha en treinta días. No garantizamos pacientes, facturación, coste por contacto ni resultados médicos.' },
+  { q: '¿Garantizáis pacientes o ventas?', a: `No. No garantizamos pacientes, facturación, coste por contacto ni resultados médicos. ${SCALE_GUARANTEE_COPY}` },
   { q: '¿Cuánto dura el programa?', a: 'El periodo inicial es de 90 días. Al terminar revisamos contigo lo entregado y lo ocurrido para decidir cómo seguir.' },
   ...page.faq.filter((f) => /antes y después|pacientes/.test(f.q)),
 ];
@@ -60,7 +61,7 @@ const faq = [
         <Button size="lg" data-open-form class="w-full sm:w-auto">Solicitar mi auditoría gratuita</Button>
         <Button size="lg" variant="glass" href="#video" class="w-full sm:w-auto">Ver cómo funciona</Button>
       </div>
-      <p class="mt-5 max-w-xl rounded-2xl border border-gold-400/30 bg-surface px-4 py-3 text-sm leading-relaxed text-cream" data-intro style="--intro-delay: 280ms"><strong class="text-gold-200">Garantía:</strong> vídeos hechos y campaña en marcha en 30 días desde la fecha de rodaje y el acceso a tus anuncios. Si no cumplimos, el siguiente mes no pagas la gestión.</p>
+      <p class="mt-5 max-w-xl rounded-2xl border border-gold-400/30 bg-surface px-4 py-3 text-sm leading-relaxed text-cream" data-intro style="--intro-delay: 280ms"><strong class="text-gold-200">Garantía:</strong> {SCALE_GUARANTEE_COPY}</p>
       <ul class="mt-6 flex flex-col gap-1.5 text-sm text-cream/85 sm:flex-row sm:flex-wrap sm:gap-x-6">
         {['Una visita al mes', 'Normalmente 2–3 horas de grabación', 'Guiones y edición incluidos'].map((t) => <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true"></span>{t}</li>)}
       </ul>
@@ -96,7 +97,7 @@ const faq = [
   </div>
 </section>
 
-<Guarantee />
+<Guarantee variant="scale" />
 
 <section id="trabajo-real" class="section-light py-16 md:py-24" aria-labelledby="work-title">
   <div class="container-x">
