@@ -148,4 +148,13 @@ const related = [
     lead={page.slug === 'medicina-estetica' ? 'Revisamos tus anuncios, tu contenido y cómo recibes las consultas. Te explicamos qué mejoraríamos y si podemos ayudarte.' : 'Unas preguntas rápidas. Si encajamos, te preparamos una auditoría gratuita de tu negocio.'}
     estetica={page.slug === 'medicina-estetica'}
   />
+
+  {page.slug === 'medicina-estetica' && (
+    <aside class="container-x pb-14 pt-2 text-sm leading-relaxed text-muted" aria-label="Especialidades">
+      ¿Tu clínica está especializada en injerto capilar?
+      <a href="/sectores/injerto-capilar" class="ml-1 inline-block py-2 font-medium text-gold-200 underline underline-offset-4">
+        Descubre NØVA Scale para clínicas capilares <span aria-hidden="true">→</span>
+      </a>
+    </aside>
+  )}
 </BaseLayout>
