@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/form/LeadForm.astro';
+import Button from '../../components/ui/Button.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import { SITE } from '../../config/site';
+
+const path = '/sectores/injerto-capilar';
+const title = 'Marketing para clínicas de injerto capilar | Visión Nova';
+const description = 'Contenido con tu equipo, campañas en Meta y seguimiento en WhatsApp con NØVA. Mide solicitudes, citas y valoraciones capilares atendidas.';
+const wa = `${SITE.whatsapp}?text=${encodeURIComponent('Hola, tengo una clínica capilar y quiero revisar nuestro proceso de captación y seguimiento con Visión Nova.')}`;
+const journey = [
+  { title: 'Consulta recibida', note: 'Sabes de qué anuncio o canal viene.' },
+  { title: 'Valoración agendada', note: 'Recepción confirma la cita y puede hacer seguimiento.' },
+  { title: 'Valoración atendida', note: 'Tu equipo registra si la persona acudió.' },
+];
+const steps = [
+  { title: 'Contenido con tu equipo', copy: 'Grabamos a quien realiza la valoración explicando qué sucede en la primera cita y qué dudas conviene llevar.' },
+  { title: 'Anuncios en Meta', copy: 'Llevamos el contenido de un tratamiento prioritario a una campaña con un objetivo definido.' },
+  { title: 'Página de valoración', copy: 'Damos una sola acción clara: solicitar una cita con la clínica, sin prometer que el tratamiento sea indicado.' },
+  { title: 'Seguimiento en NØVA', copy: 'Recepción ve las consultas, da seguimiento por WhatsApp y registra el estado de cada cita.' },
+];
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'NØVA Scale para clínicas capilares',
+  serviceType: 'Marketing y seguimiento comercial para clínicas de injerto capilar',
+  url: SITE.url + path,
+  description,
+  provider: { '@id': SITE.url + '/#org' },
+  areaServed: { '@type': 'Country', name: 'España' },
+  audience: { '@type': 'BusinessAudience', audienceType: 'Equipos de dirección de clínicas capilares' },
+}];
+---
+<BaseLayout title={title} description={description} path={path} schema={schema}>
+  <section class="cap-hero relative isolate bg-ink grain" aria-labelledby="cap-title">
+    <div class="container-x cap-hero-grid">
+      <div>
+        <Eyebrow>NØVA Scale · Clínicas capilares</Eyebrow>
+        <h1 id="cap-title" class="cap-title font-display italic text-cream">Del primer clic a la <span class="text-gold">valoración capilar.</span></h1>
+        <p class="cap-lead">Contenido con tu equipo médico, campañas en Meta y seguimiento por WhatsApp. Un solo recorrido para saber qué consultas se convierten en citas y quién acude a la clínica.</p>
+        <div class="cap-actions">
+          <Button href="#formulario" size="lg">Solicitar auditoría gratuita <span aria-hidden="true">→</span></Button>
+          <a href="#recorrido" class="cap-link">Ver cómo funciona <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="cap-journey">
+        <figcaption class="cap-caption"><span>NØVA / Seguimiento</span><span>Ejemplo ilustrativo</span></figcaption>
+        <ol class="cap-list" aria-label="Estados de una valoración capilar">
+          {journey.map(({ title, note }, i) => <li><span class="cap-number" aria-hidden="true">0{i + 1}</span><div><strong>{title}</strong><p>{note}</p></div></li>)}
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section id="recorrido" class="section-light cap-process scroll-mt-24" aria-labelledby="cap-process-title">
+    <div class="container-x">
+      <Eyebrow>El recorrido</Eyebrow>
+      <h2 id="cap-process-title" class="cap-heading font-display italic">Un tratamiento. Un proceso que puedes medir.</h2>
+      <ol class="cap-steps">
+        {steps.map(({ title, copy }, i) => <li><span aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{copy}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cap-fit" aria-labelledby="cap-fit-title">
+    <div class="container-x cap-fit-grid">
+      <h2 id="cap-fit-title" class="cap-heading font-display italic">¿Dónde se está perdiendo la cita?</h2>
+      <div>
+        <p>En la auditoría miramos qué pasa desde que alguien pregunta hasta que llega a la consulta. Si falta demanda, revisamos cómo os encuentran. Si hay solicitudes pero pocas se convierten en citas atendidas, empezamos por la respuesta, la agenda y la confirmación.</p>
+        <p>Trabajamos con la persona que coordina recepción o marketing. La clínica mantiene la valoración, el criterio médico y la decisión sobre el tratamiento.</p>
+      </div>
+    </div>
+  </section>
+
+  <LeadForm id="formulario" variant="compact" estetica
+    heading="Solicita tu auditoría capilar"
+    lead="Para responsables de clínica. Selecciona Medicina estética y completa los datos de tu centro; no incluyas datos de pacientes." />
+  <div class="container-x cap-fallback">
+    <p>Si prefieres escribir directamente: <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp de Visión Nova <span aria-hidden="true">↗</span></a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .cap-hero {
+    background: radial-gradient(ellipse at 86% 22%, #292116 0, transparent 57%), var(--color-ink);
+  }
+  .cap-hero-grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    padding-block: calc(env(safe-area-inset-top) + 145px) clamp(3.5rem, 8vw, 7rem);
+  }
+  .cap-title {
+    margin-top: 1.15rem;
+    font-size: clamp(2.75rem, 7vw, 6.25rem);
+    letter-spacing: -.025em;
+    line-height: .96;
+    text-wrap: balance;
+  }
+  .cap-lead { margin-top: 1.35rem; max-width: 40ch; color: var(--color-muted); font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.65; }
+  .cap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.5rem; margin-top: 1.75rem; }
+  .cap-link { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; color: var(--color-cream); font-size: .88rem; text-decoration: underline; text-underline-offset: .25em; }
+  .cap-journey { min-width: 0; align-self: center; border: 1px solid #554633; border-radius: 1rem; background: #171410; padding: clamp(1rem, 3vw, 1.8rem); }
+  .cap-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; margin-bottom: .6rem; color: #e3c28c; font-size: .71rem; letter-spacing: .095em; text-transform: uppercase; }
+  .cap-caption span:last-child { color: #b7ad9e; }
+  .cap-list li { display: grid; grid-template-columns: 2rem 1fr; gap: .6rem; padding-block: .9rem; border-top: 1px solid #504133; }
+  .cap-list strong { font-size: .97rem; }
+  .cap-list p { color: #bfb5a7; font-size: .82rem; line-height: 1.45; }
+  .cap-number { color: #e3c28c; font-size: .77rem; font-variant-numeric: tabular-nums; align-self: center; }
+  .cap-process { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .cap-heading { margin-top: .75rem; max-width: 19ch; font-size: clamp(2.5rem, 5.2vw, 4.65rem); line-height: 1.02; text-wrap: balance; }
+  .cap-steps { display: grid; gap: 1.35rem; margin-top: 2.25rem; }
+  .cap-steps li { border-top: 1px solid #aa997d; padding-top: 1rem; min-width: 0; }
+  .cap-steps span { color: #76541e; font-size: .73rem; font-variant-numeric: tabular-nums; }
+  .cap-steps h3 { margin-top: .45rem; color: var(--color-cream); font-size: 1.04rem; font-weight: 650; }
+  .cap-steps p { margin-top: .4rem; color: var(--color-muted); line-height: 1.55; }
+  .cap-fit { padding-block: clamp(2.75rem, 6vw, 5rem) 1rem; }
+  .cap-fit-grid { display: grid; gap: 1.2rem 3rem; align-items: start; }
+  .cap-fit p { max-width: 54ch; color: var(--color-muted); line-height: 1.65; }
+  .cap-fit p + p { margin-top: .75rem; }
+  .cap-fallback { color: var(--color-muted); text-align: center; padding-bottom: 4rem; font-size: .9rem; }
+  .cap-fallback a { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; color: var(--color-gold-200); text-decoration: underline; text-underline-offset: .25em; }
+  @media (min-width: 560px) { .cap-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) {
+    .cap-hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); padding-top: 12rem; }
+    .cap-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cap-fit-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; }
+  }
+</style>
