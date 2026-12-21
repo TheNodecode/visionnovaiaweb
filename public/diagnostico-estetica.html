@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de captación para clínicas estéticas | Visión Nova</title>
+<meta name="description" content="Calcula qué parte de las consultas de tu clínica estética pasa a valoración y a asistencia. Llévate los números a una auditoría de captación.">
+<meta name="robots" content="noindex,follow"><meta name="theme-color" content="#111011">
+<style>
+:root{color-scheme:dark;--ink:#111011;--panel:#1b1716;--line:#493c2c;--gold:#e5bf75;--warm:#f6eee0;--muted:#c7baab;--r:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--ink);color:var(--warm);font:16px/1.6 system-ui,sans-serif}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}a{color:inherit;text-underline-offset:.25em}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+header .wrap,footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 0}
+header,footer{border-block-end:1px solid var(--line);background:#121011}.brand{text-decoration:none;letter-spacing:.14em;font-size:.92em;font-weight:650}.star{color:var(--gold);font-size:1.75em;line-height:1;vertical-align:-.1em;margin-inline-end:.28em}
+.hero{background:radial-gradient(ellipse at 86% 28%,#322417 0%,transparent 55%);padding:75px 0 62px}.hero .wrap{display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(28px,6vw,86px);align-items:center}
+.kicker{text-transform:uppercase;letter-spacing:.18em;color:var(--gold);font-size:.76em;font-weight:750;margin:0 0 13px}
+h1,h2{font-family:Georgia,serif;font-style:italic;font-weight:400;line-height:1.02;letter-spacing:-.043em;margin:0 0 .4em}
+h1{font-size:clamp(2.85rem,6.6vw,6.15rem)}h1 em{color:var(--gold);font-weight:400}h2{font-size:clamp(2.1rem,4.2vw,3.8rem)}h3{margin:0 0 .35em;font-size:1.16rem;line-height:1.28}
+.hero p:not(.kicker){max-width:49ch}.lede{color:var(--muted);font-size:clamp(1.05rem,2vw,1.22rem);margin:0 0 20px}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cta,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid transparent;text-decoration:none;font-weight:750;background:var(--gold);color:#20170d}.btn.secondary{border-color:var(--line);background:transparent;color:var(--warm)}
+.note{color:var(--muted);font-size:.9rem}.panel,.preview,.result,.services article{border:1px solid var(--line);background:var(--panel);border-radius:var(--r)}
+.preview{padding:24px}.preview ol{margin:0;padding:0;list-style:none}.preview li{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.preview span small{display:block;color:var(--muted)}.preview strong{font:400 2.3em/1 Georgia,serif;color:var(--gold)}
+section.content{padding:58px 0;border-top:1px solid var(--line)}.diagnostic{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel,.result{padding:clamp(18px,3vw,30px)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}label{display:flex;flex-direction:column;gap:7px;line-height:1.3;font-weight:650;justify-content:space-between}
+input{width:100%;min-height:49px;border:1px solid var(--line);border-radius:10px;background:var(--ink);color:var(--warm);padding:6px 9px}input:invalid:not(:placeholder-shown){border-color:#e9a596}
+#alerta{color:#ffd4ca;min-height:1.4em;margin:9px 0 0}.result{min-height:240px}.result p{margin:0 0 9px}.result p:last-child{margin-bottom:0}.result .nums{display:grid;gap:6px;margin:12px 0;color:var(--gold);font-variant-numeric:tabular-nums}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.services article{padding:21px}.services article p{margin:0;color:var(--muted)}.last{display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,36px);background:#1b1716}.last p:last-child{margin:0}.last h2{font-size:clamp(1.9rem,4vw,3.1rem)}
+footer{color:var(--muted);font-size:.9em;border-top:1px solid var(--line);border-bottom:0}
+.skip:not(:focus){position:absolute;left:-1000px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){.hero .wrap,.diagnostic,.last{grid-template-columns:1fr}.hero{padding-block:52px 44px}.preview{max-width:520px}}@media(max-width:570px){.wrap{width:calc(100% - 30px)}.services,.fields{grid-template-columns:1fr}.label{margin-top:5px}.actions{gap:9px}.result{min-height:190px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><a class="skip" href="#main">Saltar al contenido</a>
+<header><div class="wrap"><a class="brand" href="https://www.visionnovaia.com/"><span class="star" aria-hidden="true">✦</span>VISIÓN NOVA</a><a href="#auditoria">Solicitar auditoría</a></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div><p class="kicker">Diagnóstico de captación · Medicina estética</p>
+<h1>¿Cuántas consultas acaban <em>en valoración?</em></h1>
+<p class="lede">Si pagas por captar pacientes, el coste por contacto solo cuenta el principio. Mira cuántas personas reservan, cuántas acuden y qué tramo conviene revisar primero.</p>
+<div class="actions"><a class="cta" href="#diagnostico">Hacer el diagnóstico</a></div>
+<p class="note">Tres cifras. El cálculo es anónimo y no envía datos.</p>
+</div><aside class="preview" aria-label="Ejemplo de un recorrido">
+<p class="kicker">Así se lee un recorrido</p>
+<ol><li><span>Consultas nuevas<small>Personas distintas</small></span><strong>40</strong></li><li><span>Valoraciones reservadas<small>De esas mismas personas</small></span><strong>16</strong></li><li><span>Valoraciones atendidas<small>Personas que sí acudieron</small></span><strong>11</strong></li></ol>
+<p class="note">Ejemplo ficticio, no resultados de una clínica.</p></aside></div></section>
+<section class="content" id="diagnostico"><div class="wrap">
+<p class="kicker">01 · Tus números</p><h2>De la consulta a la agenda.</h2>
+<p class="lede" id="datos">Usa un mismo grupo de consultas cuya fecha de valoración ya haya pasado. No incluyas citas futuras ni datos de pacientes.</p>
+<div class="diagnostic">
+<div class="panel"><div class="fields" role="group" aria-describedby="datos" aria-label="Cifras de captación">
+<label>Consultas<input id="consultas" inputmode="numeric" type="number" min="0" max="1000000" step="1" placeholder="40"></label>
+<label>Reservaron<input id="reservaron" inputmode="numeric" type="number" min="0" max="1000000" step="1" placeholder="16"></label>
+<label>Acudieron<input id="acudieron" inputmode="numeric" type="number" min="0" max="1000000" step="1" placeholder="11"></label>
+</div>
+<div class="actions"><button type="button" class="btn" id="calcular">Calcular</button><button type="button" class="btn secondary" id="ejemplo">Probar con un ejemplo</button></div>
+<p id="alerta" role="alert"></p>
+<noscript><p>Sin JavaScript, divide reservas entre consultas y asistencias entre reservas. Puedes solicitar la auditoría igualmente.</p></noscript>
+</div>
+<div class="result" aria-live="polite" aria-atomic="true">
+<p class="kicker" id="tipo">Tu diagnóstico</p><h3 id="lectura">Encuentra el tramo que merece revisión.</h3>
+<div id="tasas" class="nums"></div><p id="recomendacion" class="note">Esto describe un grupo de consultas. No calcula ingresos ni identifica por sí solo la causa de las citas perdidas.</p>
+</div></div></div></section>
+<section class="content"><div class="wrap"><p class="kicker">02 · Qué hacemos</p><h2>Arreglamos el tramo que lo necesita.</h2><div class="services">
+<article><h3>Guiones, rodaje y anuncios</h3><p>Grabamos a tu equipo y damos a conocer un tratamiento prioritario. La página explica qué incluye la valoración y cómo solicitarla.</p></article>
+<article><h3>Seguimiento por WhatsApp</h3><p>Revisamos quién responde, quién sigue cada consulta y cómo se pasa a la agenda. Si ya tenéis CRM, empezamos por ahí.</p></article>
+<article><h3>Un informe que puedas usar</h3><p>Separamos consultas, citas reservadas y asistencia. Si no hace falta cambiar anuncios o software, te lo decimos.</p></article>
+</div></div></section>
+<section class="content" id="auditoria"><div class="wrap"><div class="last">
+<div><p class="kicker">03 · Siguiente paso</p><h2>Revisemos el recorrido de tu clínica.</h2><p class="note">Empezamos por una sede, un tratamiento y lo que pasa desde el primer contacto. Te decimos qué comprobar antes de gastar más en anuncios.</p></div>
+<div class="actions"><a class="cta" id="solicitar" href="https://www.visionnovaia.com/contacto?utm_source=visionnovaia&amp;utm_medium=web&amp;utm_campaign=diagnostico_estetica">Solicitar auditoría gratuita</a></div>
+</div><p class="note">Solo quieres el software: <a href="https://app.visionnovaia.com/centros-de-estetica?utm_source=visionnovaia&amp;utm_medium=web&amp;utm_campaign=diagnostico_estetica#demo">ver NØVA para clínicas estéticas</a>.</p></div></section>
+</main><footer><div class="wrap"><span>Visión Nova · El Vendrell</span><a href="https://www.visionnovaia.com/privacidad">Privacidad</a></div></footer>
+<script>
+(() => {
+  'use strict';
+  function measure(values) {
+    if (values.some(v=>!Number.isInteger(v)||v<0||v>1000000)) return {error:'Introduce tres números enteros entre 0 y 1.000.000.'};
+    const [q,b,a]=values;
+    if (a>b||b>q) return {error:'Las reservas no pueden superar las consultas ni las asistencias superar las reservas.'};
+    if (!q) return {kind:'empty'};
+    return {kind:'data',q,b,a,book:b/q,show:b?a/b:null,arrived:a/q,notBooked:q-b,notAttended:b-a};
+  }
+  const $=id=>document.getElementById(id);
+  const fields=['consultas','reservaron','acudieron'].map($);
+  const format=new Intl.NumberFormat('es-ES',{style:'percent',maximumFractionDigits:1});
+  const number=new Intl.NumberFormat('es-ES');
+  let sample=false;
+  const show=()=>{
+    const r=measure(fields.map(e=>e.value.trim()===''?NaN:e.valueAsNumber));
+    $('alerta').textContent=r.error||'';
+    $('tasas').replaceChildren();
+    $('tipo').textContent=sample?'Ejemplo ficticio':'Tu diagnóstico';
+    if(r.error){
+      $('lectura').textContent='Corrige las cifras y vuelve a calcular.';
+      $('recomendacion').textContent='Usa un solo periodo y cuenta personas distintas.';
+      return;
+    }
+    if(r.kind==='empty'){
+      $('lectura').textContent='No hay consultas que medir en este grupo.';
+      $('recomendacion').textContent='Antes de revisar las citas, comprueba si el canal de entrada recibe y registra consultas.';
+      return;
+    }
+    $('lectura').textContent=number.format(r.a)+' de '+number.format(r.q)+' consultas acabaron en una valoración atendida.';
+    const vals=['Reservaron: '+format.format(r.book),r.show===null?'Asistieron de las reservas: no aplicable':'Asistieron de las reservas: '+format.format(r.show),'De consulta a asistencia: '+format.format(r.arrived)];
+    vals.forEach(line=>{const el=document.createElement('span');el.textContent=line;$('tasas').append(el)});
+    $('recomendacion').textContent=r.notBooked===0&&r.notAttended===0
+      ? 'En este grupo todas las consultas acabaron en asistencia. Compáralo con otro periodo antes de sacar conclusiones.'
+      : r.notBooked>=r.notAttended
+        ? number.format(r.notBooked)+' consultas no llegaron a reservar. Revisa primero si se ofrecieron horarios y quedó claro el siguiente paso.'
+        : number.format(r.notAttended)+' personas reservaron y no acudieron. Separa cancelaciones, cambios y ausencias antes de ajustar confirmaciones.';
+  };
+  $('calcular').addEventListener('click',show);
+  $('ejemplo').addEventListener('click',()=>{sample=true;fields.forEach((f,i)=>{f.value=String([40,16,11][i])});show()});
+  fields.forEach(f=>f.addEventListener('input',()=>{
+    sample=false;$('alerta').textContent='';$('tasas').replaceChildren();
+    $('tipo').textContent='Tu diagnóstico';
+    $('lectura').textContent='Pulsa Calcular para ver las cifras actualizadas.';
+    $('recomendacion').textContent='El resultado anterior ya no refleja los valores que has introducido.';
+  }));
+})();
+</script>
+</body></html>
