@@ -2,6 +2,7 @@
 // Landing de estética: cada bloque responde una pregunta distinta.
 // promesa y garantía → vídeo → cómo trabajamos → qué incluye → garantía → producción → asistente → dudas → auditoría.
 import Button from '../ui/Button.astro';
+import { appLink } from '../../config/site';
 import ScaleVsl from './ScaleVsl.astro';
 import HeroTrio from './HeroTrio.astro';
 import { TRIOS } from '../../data/trios';
@@ -118,7 +119,7 @@ const faq = [
   </div>
 </section>
 
-<AiAssistant />
+<AiAssistant demoHref={appLink('sector-medicina-estetica', { path: '/centros-de-estetica#demo' })} />
 
 <Faq title="Antes de decidir" items={faq} />
 

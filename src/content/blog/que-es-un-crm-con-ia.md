@@ -49,7 +49,7 @@ Si quieres la versión más básica del concepto, está en [qué es un CRM con W
 
 ## Un ejemplo de uso en una clínica
 
-Una persona escribe por WhatsApp desde un anuncio. La IA le pregunta qué tratamiento le interesa y cuándo le vendría bien una cita. Si encaja, propone horas disponibles. Si pregunta algo clínico, pasa la conversación al equipo. Todo queda en una ficha del CRM y recepción solo se ocupa de quien está listo para venir.
+Una persona escribe por WhatsApp desde un anuncio. La IA le pregunta qué tratamiento le interesa y cuándo le vendría bien una cita. Si encaja, propone horas disponibles. Si pregunta algo clínico, pasa la conversación al equipo. Todo queda en una ficha del CRM y recepción solo se ocupa de quien está listo para venir. Si tu centro se dedica a la medicina estética, [mira cómo se ven las conversaciones, la agenda y el seguimiento en NØVA](https://app.visionnovaia.com/centros-de-estetica?utm_source=visionnovaia&utm_medium=blog&utm_campaign=que-es-un-crm-con-ia#demo), con capturas reales y datos de ejemplo.
 
 ## NØVA, el CRM con WhatsApp oficial e IA de Visión Nova
 
@@ -61,7 +61,7 @@ Una persona escribe por WhatsApp desde un anuncio. La IA le pregunta qué tratam
 - **Agenda** por profesional y sala, con recordatorios por email y con plantilla de WhatsApp, y seguimiento de quien no viene.
 - **Automatizaciones y plantillas** de WhatsApp aprobadas por Meta, campañas de email con baja de un clic e importación desde Excel o CSV.
 
-Lo que no es: no es software de historia clínica (sin odontograma, radiografías ni facturación sanitaria) y no garantiza resultados. Tiene prueba de 3 días y sin permanencia. Sectores preparados: clínica y salud, belleza, inmobiliaria, reformas, educación, restaurante, agencia de viajes y migración, servicios profesionales y tienda.
+Lo que no es: no es software de historia clínica (sin odontograma, radiografías ni facturación sanitaria) y no garantiza resultados. Tiene prueba de 7 días sin tarjeta y sin permanencia. Sectores preparados: clínica y salud, belleza, inmobiliaria, reformas, educación, restaurante, agencia de viajes y migración, servicios profesionales y tienda.
 
 Más información en la [página del software NØVA](/software-nova). Si prefieres que montemos todo junto con el contenido y los anuncios, es parte de [NovaScale](/sistema-ia).
 

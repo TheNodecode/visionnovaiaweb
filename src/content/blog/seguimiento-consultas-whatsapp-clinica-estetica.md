@@ -55,6 +55,8 @@ Si tu clínica sí publica un precio cerrado, dilo. Lo que no conviene es dar un
 | Estado | Sin responder, con propuesta, citada, acudió |
 | Próximo contacto | Que nadie quede esperando |
 
+Puedes [ver el CRM NØVA para clínicas estéticas por dentro](https://app.visionnovaia.com/centros-de-estetica?utm_source=visionnovaia&utm_medium=blog&utm_campaign=seguimiento-consultas-whatsapp-clinica-estetica#demo): son capturas del producto con datos de ejemplo de conversaciones, agenda y contactos.
+
 ## Antes de automatizar
 
 La [política de WhatsApp Business](https://whatsappbusiness.com/es-la/policy/), consultada el 3 de diciembre de 2026, pide tener el número de la persona y su permiso para escribirle. Puedes responder libremente durante las 24 horas siguientes a su último mensaje; fuera de ese plazo necesitas una plantilla aprobada. También exige que la automatización tenga una vía clara para llegar a una persona, y limita el envío o la solicitud de información de salud cuando la normativa aplicable lo restringe.

@@ -67,7 +67,9 @@ Los datos de salud son una categoría especial en el RGPD (artículo 9). Antes d
 
 NØVA no es un software de historia clínica: no tiene odontograma, radiografías ni facturación sanitaria. Funciona junto al programa de gestión que ya uses. Y no garantiza resultados: ordena y atiende tus contactos, pero las citas dependen de tu oferta y de tu equipo.
 
-Si quieres verlo con tu clínica, puedes [probar NØVA 3 días](https://app.visionnovaia.com/clinicas-dentales?utm_source=visionnovaia&utm_medium=blog&utm_campaign=recepcionista-virtual-ia-clinicas), sin permanencia.
+Si tienes una clínica estética, [mira la recepción y agenda de NØVA en la demo con datos de ejemplo](https://app.visionnovaia.com/centros-de-estetica?utm_source=visionnovaia&utm_medium=blog&utm_campaign=recepcionista-virtual-ia-clinicas#demo).
+
+Si quieres verlo con tu clínica, puedes [probar NØVA 7 días sin tarjeta](https://app.visionnovaia.com/clinicas-dentales?utm_source=visionnovaia&utm_medium=blog&utm_campaign=recepcionista-virtual-ia-clinicas), sin permanencia.
 
 ## Preguntas frecuentes
 
