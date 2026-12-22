@@ -32,7 +32,7 @@ Muchos pacientes se pierden después del anuncio, no antes: escriben por WhatsAp
 
 ## Qué se puede automatizar
 
-Con NØVA, nuestro software, un asistente de IA atiende por WhatsApp y por el chat de la web, califica el contacto, propone horas libres de la agenda y reserva sin dobles reservas; envía recordatorios por email y con plantilla de WhatsApp y, si alguien no viene, un mensaje de reprogramación. Cada contacto queda en una ficha con su origen y su etapa. [Pruébalo 3 días](https://app.visionnovaia.com/empezar?sector=clinica&utm_source=visionnovaia&utm_medium=blog&utm_campaign=como-captar-pacientes-sin-perderlos-en-whatsapp), sin permanencia.
+Con NØVA, nuestro software, un asistente de IA atiende por WhatsApp y por el chat de la web, califica el contacto, propone horas libres de la agenda y reserva sin dobles reservas; envía recordatorios por email y con plantilla de WhatsApp y, si alguien no viene, un mensaje de reprogramación. Cada contacto queda en una ficha con su origen y su etapa. [Pruébalo 7 días sin tarjeta](https://app.visionnovaia.com/empezar?sector=clinica&utm_source=visionnovaia&utm_medium=blog&utm_campaign=como-captar-pacientes-sin-perderlos-en-whatsapp), sin permanencia.
 
 Límites: no es historia clínica ni garantiza resultados, y las consultas clínicas siempre deben pasar a una persona.
 

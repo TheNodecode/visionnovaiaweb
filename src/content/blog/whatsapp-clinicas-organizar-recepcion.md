@@ -39,7 +39,7 @@ Con la API oficial, para escribir primero a un paciente (por ejemplo, para recor
 
 ## Con NØVA
 
-[NØVA](https://app.visionnovaia.com/empezar?sector=clinica&utm_source=visionnovaia&utm_medium=blog&utm_campaign=whatsapp-clinicas-organizar-recepcion) es nuestro software: bandeja compartida de WhatsApp con la API oficial y varios números, asistente de IA en WhatsApp y en la web, agenda por profesional y sala, recordatorios por email y con plantilla de WhatsApp, reparto de contactos y avisos al asesor. Hay una [landing para clínicas dentales](https://app.visionnovaia.com/clinicas-dentales?utm_source=visionnovaia&utm_medium=blog&utm_campaign=whatsapp-clinicas-organizar-recepcion) y prueba de 3 días, sin permanencia.
+[NØVA](https://app.visionnovaia.com/empezar?sector=clinica&utm_source=visionnovaia&utm_medium=blog&utm_campaign=whatsapp-clinicas-organizar-recepcion) es nuestro software: bandeja compartida de WhatsApp con la API oficial y varios números, asistente de IA en WhatsApp y en la web, agenda por profesional y sala, recordatorios por email y con plantilla de WhatsApp, reparto de contactos y avisos al asesor. Hay una [landing para clínicas dentales](https://app.visionnovaia.com/clinicas-dentales?utm_source=visionnovaia&utm_medium=blog&utm_campaign=whatsapp-clinicas-organizar-recepcion) y prueba de 7 días sin tarjeta, sin permanencia.
 
 Tiene límites: no es software de historia clínica (no incluye odontograma, radiografías ni facturación sanitaria) y no garantiza resultados. Funciona junto al programa clínico que uses.
 

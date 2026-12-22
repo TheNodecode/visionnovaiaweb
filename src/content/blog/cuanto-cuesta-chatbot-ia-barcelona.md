@@ -30,7 +30,7 @@ El precio de un **chatbot con IA en Barcelona** depende del volumen de conversac
 
 Hay muchas cifras circulando sobre lo que cuesta un chatbot, pero la mayoría no cita fuente ni fecha y cambian a menudo. Preferimos no darte un número que no podamos respaldar. Lo útil es comparar propuestas concretas con los mismos conceptos.
 
-Si te interesa el software, NØVA tiene planes por tamaño de equipo, con prueba de 3 días y sin permanencia. Los precios vigentes están siempre en [la página de la app](https://app.visionnovaia.com/?utm_source=visionnovaia&utm_medium=blog&utm_campaign=cuanto-cuesta-chatbot-ia-barcelona).
+Si te interesa el software, NØVA tiene planes por tamaño de equipo, con prueba de 7 días sin tarjeta y sin permanencia. Los precios vigentes están siempre en [la página de la app](https://app.visionnovaia.com/?utm_source=visionnovaia&utm_medium=blog&utm_campaign=cuanto-cuesta-chatbot-ia-barcelona).
 
 Para comparar conceptos, consulta [cuánto cuesta un chatbot de WhatsApp con IA](https://app.visionnovaia.com/blog/cuanto-cuesta-un-chatbot-de-whatsapp-con-ia?utm_source=visionnovaia&utm_medium=blog&utm_campaign=cuanto-cuesta-chatbot-ia-barcelona).
 

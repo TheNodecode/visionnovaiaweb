@@ -46,7 +46,7 @@ const limits = [
 ---
 <BaseLayout
   title="Software NØVA: CRM con WhatsApp oficial e IA | Visión Nova"
-  description="NØVA es nuestro CRM con WhatsApp oficial y asistente de IA para negocios de servicios: fichas, agenda y seguimiento. Prueba 3 días, sin permanencia."
+  description="NØVA es nuestro CRM con WhatsApp oficial y asistente de IA para negocios de servicios: fichas, agenda y seguimiento. Prueba 7 días sin tarjeta, sin permanencia."
   path={path}
   schema={schema}
 >
@@ -56,7 +56,7 @@ const limits = [
     titleAccent="en un solo sitio."
     lead="NØVA es nuestro software, creado por Visión Nova: un CRM con WhatsApp oficial e IA para negocios de servicios. Junta tus conversaciones, tus citas y tus clientes, con un asistente que atiende en WhatsApp y en tu web."
     ctaLabel="Prefiero que me lo montéis"
-    bullets={['WhatsApp Business API oficial', 'Asistente de IA en WhatsApp y en tu web', 'Prueba gratis de 3 días, sin permanencia']}
+    bullets={['WhatsApp Business API oficial', 'Asistente de IA en WhatsApp y en tu web', 'Prueba gratis de 7 días sin tarjeta, sin permanencia']}
   />
 
   <FeatureGrid eyebrow="Qué hace NØVA" title="Lo que necesitas para atender y no perder ningún contacto." items={features} />
@@ -66,10 +66,10 @@ const limits = [
       <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center" data-reveal>
         <Eyebrow>Cómo empezar</Eyebrow>
         <h2 id="plans-title" class="font-display text-[clamp(2.25rem,6vw,4rem)] italic leading-[1.05] text-cream text-balance">
-          Pruébalo 3 días, <span class="text-gold">sin permanencia.</span>
+          Pruébalo 7 días, <span class="text-gold">sin tarjeta.</span>
         </h2>
         <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty md:text-lg">
-          Hay planes según el tamaño de tu equipo. Los precios y los límites vigentes de cada uno están siempre actualizados en la app.
+          Hay planes según el tamaño de tu equipo. Los precios y los límites vigentes de cada uno están siempre actualizados en la app. La prueba empieza cuando tú la activas y no hay cobro si no contratas. Sin permanencia.
         </p>
       </div>
 
@@ -79,6 +79,7 @@ const limits = [
           <ul class="mt-6 flex flex-wrap gap-2">
             {sectors.map((t) => <li class="rounded-full border border-white/10 px-4 py-2 text-[14px] text-cream/85">{t}</li>)}
           </ul>
+          <a href={appLink('software-nova', { path: '/centros-de-estetica#demo' })} class="mt-5 inline-block text-[15px] font-medium text-gold-200 underline underline-offset-4">Ver el CRM y la agenda de una clínica estética por dentro <span aria-hidden="true">→</span></a>
         </div>
         <div class="glass rounded-[32px] p-7 md:p-9">
           <h3 class="font-display text-[30px] italic leading-none text-cream">Lo que NØVA no es</h3>
@@ -96,7 +97,7 @@ const limits = [
       <div class="mt-10 flex flex-col items-center gap-3 text-center">
         <a href={appLink('software-nova', { path: '/empezar' })} rel="noopener"
           class="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-gold px-8 text-sm font-medium shadow-[0_8px_30px_-8px_rgb(217_178_102/0.55)] transition duration-300 ease-out-expo hover:brightness-110 active:scale-[0.97] sm:w-auto">
-          Probar NØVA 3 días gratis
+          Probar NØVA 7 días gratis
           <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
         </a>
         <a href={appLink('software-nova-planes')} rel="noopener" class="text-sm text-muted underline-offset-4 hover:text-cream hover:underline">Ver planes y precios en la app</a>

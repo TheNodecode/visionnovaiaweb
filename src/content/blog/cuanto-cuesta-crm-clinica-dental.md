@@ -30,7 +30,7 @@ Lo normal es usar el programa de gestión para lo clínico y un CRM para atender
 
 ## Por qué no damos un número
 
-No publicamos una cifra de mercado porque no tenemos una fuente oficial y fechada que la respalde, y las tarifas cambian. Para NØVA, los planes con sus precios vigentes están en [la app](https://app.visionnovaia.com/?utm_source=visionnovaia&utm_medium=blog&utm_campaign=cuanto-cuesta-crm-clinica-dental), con prueba de 3 días y sin permanencia.
+No publicamos una cifra de mercado porque no tenemos una fuente oficial y fechada que la respalde, y las tarifas cambian. Para NØVA, los planes con sus precios vigentes están en [la app](https://app.visionnovaia.com/?utm_source=visionnovaia&utm_medium=blog&utm_campaign=cuanto-cuesta-crm-clinica-dental), con prueba de 7 días sin tarjeta y sin permanencia.
 
 ## ¿Cuándo basta una hoja de cálculo?
 
@@ -57,7 +57,7 @@ Cuando empiezan a perderse mensajes, a haber varias personas atendiendo o a falt
 | Lo que no es | Historia clínica, odontograma, radiografías ni facturación sanitaria |
 | Integraciones | Hoy no tiene integración con Flowww |
 | Resultados | No garantiza resultados |
-| Prueba | 3 días, sin permanencia |
+| Prueba | 7 días sin tarjeta, sin permanencia |
 
 ## Preguntas frecuentes
 
@@ -74,4 +74,4 @@ Si vas a atender con varios agentes y automatizar, es lo habitual. Se explica en
 Los datos de salud tienen protección reforzada. Revisa la base legal, la información al paciente y el contrato con el proveedor. Fuente: [RGPD en EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
 
 ### ¿Puedo probarlo antes de decidir?
-Con NØVA, sí: 3 días de prueba, sin permanencia.
+Con NØVA, sí: 7 días de prueba sin tarjeta, sin permanencia.

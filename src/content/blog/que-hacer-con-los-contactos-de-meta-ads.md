@@ -38,7 +38,7 @@ NØVA adapta el pipeline por etapas al sector (clínica, belleza, inmobiliaria, 
 
 ## Con NØVA
 
-[NØVA](https://app.visionnovaia.com/empezar?utm_source=visionnovaia&utm_medium=blog&utm_campaign=que-hacer-con-los-contactos-de-meta-ads), nuestro software, reúne todo eso: ficha por contacto, bandeja compartida de WhatsApp con la API oficial, asistente de IA en WhatsApp y en la web, reparto de contactos, plantillas y automatizaciones por etapa o por días, avisos al asesor y importación desde Excel o CSV. Tiene prueba de 3 días, sin permanencia, y no garantiza resultados.
+[NØVA](https://app.visionnovaia.com/empezar?utm_source=visionnovaia&utm_medium=blog&utm_campaign=que-hacer-con-los-contactos-de-meta-ads), nuestro software, reúne todo eso: ficha por contacto, bandeja compartida de WhatsApp con la API oficial, asistente de IA en WhatsApp y en la web, reparto de contactos, plantillas y automatizaciones por etapa o por días, avisos al asesor y importación desde Excel o CSV. Tiene prueba de 7 días sin tarjeta, sin permanencia, y no garantiza resultados.
 
 Si prefieres que montemos anuncios, contenido y atención de una vez, es lo que hacemos en [publicidad en Meta Ads](/publicidad-meta-ads) y en el [sistema de IA y CRM](/sistema-ia).
 
