@@ -65,6 +65,8 @@ function initForm(root: HTMLElement) {
   const bar = root.querySelector<HTMLElement>('[data-lf-bar]')!;
   const back = root.querySelector<HTMLButtonElement>('[data-lf-back]')!;
   const submitBtn = root.querySelector<HTMLButtonElement>('[data-lf-submit]')!;
+  const submitLabel = root.querySelector<HTMLElement>('[data-lf-submit-label]')!;
+  const deliveryAlert = root.querySelector<HTMLElement>('[data-lf-delivery-alert]')!;
   const otroSlot = root.querySelector<HTMLElement>('[data-lf-otro-slot]')!;
   const otroTpl = root.querySelector<HTMLTemplateElement>('[data-lf-otro-tpl]')!;
   const stepEl = (s: Step) => root.querySelector<HTMLElement>(`.lf-step[data-step="${s}"]`)!;
@@ -74,6 +76,9 @@ function initForm(root: HTMLElement) {
   let pending: { el: HTMLElement; timer: number; leaving: Step } | null = null;
   let advanceTimer = 0;
   let sending = false;
+  // Si el envío no se confirma, la cola de Nova ya puede tener el lead. En esta
+  // vista ofrecemos contacto directo sin un nuevo envío que lo duplique.
+  let deliveryUnconfirmed = false;
   let calendlyMounted = false;
 
   const persist = () => {
@@ -291,7 +296,7 @@ function initForm(root: HTMLElement) {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (step !== 5 || sending) return;
+    if (step !== 5 || sending || deliveryUnconfirmed) return;
     const fd = new FormData(form);
     for (const f of CONTACT_FIELDS) (data as Record<string, unknown>)[f] = String(fd.get(f) ?? '');
     data.privacidad = fd.get('privacidad') !== null;
@@ -313,9 +318,23 @@ function initForm(root: HTMLElement) {
     submitBtn.setAttribute('aria-busy', 'true');
     const isBot = String(fd.get('_gotcha') ?? '').trim() !== '';
     if (!isBot) {
+      let accepted = false;
       try {
-        await submitLead(buildPayload(lead, { pagina: location.pathname, search: location.search, attribution: readAttribution() }));
-      } catch { /* el envío nunca bloquea al visitante */ }
+        const result = await submitLead(buildPayload(lead, { pagina: location.pathname, search: location.search, attribution: readAttribution() }));
+        accepted = result.nova || result.email;
+      } catch { /* no podemos confirmar la llegada */ }
+      if (!accepted) {
+        deliveryUnconfirmed = true;
+        sending = false;
+        submitBtn.removeAttribute('aria-busy');
+        submitLabel.textContent = 'Envío sin confirmar';
+        deliveryAlert.hidden = false;
+        if (step !== 5) go(5, 1);
+        persist();
+        deliveryAlert.focus();
+        window.dispatchEvent(new Event('motion:refresh'));
+        return;
+      }
       track();
     }
     // Marca sin datos personales: si recarga en el paso 6 vuelve a "Elige el hueco", no al paso 1.
