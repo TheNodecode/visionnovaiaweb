@@ -32,7 +32,7 @@ export const OFFER_ITEMS: OfferItem[] = [
   },
   {
     id: 'redes', icon: 'users',
-    title: 'Tus redes, gestionadas con ese contenido',
+    title: 'Gestión de redes sociales (según propuesta)',
     outcome: 'Publicamos con un calendario que acordamos contigo, con tu cara y tu local. Quien te busca antes de llamar encuentra un negocio vivo, no una cuenta abandonada.',
   },
   {
@@ -42,12 +42,12 @@ export const OFFER_ITEMS: OfferItem[] = [
   },
   {
     id: 'whatsapp', icon: 'chat',
-    title: 'WhatsApp con IA que responde en menos de 60 s',
-    outcome: 'Está pensado para responder en menos de un minuto, también de noche. La IA está configurada para preguntar lo que preguntarías tú y separar a quien va en serio de quien solo mira.',
+    title: 'WhatsApp con IA para organizar y responder consultas',
+    outcome: 'Puede atender consultas también fuera del horario, con la configuración aprobada. La IA está configurada para preguntar lo que preguntarías tú y separar a quien va en serio de quien solo mira.',
   },
   {
     id: 'voz', icon: 'phone',
-    title: 'Agente de voz 24/7',
+    title: 'Agente de voz 24/7 (según propuesta)',
     outcome: 'Las llamadas que hoy se pierden a la hora de comer, de noche o con el equipo ocupado las coge el agente de voz: está configurado para atenderlas, filtrarlas y dejarlas apuntadas en el CRM.',
   },
   {
@@ -57,8 +57,8 @@ export const OFFER_ITEMS: OfferItem[] = [
   },
   {
     id: 'web', icon: 'globe',
-    title: 'Web optimizada, incluida en el montaje',
-    outcome: 'Una web rápida, pensada para que la visita que llega del anuncio acabe escribiéndote. Va dentro del montaje, no es una partida aparte.',
+    title: 'Página o web optimizada (según propuesta)',
+    outcome: 'Una web rápida, pensada para que la visita que llega del anuncio acabe escribiéndote. El alcance se define por escrito antes de contratar.',
   },
   {
     id: 'informe', icon: 'chart',
