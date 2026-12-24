@@ -106,9 +106,9 @@ export const SECTORS: SectorPage[] = [
     name: 'medicina estética',
     business: 'clínica estética',
     keyword: 'marketing para clínicas de medicina estética',
-    seoTitle: 'Marketing para clínicas de medicina estética | Visión Nova',
+    seoTitle: 'Marketing para clínicas de medicina estética | NØVA Scale',
     seoDescription:
-      'Marketing para clínicas de medicina estética: vídeos con tu equipo médico, anuncios en Instagram y una IA que atiende cada consulta y propone valoración.',
+      'NØVA Scale: marketing para clínicas de medicina estética con rodaje mensual, Meta Ads, landing por tratamiento y seguimiento de consultas con NØVA.',
     hero: {
       eyebrow: 'Marketing para clínicas de medicina estética',
       title: 'Más personas interesadas en tu clínica.',

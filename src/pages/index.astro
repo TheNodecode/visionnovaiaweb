@@ -14,14 +14,15 @@ import ForWho from '../components/sections/ForWho.astro';
 import AfterBooking from '../components/sections/AfterBooking.astro';
 import Faq from '../components/sections/Faq.astro';
 import SoftwareNova from '../components/sections/SoftwareNova.astro';
+import { SCALE_STEPS, SCALE_INCLUDED, SCALE_WEEKS } from '../data/offer';
 import { HOME_FAQ } from '../data/faqs';
 import { SITE } from '../config/site';
 
 const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Visión Nova', url: SITE.url }];
 ---
 <BaseLayout
-  title="Captación y seguimiento para clínicas | Visión Nova"
-  description="Rodaje mensual, Meta Ads y seguimiento con NØVA para clínicas dentales y de medicina estética. Desde El Vendrell, con una propuesta clara para tu clínica."
+  title="Agencia de marketing para clínicas | Visión Nova"
+  description="Marketing para clínicas dentales y de medicina estética: rodaje mensual, Meta Ads, landing y seguimiento con NØVA. Barcelona y Tarragona."
   path="/"
   schema={schema}
   preloadImage={{ href: '/video/hero-poster-1280.webp', srcset: '/video/hero-poster-640.webp 640w, /video/hero-poster-1280.webp 1280w, /video/hero-poster-1920.webp 1920w', sizes: '100vw' }}
@@ -33,8 +34,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'V
   <AiAssistant />
   <ProblemFilter />
   <span id="sistema" class="block scroll-mt-24"></span>
-  <OfferFlow />
-  <FirstMonth />
+  <OfferFlow steps={SCALE_STEPS} included={SCALE_INCLUDED} />
+  <FirstMonth weeks={SCALE_WEEKS} />
   <Guarantee variant="home" />
   <Objections />
   <ForWho tone="light" />
