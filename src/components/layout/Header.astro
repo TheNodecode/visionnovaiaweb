@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../../config/site';
+import { SITE, auditHref } from '../../config/site';
 import Logo from './Logo.astro';
 import { SERVICES_NAV, SECTORS_NAV, COMPANY_NAV } from '../../data/nav';
 
@@ -49,7 +49,7 @@ const rest = [
     </nav>
 
     <div class="flex shrink-0 items-center gap-1">
-      <a href="/contacto#formulario" data-open-form
+      <a href={auditHref(Astro.url.pathname)} data-open-form
         class="bg-gold hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-5 text-[13px] font-semibold shadow-[0_8px_26px_-8px_rgb(217_178_102/0.7)] transition duration-300 hover:brightness-110 active:scale-[0.97] sm:inline-flex xl:px-6">
         Auditoría gratuita <span aria-hidden="true">→</span>
       </a>
@@ -95,7 +95,7 @@ const rest = [
       </div>
     </nav>
 
-    <a href="/contacto#formulario" data-open-form data-menu-link
+    <a href={auditHref(Astro.url.pathname)} data-open-form data-menu-link
       class="m-item bg-gold mt-8 flex min-h-14 items-center justify-center rounded-full text-sm font-semibold uppercase tracking-[0.2em]" style="--i:3">
       Auditoría gratuita
     </a>
