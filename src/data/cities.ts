@@ -51,7 +51,7 @@ export type CityPage = {
         ],
       },
     sales: {
-      offerTitleHtml: 'NovaScale <span class="text-gold">en Madrid.</span>',
+      offerTitleHtml: 'Marketing a medida <span class="text-gold">en Madrid.</span>',
       offerLead: 'Lo mismo que montamos en cualquier ciudad, ajustado a cómo se compite en Madrid: rodaje en tu negocio, anuncios por barrio y una IA que contesta antes de que el cliente pruebe con el de la calle de al lado.',
       grabacion: 'Viajamos a tu negocio en Madrid una vez al mes y grabamos en un solo día, con los guiones escritos y el plan de rodaje cerrado contigo.',
       ads: 'Campañas limitadas a los barrios y radios de donde de verdad salen tus clientes, en lugar de a toda la Comunidad.',
@@ -130,7 +130,7 @@ export type CityPage = {
       ],
     },
     sales: {
-      offerTitleHtml: 'NovaScale <span class="text-gold">en Valencia.</span>',
+      offerTitleHtml: 'Marketing a medida <span class="text-gold">en Valencia.</span>',
       offerLead: 'Ajustado a una ciudad que no para de recibir gente nueva: contenido que enseña tu negocio a quien todavía no conoce a nadie, anuncios para la ciudad y l’Horta y un filtro que separa a quien tiene fecha y presupuesto.',
       grabacion: 'Viajamos a Valencia una vez al mes y grabamos en tu local, ya sea en la ciudad o en cualquier municipio de l’Horta.',
       ads: 'Anuncios para los barrios y pueblos de donde salen tus clientes, incluida la gente que acaba de mudarse y busca de cero.',
@@ -169,7 +169,7 @@ export type CityPage = {
       ],
     },
     sales: {
-      offerTitleHtml: 'NovaScale <span class="text-gold">en Málaga.</span>',
+      offerTitleHtml: 'Marketing a medida <span class="text-gold">en Málaga.</span>',
       offerLead: 'Pensado para la Costa del Sol: un rodaje que puede ir de Málaga capital a cualquier punto de la costa, campañas que siguen la temporada y una IA que contesta a quien escribe desde otro país a medianoche.',
       grabacion: 'Viajamos a Málaga o a la costa una vez al mes y grabamos en tu negocio, centrando el contenido en lo que toca contar cada temporada.',
       ads: 'Campañas que se ajustan a los meses fuertes y a los tranquilos, para residentes y para quien te busca desde fuera.',
@@ -248,7 +248,7 @@ export type CityPage = {
       ],
     },
     sales: {
-      offerTitleHtml: 'NovaScale <span class="text-gold">en El Vendrell.</span>',
+      offerTitleHtml: 'Marketing a medida <span class="text-gold">en El Vendrell.</span>',
       offerLead: 'Para negocios del Baix Penedès y la costa: rodaje en tu local, anuncios para la comarca y una IA que atiende cada mensaje y separa a quien va en serio del que solo curiosea.',
       grabacion: 'Una jornada al mes en tu negocio de El Vendrell o de cualquier pueblo del Baix Penedès, con guiones y plan de rodaje acordados antes.',
       ads: 'Anuncios para El Vendrell, Calafell, Cunit, Coma-ruga y los municipios de los que de verdad salen tus clientes, no para toda la provincia.',
