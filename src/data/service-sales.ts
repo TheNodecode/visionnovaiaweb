@@ -40,7 +40,7 @@ export const SERVICE_SALES: ServiceSalesMap = {
   'creacion-de-contenido': {
     offer: {
       titleHtml: 'El contenido, <span class="text-gold">dentro de un sistema que vende.</span>',
-      lead: 'La grabación es la primera pieza de NovaScale. Sola, llena tus redes; con el resto del sistema, cada vídeo se convierte en anuncio, en conversación y en cliente filtrado.',
+      lead: 'La grabación puede combinarse con anuncios y seguimiento de consultas. Acordamos qué piezas y servicios necesitas antes de empezar.',
       first: 'grabacion',
       patch: { outcome: 'Cada mes te llevas los reels, las historias y los creativos para anuncios, grabados en tu local y editados para publicar.' },
       omit: 'informe',
@@ -72,7 +72,7 @@ export const SERVICE_SALES: ServiceSalesMap = {
   'gestion-redes-sociales': {
     offer: {
       titleHtml: 'Tus redes, <span class="text-gold">conectadas al resto del sistema.</span>',
-      lead: 'Gestionar redes es una parte de NovaScale. Lo que publicamos sale del rodaje mensual, los mensajes que llegan los filtra la IA y lo que funciona en orgánico pasa a anuncios.',
+      lead: 'La gestión orgánica es un servicio que presupuestamos por separado del programa NØVA Scale. Podemos combinar contenido, publicación y anuncios si encajan en tu propuesta.',
       first: 'redes',
       patch: { outcome: 'Calendario mensual aprobado por ti, publicación, respuesta a comentarios y privados, y la IA separando a quien quiere comprar.' },
       omit: 'voz',
@@ -123,7 +123,7 @@ export const SERVICE_SALES: ServiceSalesMap = {
   'publicidad-meta-ads': {
     offer: {
       titleHtml: 'Los anuncios, <span class="text-gold">con todo lo que los hace rentables.</span>',
-      lead: 'Una campaña sin buen contenido ni respuesta rápida se queda en clics caros. Por eso Meta Ads va dentro de NovaScale, junto a la grabación, la IA y el CRM.',
+      lead: 'Una campaña sin buen contenido ni respuesta rápida se queda en clics caros. Podemos combinar Meta Ads con grabación, IA y CRM según los servicios acordados.',
       first: 'ads',
       patch: { outcome: 'Estrategia, montaje y optimización semanal de tus campañas, con creativos grabados en tu negocio y la inversión pagada por ti directamente a Meta.' },
       omit: 'redes',
@@ -155,9 +155,9 @@ export const SERVICE_SALES: ServiceSalesMap = {
   'sistema-ia': {
     offer: {
       titleHtml: 'La IA, <span class="text-gold">con contactos que atender desde el primer día.</span>',
-      lead: 'Puedes usar NØVA por tu cuenta, pero rinde más dentro de NovaScale: el contenido y los anuncios traen las conversaciones y la IA las convierte en citas filtradas.',
+      lead: 'Puedes usar NØVA por tu cuenta o combinarlo con contenido y anuncios. Organizamos las consultas para que tu equipo pueda dar seguimiento.',
       first: 'whatsapp',
-      patch: { outcome: 'Está configurada para contestar en menos de un minuto, a cualquier hora, con las respuestas que tú apruebas, y para proponer cita a quien está listo.' },
+      patch: { outcome: 'Se configura con tus respuestas aprobadas para atender consultas, proponer citas y derivar preguntas a tu equipo.' },
       omit: 'informe',
     },
     qualify: {
@@ -209,7 +209,7 @@ export const SERVICE_SALES: ServiceSalesMap = {
       first: 'whatsapp',
       patch: {
         title: 'WhatsApp Business API oficial con IA',
-        outcome: 'Migración de tu número, bandeja compartida para tu equipo y una IA configurada para responder en menos de un minuto con tus respuestas aprobadas.',
+        outcome: 'Migración de tu número, bandeja compartida para tu equipo y una IA configurada con tus respuestas aprobadas para atender y derivar las consultas.',
       },
       omit: 'redes',
     },
@@ -245,8 +245,8 @@ export const SERVICE_SALES: ServiceSalesMap = {
   // ───────────────────────────── Diseño web
   'diseno-web': {
     offer: {
-      titleHtml: 'La web, <span class="text-gold">incluida en el montaje.</span>',
-      lead: 'No hacemos webs sueltas. La tuya se construye al montar NovaScale, porque es donde aterrizan tus anuncios y tu contenido, y se ajusta mes a mes con lo que aprendemos de las campañas.',
+      titleHtml: 'La web, <span class="text-gold">conectada a tu campaña.</span>',
+      lead: 'Definimos si necesitas una página para tu campaña o una web completa, con el alcance y las condiciones detallados en la propuesta.',
       first: 'web',
       patch: { outcome: 'Diseñada para el móvil, con tu contenido real y con cada formulario y botón de WhatsApp conectado a NØVA.' },
       omit: 'voz',
