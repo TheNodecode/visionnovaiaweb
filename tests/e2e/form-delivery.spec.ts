@@ -2,9 +2,9 @@ import { test, expect, type Page, type Route } from '@playwright/test';
 
 const isLocal = (origin: string) => /^http:\/\/(?:127\.0\.0\.1|localhost):\d+$/.test(origin);
 
-type Received = { nova: number; email: number; calendly: number };
+type Received = { nova: number; email: number; calendly: number; payloads: Record<string, unknown>[] };
 async function mockDestinations(page: Page, nova: number, email: number): Promise<Received> {
-  const calls = { nova: 0, email: 0, calendly: 0 };
+  const calls: Received = { nova: 0, email: 0, calendly: 0, payloads: [] };
   // No real contacts, reservations, emails, pixels, analytics or other external requests.
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
@@ -18,6 +18,7 @@ async function mockDestinations(page: Page, nova: number, email: number): Promis
   await page.route('https://app.visionnovaia.com/api/conectar/**', route => {
     if (route.request().method() === 'OPTIONS') return reply(route, 204);
     calls.nova++;
+    calls.payloads.push(route.request().postDataJSON());
     return reply(route, nova);
   });
   await page.route('https://formsubmit.co/**', route => {
@@ -38,7 +39,7 @@ async function fillToContact(page: Page, qualified = true) {
   const form = page.locator('#formulario');
   await form.getByRole('button', { name: /todo: grabaci.n, anuncios y seguimiento/i }).click();
   await form.getByRole('button', { name: /siguiente/i }).click();
-  await form.getByRole('button', { name: /medicina est.tica/i }).click();
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 2 de 4');
   await form.getByRole('button', { name: qualified ? /m.s de 2.000/i : /menos de 100/i }).click();
   await form.getByRole('button', { name: qualified ? /s., en meta/i : /todav.a no/i }).click();
   await form.getByLabel(/nombre/i).fill('Ejemplo QA');
@@ -144,4 +145,72 @@ test('ambos confirman: perfil no cualificado conserva su ruta de software', asyn
   expect(await events(page)).toEqual([['track','Lead'], ['event','generate_lead']]);
   expect(calls.nova).toBe(1);
   expect(calls.email).toBe(1);
+});
+
+test('sector conocido: cuatro pasos y atribución intacta en el payload simulado', async ({page}) => {
+  const calls = await mockDestinations(page, 200, 200);
+  const form = await fillToContact(page);
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 4 de 4');
+  await form.getByLabel(/privacidad/i).uncheck();
+  await form.getByRole('button', {name: /ver huecos/i}).click();
+  expect(calls.nova).toBe(0);
+  expect(calls.email).toBe(0);
+  expect(await events(page)).toEqual([]);
+  await form.getByLabel(/privacidad/i).check();
+  await form.getByRole('button', {name: /ver huecos/i}).click();
+  await expect(form.getByText(/elige el hueco/i)).toBeVisible();
+  expect(calls.payloads[0]).toMatchObject({
+    sector: 'Medicina estética', pagina: '/sectores/medicina-estetica',
+    utm_source: 'qa', utm_medium: 'mock', utm_campaign: 'formulario_regresion',
+  });
+  expect(await events(page)).toEqual([['track','Lead'], ['event','generate_lead']]);
+});
+
+test('la elección del sector se puede cambiar; vuelve a cinco pasos y conserva el progreso', async ({page}) => {
+  await mockDestinations(page, 200, 200);
+  await page.goto('/sectores/injerto-capilar?utm_source=qa&' +
+    'utm_medium=mock&utm_campaign=capilar#formulario');
+  const form = page.locator('#formulario');
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 1 de 4');
+  await expect(form.locator('[data-lf-skip-sector]')).toBeChecked();
+  await form.locator('[data-lf-skip-sector]').uncheck();
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 1 de 5');
+  await form.getByRole('button', {name: /todo: grabaci.n, anuncios y seguimiento/i}).click();
+  await form.getByRole('button', {name: /siguiente/i}).click();
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 2 de 5');
+  await form.getByRole('button', {name: /cl.nica dental/i}).click();
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 3 de 5');
+  await page.reload();
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 3 de 5');
+  await form.getByRole('button', {name: /atr.s/i}).click();
+  await expect(form.getByRole('button', {name: /cl.nica dental/i})).toHaveAttribute('aria-pressed','true');
+});
+
+test('estética → capilar → genérico no reaprovecha sus datos de contacto ni progreso', async ({page}) => {
+  await mockDestinations(page, 200, 200);
+  await fillToContact(page);
+  await page.goto('/sectores/injerto-capilar#formulario');
+  const form = page.locator('#formulario');
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 1 de 4');
+  await expect(form.locator('[name="email"]')).toHaveValue('');
+  await expect(form.locator('[name="privacidad"]')).not.toBeChecked();
+  await page.goto('/contacto#formulario');
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 1 de 5');
+  await expect(form.locator('[name="email"]')).toHaveValue('');
+  await page.goto('/sectores/medicina-estetica#formulario');
+  await expect(form.locator('[data-lf-label]')).toHaveText('Paso 4 de 4');
+  await expect(form.locator('[name="email"]')).toHaveValue('qa@example.invalid');
+  await expect(form.locator('[name="privacidad"]')).toBeChecked();
+});
+
+test('CTA real conserva la URL con UTM y muestra alternativa sin registrar lead', async ({page}) => {
+  const calls = await mockDestinations(page, 200, 200);
+  for (const path of ['/sectores/medicina-estetica', '/sectores/injerto-capilar', '/agencia-marketing-barcelona', '/agencia-marketing-tarragona']) {
+    await page.goto(path+'?utm_source=qa&utm_medium=mock#formulario');
+    await expect(page.locator('header a[data-open-form]').first()).toHaveAttribute('href', '#formulario');
+    await expect(page.locator('#formulario').getByRole('link',{name:/abrir whatsapp sin formulario/i})).toBeVisible();
+    expect(page.url()).toContain('utm_source=qa');
+  }
+  expect(calls.nova).toBe(0);
+  expect(calls.email).toBe(0);
 });

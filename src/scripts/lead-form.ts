@@ -6,9 +6,9 @@ startOutboxSync();
 
 type Step = 1 | 2 | 3 | 4 | 5 | 6 | 'software';
 type Data = Partial<LeadInput>;
-type Saved = { step: Step; data: Data };
+type Saved = { step: Step; data: Data; skipSector?: boolean };
 
-const KEY = 'vn-lead';
+const KEY_PREFIX = 'vn-lead:';
 const DURATION = 350;
 const AUTO_ADVANCE = 250;
 const CONTACT_FIELDS = ['nombre', 'email', 'telefono', 'empresa', 'web', 'mensaje'] as const;
@@ -23,18 +23,18 @@ function scrollToEl(el: HTMLElement) {
   else el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
 }
 
-function read(): Saved | null {
+function read(key: string): Saved | null {
   try {
-    const raw = sessionStorage.getItem(KEY);
+    const raw = sessionStorage.getItem(key);
     if (!raw) return null;
     const s = JSON.parse(raw) as Saved;
     return s && typeof s === 'object' && s.data ? s : null;
   } catch { return null; }
 }
-function write(s: Saved | null) {
+function write(key: string, s: Saved | null) {
   try {
-    if (s) sessionStorage.setItem(KEY, JSON.stringify(s));
-    else sessionStorage.removeItem(KEY);
+    if (s) sessionStorage.setItem(key, JSON.stringify(s));
+    else sessionStorage.removeItem(key);
   } catch { /* almacenamiento no disponible: seguimos sin persistir */ }
 }
 
@@ -71,8 +71,13 @@ function initForm(root: HTMLElement) {
   const otroTpl = root.querySelector<HTMLTemplateElement>('[data-lf-otro-tpl]')!;
   const stepEl = (s: Step) => root.querySelector<HTMLElement>(`.lf-step[data-step="${s}"]`)!;
 
+  // No restaurar respuestas ni datos personales de una página diferente.
+  const key = KEY_PREFIX + (location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/');
+  const sectorSwitch = root.querySelector<HTMLInputElement>('[data-lf-skip-sector]');
+  const knownSector = sectorSwitch ? root.dataset.knownSector || '' : '';
+  let skipSector = !!knownSector;
   let step: Step = 1;
-  let data: Data = { servicio: [] };
+  let data: Data = { servicio: [], ...(skipSector ? { sector: knownSector } : {}) };
   let pending: { el: HTMLElement; timer: number; leaving: Step } | null = null;
   let advanceTimer = 0;
   let sending = false;
@@ -82,7 +87,7 @@ function initForm(root: HTMLElement) {
   let calendlyMounted = false;
 
   const persist = () => {
-    if (typeof step === 'number' && step <= 5) write({ step, data });
+    if (typeof step === 'number' && step <= 5) write(key, { step, data, skipSector });
   };
 
   // --- Campo "Otro" (solo existe en el DOM mientras el paso 2 lo necesita) ---
@@ -98,9 +103,10 @@ function initForm(root: HTMLElement) {
 
   // --- Interfaz ---
   function updateChrome() {
-    const n = typeof step === 'number' && step <= 5 ? step : null;
-    label.textContent = n ? `Paso ${n} de 5` : step === 6 ? 'Último paso' : 'Listo';
-    bar.style.transform = `scaleX(${n ? n / 5 : 1})`;
+    const n = typeof step === 'number' && step <= 5 ? (skipSector && step > 2 ? step - 1 : step) : null;
+    const total = skipSector ? 4 : 5;
+    label.textContent = n ? `Paso ${n} de ${total}` : step === 6 ? 'Último paso' : 'Listo';
+    bar.style.transform = `scaleX(${n ? n / total : 1})`;
     back.hidden = !(typeof step === 'number' && step >= 2 && step <= 5);
   }
 
@@ -218,7 +224,13 @@ function initForm(root: HTMLElement) {
     if (step === 1) {
       if (!data.servicio?.length) { setHint(1, 'Elige al menos una opción para seguir.'); return; }
       setHint(1, '');
-      go(2, 1);
+      if (skipSector) {
+        data.sector = knownSector;
+        delete data.sector_otro;
+        go(3, 1);
+      } else {
+        go(2, 1);
+      }
     } else if (step === 2 && data.sector === 'Otro') {
       if ((data.sector_otro ?? '').trim().length < 2) {
         setMsg('sector_otro', 'Cuéntanos en pocas palabras a qué te dedicas');
@@ -251,7 +263,7 @@ function initForm(root: HTMLElement) {
       if (field === 'sector' && value === 'Otro') { mountOtro(true); return; }
       if (field === 'sector') unmountOtro();
       // La respuesta ya está dada: si recarga durante la espera, retoma en la siguiente pregunta.
-      if (typeof here === 'number' && here < 5) write({ step: (here + 1) as Step, data });
+      if (typeof here === 'number' && here < 5) write(key, { step: (here + 1) as Step, data, skipSector });
       clearTimeout(advanceTimer);
       advanceTimer = window.setTimeout(() => { if (step === here && typeof here === 'number') go((here + 1) as Step, 1); }, AUTO_ADVANCE);
       return;
@@ -262,7 +274,7 @@ function initForm(root: HTMLElement) {
   });
 
   back.addEventListener('click', () => {
-    if (typeof step === 'number' && step >= 2 && step <= 5) go((step - 1) as Step, -1);
+    if (typeof step === 'number' && step >= 2 && step <= 5) go((skipSector && step === 3 ? 1 : step - 1) as Step, -1);
   });
 
   form.addEventListener('input', (e) => {
@@ -276,6 +288,20 @@ function initForm(root: HTMLElement) {
   });
   form.addEventListener('change', (e) => {
     const el = e.target as HTMLInputElement;
+    if (el === sectorSwitch) {
+      skipSector = !!knownSector && el.checked;
+      if (skipSector) {
+        data.sector = knownSector;
+        delete data.sector_otro;
+      } else {
+        delete data.sector;
+        delete data.sector_otro;
+      }
+      syncPressed();
+      updateChrome();
+      persist();
+      return;
+    }
     if (el.name === 'privacidad') { data.privacidad = el.checked; if (el.checked) setMsg('privacidad', ''); persist(); }
   });
 
@@ -338,7 +364,7 @@ function initForm(root: HTMLElement) {
       track();
     }
     // Marca sin datos personales: si recarga en el paso 6 vuelve a "Elige el hueco", no al paso 1.
-    write(qualified ? { step: 6, data: {} } : null);
+    write(key, qualified ? { step: 6, data: {}, skipSector } : null);
     submitBtn.removeAttribute('aria-busy');
     submitBtn.disabled = false;
     sending = false;
@@ -355,12 +381,15 @@ function initForm(root: HTMLElement) {
   }
 
   // --- Restaurar progreso ---
-  const saved = read();
+  const saved = read(key);
   if (saved && saved.step === 6) {
     show(6);
     mountCalendly();
   } else if (saved && [1, 2, 3, 4, 5].includes(saved.step as number)) {
+    skipSector = !!knownSector && saved.skipSector !== false && saved.step !== 2;
+    if (sectorSwitch) sectorSwitch.checked = skipSector;
     data = { servicio: [], ...saved.data };
+    if (skipSector) { data.sector = knownSector; delete data.sector_otro; }
     for (const f of CONTACT_FIELDS) {
       const el = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${f}"]`);
       if (el && typeof data[f] === 'string') el.value = data[f] as string;
@@ -370,6 +399,7 @@ function initForm(root: HTMLElement) {
     syncPressed();
     show(saved.step);
   } else {
+    syncPressed();
     show(1);
   }
 }

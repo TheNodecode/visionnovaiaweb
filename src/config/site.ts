@@ -15,6 +15,21 @@ export const SITE = {
   metaPartner: false, // poner a true cuando Meta apruebe la verificación
 } as const;
 
+/** URL real: conserva página, query y sector al abrir el CTA en otra pestaña. */
+export function auditHref(pathname: string): string {
+  const path = pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  const formPaths = [
+    '/', '/contacto', '/nosotros', '/sectores/medicina-estetica', '/sectores/injerto-capilar',
+    '/sectores/clinicas-dentales', '/sectores/inmobiliarias', '/sectores/reformas',
+    '/agencia-marketing-barcelona', '/agencia-marketing-tarragona', '/agencia-marketing-el-vendrell',
+    '/agencia-marketing-madrid', '/agencia-marketing-malaga', '/agencia-marketing-valencia',
+    '/creacion-de-contenido', '/gestion-redes-sociales', '/publicidad-meta-ads', '/sistema-ia',
+    '/whatsapp-business-api', '/diseno-web', '/marketing-clinicas-dentales',
+  ];
+  return formPaths.includes(path) || path.startsWith('/marketing-clinicas-dentales/')
+    ? '#formulario' : '/contacto#formulario';
+}
+
 /** Enlace a la app de NØVA con el origen para medir altas: ?sector=…&utm_source=visionnovaia&utm_medium=…&utm_campaign=… */
 export function appLink(campaign: string, opts: { path?: string; sector?: string; medium?: string } = {}): string {
   const u = new URL(opts.path ?? '/', SITE.appUrl);
