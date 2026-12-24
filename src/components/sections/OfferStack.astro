@@ -5,7 +5,7 @@
 import Eyebrow from '../ui/Eyebrow.astro';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
-import { OFFER_ITEMS, SCARCITY_TEXT, PRICE_NOTE, type OfferItem } from '../../data/offer';
+import { OFFER_ITEMS, PRICE_NOTE, type OfferItem } from '../../data/offer';
 
 interface Props {
   id?: string;
@@ -25,12 +25,12 @@ const {
   id = 'oferta',
   items = OFFER_ITEMS,
   eyebrow = 'La oferta',
-  titleHtml = 'Lo que incluye <span class="text-gold">NovaScale.</span>',
-  lead = 'Un solo equipo y un solo sistema. Esto es lo que montamos en tu negocio y lo que te llevas de cada parte.',
+  titleHtml = 'Servicios que podemos <span class="text-gold">combinar.</span>',
+  lead = 'Un solo equipo. Ajustamos el alcance de cada servicio en la propuesta.',
   compact = false,
   tone = 'light',
   cta = 'Ver si mi negocio encaja',
-  cardNote = 'Lo único que pones tú: tu negocio delante de la cámara y la inversión en anuncios.',
+  cardNote = 'Acordamos los servicios contratados y los costes aparte antes de empezar.',
 } = Astro.props;
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
@@ -43,6 +43,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
         <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty md:text-lg">{lead}</p>
       </div>
 
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-cream/85">Estos servicios se combinan según tu propuesta; no todos forman parte del mismo paquete. Si tienes una clínica de medicina estética, consulta <a href="/sectores/medicina-estetica" class="font-medium text-gold-200 underline underline-offset-4">NØVA Scale y su alcance</a>: publicación orgánica, voz y Google Ads se presupuestan aparte.</p>
       <ol class:list={['offer-list glass mt-8 overflow-hidden rounded-[28px] md:mt-10', compact && 'offer-list-compact']} data-reveal-stagger>
         {items.map((it, i) => (
           <li class="offer-row">
@@ -59,22 +60,21 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
             </div>
             <span class="offer-check hidden text-gold-400 sm:flex" aria-hidden="true">
               <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>
-              Incluido
+              A medida
             </span>
           </li>
         ))}
       </ol>
     </div>
 
-    <aside class="offer-aside" aria-label="Tu plan en NovaScale">
+    <aside class="offer-aside" aria-label="Tu propuesta a medida">
       <div class="offer-card tone-dark" data-reveal>
         <span class="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold-200/70 to-transparent" aria-hidden="true"></span>
-        <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-gold-400">Tu plan en NovaScale</p>
+        <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-gold-400">Tu propuesta a medida</p>
 <div class="mt-5 flex gap-3.5 border-t border-white/10 pt-5">
-          <span class="w-10 shrink-0 text-center font-display text-[44px] italic leading-[0.9] text-gold-200" aria-hidden="true">30</span>
           <div>
-            <p class="text-[11px] font-medium uppercase tracking-[0.22em] text-cream">Según capacidad de rodaje</p>
-            <p class="mt-1.5 text-[14px] leading-relaxed text-muted text-pretty">{SCARCITY_TEXT}</p>
+            <p class="text-[11px] font-medium uppercase tracking-[0.22em] text-cream">Rodaje, según lo acordado</p>
+            <p class="mt-1.5 text-[14px] leading-relaxed text-muted text-pretty">Si contratas producción mensual, acordamos una visita y la duración según las piezas previstas.</p>
           </div>
         </div>
 
