@@ -19,7 +19,7 @@ const card = 'rounded-3xl border border-white/10 bg-surface p-6 sm:p-8';
 const steps = [
   { title: 'Grabamos', text: 'Una visita al mes a tu clínica. Guiones y edición incluidos.' },
   { title: 'Anunciamos', text: 'Tus vídeos en Instagram y Facebook, con una página para el tratamiento.' },
-  { title: 'Hacemos seguimiento', text: 'Cada consulta se responde por WhatsApp y queda anotada hasta la cita.' },
+  { title: 'Hacemos seguimiento', text: 'Organizamos las consultas por WhatsApp en NØVA para que recepción pueda responder, reservar y dar seguimiento.' },
 ];
 const included = [
   'Una visita de grabación al mes, con guion y edición',
@@ -57,7 +57,7 @@ const faq = [
       <h1 id="page-title" data-intro style="--intro-delay: 80ms" class="mt-4 font-display text-[34px] italic leading-[1.06] text-cream text-balance md:text-[52px] xl:text-[58px]">
         Marketing para clínicas de medicina estética. <span class="text-gold">Del anuncio a la cita.</span>
       </h1>
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-muted text-pretty md:text-lg" data-intro style="--intro-delay: 160ms">NØVA Scale: grabamos a tu equipo, gestionamos tus anuncios y conectamos cada campaña con la página del tratamiento y el seguimiento por WhatsApp.</p>
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-muted text-pretty md:text-lg" data-intro style="--intro-delay: 160ms">Con NØVA Scale trabajamos un tratamiento prioritario de tu clínica: grabamos a tu equipo, gestionamos los anuncios en Meta y organizamos las consultas por WhatsApp hasta la cita.</p>
       <div class="mt-7 flex flex-col gap-3 sm:flex-row" data-intro style="--intro-delay: 240ms">
         <Button size="lg" data-open-form class="w-full sm:w-auto">Solicitar mi auditoría gratuita</Button>
         <Button size="lg" variant="glass" href="#video" class="w-full sm:w-auto">Ver cómo funciona</Button>
@@ -85,7 +85,7 @@ const faq = [
 <section id="oferta" class="bg-ink py-16 md:py-24" aria-labelledby="offer-title">
   <div class="container-x">
     <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400">NØVA Scale · Nuestro programa para estética</p>
-    <h2 id="offer-title" class:list={[h2, 'mt-3']}>Qué incluye y <span class="text-gold">qué pones tú.</span></h2>
+    <h2 id="offer-title" class:list={[h2, 'mt-3']}>Un programa de 90 días. <span class="text-gold">Un sistema completo.</span></h2>
     <div class="mt-8 grid gap-5 lg:grid-cols-2">
       {[['Nosotros ponemos', included], ['Tu clínica aporta', clinic]].map(([t, items]) => (
         <div class={card}>
@@ -94,6 +94,7 @@ const faq = [
         </div>
       ))}
     </div>
+    <div class="mt-6 rounded-2xl border border-gold-400/30 bg-surface p-5 sm:p-6"><p class="font-display text-xl italic text-cream">Tu inversión, clara antes de empezar.</p><p class="mt-2 text-sm leading-relaxed text-muted">Tras la auditoría gratuita recibes una propuesta por escrito con las piezas de vídeo acordadas, la mensualidad y el presupuesto publicitario recomendado. El periodo inicial es de 90 días: al final revisamos contigo los resultados y decidimos cómo seguir.</p><Button size="lg" data-open-form class="mt-4 w-full sm:w-auto">Solicitar mi auditoría gratuita</Button></div>
     <p class="mt-6 max-w-3xl text-sm leading-relaxed text-muted">Aparte: inversión publicitaria, plantillas de WhatsApp, desplazamientos y ampliaciones, detallados en la propuesta. Publicación orgánica, agente de voz, Google Ads e integraciones especiales se presupuestan si los necesitas.</p>
   </div>
 </section>
