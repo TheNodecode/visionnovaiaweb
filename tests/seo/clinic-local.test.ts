@@ -29,3 +29,13 @@ describe.skipIf(!hasDist)('marketing local para clínicas', () => {
     expect(t).not.toContain('Carrer Puig Pedrós');
   });
 });
+
+describe.skipIf(!hasDist)('oferta visible de NØVA Scale', () => {
+  it('presenta el periodo y costes antes de la auditoría sin inventar tarifa', () => {
+    const d = doc('sectores/medicina-estetica');
+    const offer = d.querySelector('#oferta')?.textContent ?? '';
+    for (const term of ['Un programa de 90 días', 'Tu inversión, clara antes de empezar', 'propuesta por escrito', 'mensualidad', 'presupuesto publicitario recomendado', 'Solicitar mi auditoría gratuita']) expect(offer, term).toContain(term);
+    expect(d.querySelector('#formulario')).toBeTruthy();
+    expect(d.querySelectorAll('h1')).toHaveLength(1);
+  });
+});

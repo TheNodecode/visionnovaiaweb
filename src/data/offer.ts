@@ -153,7 +153,7 @@ export const OBJECTIONS: Objection[] = [
   {
     q: 'Ya tengo agencia.',
     short: 'La mayoría entrega anuncios y un informe. Lo que pasa con el contacto ya no es cosa suya.',
-    a: 'Nosotros llevamos la cadena entera: grabación, anuncios, una IA configurada para responder en menos de un minuto, filtro y CRM. Por eso lo medimos en contactos atendidos y filtrados, y no solo en clics ni en alcance.',
+    a: 'Nosotros llevamos la cadena entera: grabación, anuncios, una IA que responde por WhatsApp con la información que tu clínica apruebe, y un CRM que permite seguir las consultas. Lo medimos en contactos, citas y asistencias registradas, no solo en clics.',
   },
   {
     q: 'No tengo tiempo para grabar.',
@@ -163,7 +163,7 @@ export const OBJECTIONS: Objection[] = [
   {
     q: '¿Mis clientes notarán que es una IA?',
     short: 'Notarán que les contestan al momento, a cualquier hora y con datos de tu negocio.',
-    a: 'La configuramos con tu tono y tus respuestas reales, y está configurada para no inventar: si algo se sale de lo que sabe, te avisa y entra una persona de tu equipo.',
+    a: 'La configuramos con tu tono y tus respuestas reales, y definimos cuándo debe derivar las consultas a tu equipo. Antes de activar la atención, revisamos las respuestas y las situaciones que requieren criterio humano.',
   },
   {
     q: '¿Y si no funciona?',
@@ -173,7 +173,7 @@ export const OBJECTIONS: Objection[] = [
   {
     q: '¿Por qué no me dais precio en la web?',
     short: 'Porque no vendemos un paquete de estantería.',
-    a: 'No cuesta lo mismo grabar una clínica que una inmobiliaria con tres oficinas, ni captar en un barrio que en una provincia entera. Por eso no ponemos una tarifa de catálogo: con la auditoría gratuita vemos tu caso y después te enviamos una propuesta cerrada, con el precio por escrito.',
+    a: 'La inversión depende del tratamiento, las piezas de vídeo, la ubicación y el alcance de la campaña. Tras la auditoría gratuita recibes por escrito la mensualidad, las piezas acordadas y los costes aparte, para comparar y decidir antes de contratar.',
   },
 ];
 
