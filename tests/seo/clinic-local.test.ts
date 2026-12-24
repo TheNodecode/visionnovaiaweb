@@ -39,3 +39,25 @@ describe.skipIf(!hasDist)('oferta visible de NØVA Scale', () => {
     expect(d.querySelectorAll('h1')).toHaveLength(1);
   });
 });
+
+describe.skipIf(!hasDist)('alcance comercial de los servicios combinables', () => {
+  it.each(['agencia-marketing-el-vendrell','agencia-marketing-madrid','agencia-marketing-valencia','agencia-marketing-malaga','gestion-redes-sociales','sistema-ia','diseno-web','creacion-de-contenido','publicidad-meta-ads','whatsapp-business-api'])('%s distingue los servicios presupuestados de Scale', (path) => {
+    const d = doc(path);
+    const offer = d.querySelector('#oferta')?.textContent ?? '';
+    expect(offer).toContain('no todos forman parte del mismo paquete');
+    expect(offer).toContain('publicación orgánica, voz y Google Ads se presupuestan aparte');
+    expect(d.querySelector('#oferta .offer-check')?.textContent?.trim()).toBe('A medida');
+    expect(offer).not.toContain('Va dentro del montaje, no es una partida aparte');
+    const oldGuarantee = d.querySelector('#guarantee-title');
+    if (oldGuarantee) expect(oldGuarantee.textContent).toContain('Tu propuesta, por escrito');
+    expect(d.querySelector('#formulario')).toBeTruthy();
+  });
+  it('conserva la garantía aprobada de estética y las condiciones explícitas', () => {
+    const d = doc('sectores/medicina-estetica');
+    const text = d.querySelector('main')?.textContent ?? '';
+    expect(text).toContain('desde el rodaje o desde que recibamos acceso a tu cuenta publicitaria, lo que ocurra más tarde');
+    expect(text).toContain('Si no cumplimos, no cobramos la gestión del mes siguiente.');
+    expect(text).toContain('30 días naturales');
+    expect(text).toContain('90 días');
+  });
+});
