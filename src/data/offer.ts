@@ -90,6 +90,20 @@ export function tailorOffer(base: OfferItem[], opts: TailorOptions<OfferId, Offe
     .map((it) => (opts.patch?.[it.id] ? { ...it, ...opts.patch[it.id], id: it.id } : { ...it }));
 }
 
+/** Alcance de NØVA Scale para las páginas de clínica. No incluye publicación orgánica, voz ni Google Ads. */
+export const SCALE_INCLUDED = [
+  'Preparación inicial incluida en la mensualidad',
+  'Acceso a NØVA y seguimiento de consultas por WhatsApp',
+  'Inversión publicitaria, plantillas de WhatsApp, desplazamientos y ampliaciones aparte',
+];
+export const SCALE_STEPS: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'camera', title: 'Rodamos', text: 'Una visita al mes con guiones preparados y edición de las piezas acordadas para un tratamiento prioritario.' },
+  { icon: 'megaphone', title: 'Anunciamos', text: 'Tus vídeos en Instagram y Facebook, con una página para el tratamiento que promocionamos.' },
+  { icon: 'chat', title: 'Seguimos', text: 'Las consultas de la campaña quedan registradas y se gestionan por WhatsApp y NØVA.' },
+  { icon: 'calendar', title: 'Citamos', text: 'Tu recepción atiende los avisos y registra citas y asistencias. Las dudas médicas las resuelve tu equipo.' },
+  { icon: 'chart', title: 'Medimos', text: 'Revisión mensual de contactos, citas y asistencias; sin promesas de pacientes, ventas ni coste por contacto.' },
+];
+
 export interface Week { title: string; text: string; deliverable: string }
 
 export const FIRST_MONTH: Week[] = [
@@ -113,6 +127,14 @@ export const FIRST_MONTH: Week[] = [
     text: 'Tu equipo empieza a hablar con contactos que ya han pasado el filtro. Cerramos la semana con el primer informe: qué funciona y qué ajustamos.',
     deliverable: 'Tu primer informe mensual',
   },
+];
+
+/** Cronograma específico del programa, separado de la oferta histórica de otros servicios. */
+export const SCALE_WEEKS: Week[] = [
+  { title: 'Auditoría y guiones', text: 'Elegimos un tratamiento prioritario, revisamos cómo recibes las consultas y preparamos el rodaje.', deliverable: 'Guiones aprobados por ti' },
+  { title: 'Grabación en tu clínica', text: 'Vamos con el equipo y los guiones; dirigimos las tomas previstas.', deliverable: 'Vídeos acordados, editados' },
+  { title: 'Meta Ads, página y NØVA', text: 'Preparamos la página para el tratamiento, configuramos la campaña y organizamos el seguimiento por WhatsApp y NØVA.', deliverable: 'Campaña y seguimiento preparados' },
+  { title: 'Revisión de consultas y citas', text: 'Revisamos contigo los contactos, las citas y las asistencias registradas y decidimos qué ajustar.', deliverable: 'Revisión mensual' },
 ];
 
 /** Sustituye por posición solo los campos que cambian (p. ej. la semana 2 de una ciudad con desplazamiento). */

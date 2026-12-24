@@ -56,6 +56,8 @@ Antes de publicar, la clínica revisa cada vídeo: que lo que se dice sea correc
 
 Nuestro vídeo publicado de trabajos anteriores es de una clínica dental. Enseña cómo grabamos y editamos; no es experiencia ni resultado en medicina estética.
 
+¿Buscas organizar el rodaje y las campañas de tu clínica? Consulta [cómo trabajamos en Barcelona](/agencia-marketing-barcelona) o [en Tarragona](/agencia-marketing-tarragona).
+
 ## Preguntas frecuentes
 
 ### ¿Una visita al mes es suficiente?

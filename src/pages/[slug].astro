@@ -26,13 +26,14 @@ import HandoffAlert from '../components/sections/HandoffAlert.astro';
 import CompareTable from '../components/sections/CompareTable.astro';
 import Statement from '../components/sections/Statement.astro';
 import PageAnatomy from '../components/sections/PageAnatomy.astro';
+import OfferFlow from '../components/sections/OfferFlow.astro';
 import OfferStrip from '../components/sections/OfferStrip.astro';
 import { SERVICES, type ServicePage } from '../data/services';
 import { SERVICE_SALES } from '../data/service-sales';
 import { CITIES, type CityPage } from '../data/cities';
 import { GUARANTEE_FAQ } from '../data/faqs';
 import { AUDIO_DEMOS, CRM_IMAGE } from '../data/media';
-import { OFFER_ITEMS, FIRST_MONTH, tailorOffer, tailorList, type OfferId } from '../data/offer';
+import { OFFER_ITEMS, FIRST_MONTH, SCALE_INCLUDED, SCALE_STEPS, SCALE_WEEKS, tailorOffer, tailorList, type OfferId } from '../data/offer';
 import { SERVICES_NAV, SECTORS_NAV } from '../data/nav';
 import { SITE, appLink } from '../config/site';
 
@@ -52,16 +53,17 @@ const url = SITE.url + path;
 const LABELS = new Map<string, string>([...SERVICES_NAV, ...SECTORS_NAV].map((l) => [l.href.slice(1), l.label]));
 const link = (slug: string) => ({ href: `/${slug}`, label: LABELS.get(slug) ?? slug, sector: slug.startsWith('sectores/') });
 
+const clinicCity = props.kind === 'city' && ['agencia-marketing-barcelona', 'agencia-marketing-tarragona'].includes(page.slug);
 const name = props.kind === 'service'
   ? LABELS.get(page.slug) ?? page.hero.eyebrow
-  : `Agencia de marketing en ${props.page.city}`;
+  : clinicCity ? `Agencia de marketing para clínicas en ${props.page.city}` : `Agencia de marketing en ${props.page.city}`;
 
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name,
-    serviceType: props.kind === 'service' ? props.page.keyword : 'Agencia de marketing',
+    serviceType: props.kind === 'service' ? props.page.keyword : clinicCity ? 'Marketing para clínicas estéticas y dentales' : 'Agencia de marketing',
     description: page.seoDescription,
     url,
     provider: { '@id': SITE.url + '/#org' },
@@ -95,13 +97,15 @@ const serviceOffer = svc && tailorOffer(OFFER_ITEMS, {
 // Ciudad: la jornada y las campañas, contadas desde allí; la semana 2 incluye el viaje.
 const city = props.kind === 'city' ? props.page : undefined;
 const cityOffer = city && tailorOffer(OFFER_ITEMS, { patch: { grabacion: { outcome: city.sales.grabacion }, ads: { outcome: city.sales.ads } } });
-const cityWeeks = city && tailorList(FIRST_MONTH, [undefined, city.sales.week2]);
+const cityWeeks = city && tailorList(clinicCity ? SCALE_WEEKS : FIRST_MONTH, [undefined, city.sales.week2]);
 const slug = props.kind === 'service' ? props.page.slug : undefined;
 const sp = props.kind === 'service' ? props.page : undefined;
 
 const related = props.kind === 'service'
   ? props.page.related.map(link)
-  : [...props.page.sectorsHighlight.map((s) => link(`sectores/${s}`)), ...SERVICES_NAV.map((s) => link(s.href.slice(1)))];
+  : clinicCity
+    ? [...props.page.sectorsHighlight.map((s) => link(`sectores/${s}`)), { href: '/sectores/injerto-capilar', label: 'Marketing para clínicas capilares', sector: true }, { href: '/blog/como-elegir-agencia-marketing-clinica-estetica', label: 'Cómo elegir agencia de marketing para tu clínica', sector: false }]
+    : [...props.page.sectorsHighlight.map((s) => link(`sectores/${s}`)), ...SERVICES_NAV.map((s) => link(s.href.slice(1)))];
 // Enlaces a NØVA desde los servicios: cada uno dice qué es y lleva a la guía o página de la app que encaja (con UTM).
 const NOVA_LINKS: Record<string, { href: string; label: string }> = {
   'sistema-ia': { href: appLink('servicio-sistema-ia'), label: 'NØVA: nuestro CRM con WhatsApp oficial e IA' },
@@ -111,7 +115,7 @@ const NOVA_LINKS: Record<string, { href: string; label: string }> = {
 const novaLink = slug ? NOVA_LINKS[slug] : undefined;
 ---
 <BaseLayout title={page.seoTitle} description={page.seoDescription} path={path} schema={schema}>
-  <PageHero eyebrow={heroEyebrow} title={page.hero.title} titleAccent={page.hero.titleAccent} lead={page.hero.lead} bullets={page.hero.bullets} />
+  <PageHero eyebrow={heroEyebrow} title={page.hero.title} titleAccent={page.hero.titleAccent} lead={page.hero.lead} bullets={page.hero.bullets} ctaLabel={clinicCity ? "Solicitar mi auditoría gratuita" : undefined} />
 
   {/* Servicios: franja de oferta bajo el hero, el bloque propio del servicio y, justo después, la oferta compacta.
        Ritmo claro/oscuro alterno; la garantía va al final, lejos de la ficha que ya la enseña. */}
@@ -195,7 +199,7 @@ const novaLink = slug ? NOVA_LINKS[slug] : undefined;
             <h2 id="local-title" data-split class="mt-5 font-display text-[40px] italic leading-[1.04] text-cream text-balance md:text-[60px]">{city.localAngle.title}</h2>
             <p class="mt-8 inline-flex items-center gap-3 rounded-full border border-gold-400/30 bg-gold-400/[0.07] px-4 py-2.5 text-sm text-gold-200" data-reveal>
               <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" aria-hidden="true"></span>
-              Grabamos en {city.city} y en toda España.
+              {clinicCity ? `Base en El Vendrell · Rodaje en tu clínica de ${city.city}` : `Grabamos en ${city.city} y en toda España.`}
             </p>
           </div>
           <div class="flex flex-col gap-6 lg:col-span-7 lg:pt-3" data-reveal-stagger>
@@ -205,25 +209,26 @@ const novaLink = slug ? NOVA_LINKS[slug] : undefined;
           </div>
         </div>
       </section>
-      <OfferStack eyebrow={`La oferta en ${city.city}`} titleHtml={city.sales.offerTitleHtml} lead={city.sales.offerLead} items={cityOffer} />
+      {clinicCity ? <OfferFlow eyebrow={`La oferta en ${city.city}`} titleHtml={city.sales.offerTitleHtml} lead={city.sales.offerLead} steps={SCALE_STEPS.map(step => step.title === "Rodamos" ? {...step, text: city.sales.grabacion} : step.title === "Anunciamos" ? {...step, text: city.sales.ads + " Incluimos una página para el tratamiento."} : step)} included={SCALE_INCLUDED} /> : <OfferStack eyebrow={`La oferta en ${city.city}`} titleHtml={city.sales.offerTitleHtml} lead={city.sales.offerLead} items={cityOffer} />}
       <FirstMonth weeks={cityWeeks} note={city.sales.note} />
       <RealWork compact titleHtml={city.sales.proofTitleHtml} lead={city.sales.proofLead} />
+      {clinicCity && <Guarantee variant="home" />}
     </>
   )}
 
   <RelatedLinks
     eyebrow={props.kind === 'city' ? `Para negocios de ${props.page.city}` : 'Sigue explorando'}
-    title={props.kind === 'city' ? 'Sectores donde más encaja y todos los servicios' : 'Servicios y sectores relacionados'}
+    title={clinicCity ? "Marketing por especialidad y guías para tu clínica" : props.kind === 'city' ? 'Sectores donde más encaja y todos los servicios' : 'Servicios y sectores relacionados'}
     items={[...related.map((r) => ({ href: r.href, label: r.label, kind: r.sector ? 'Sector' : 'Servicio' })), ...(Astro.url.pathname.includes('agencia-marketing-el-vendrell') ? [{ href: '/blog/marketing-digital-el-vendrell-negocios-locales', label: 'Guía de marketing digital en El Vendrell', kind: 'Guía' }] : []), ...(novaLink ? [{ ...novaLink, kind: 'Software' }] : [])]}
   />
 
-  {props.kind === 'city' && <Faq title={`Dudas de negocios de ${props.page.city}`} items={props.page.faq} />}
+  {props.kind === 'city' && <Faq title={clinicCity ? `Dudas de clínicas de ${props.page.city}` : `Dudas de negocios de ${props.page.city}`} items={props.page.faq} />}
 
   <AfterBooking />
   <LeadForm
     id="formulario"
     variant="compact"
-    heading={props.kind === 'city' ? `¿Tu negocio está en ${props.page.city}? Mira si encaja` : 'Mira si tu negocio encaja'}
-    lead="Unas preguntas rápidas. Si encajamos, te preparamos una auditoría gratuita de tu negocio."
+    heading={clinicCity ? "Solicita tu auditoría gratuita" : props.kind === 'city' ? `¿Tu negocio está en ${props.page.city}? Mira si encaja` : 'Mira si tu negocio encaja'}
+    lead={clinicCity ? "Revisamos tus anuncios, tu contenido y cómo recibes las consultas. Te explicamos qué mejoraríamos y si podemos ayudarte." : "Unas preguntas rápidas. Si encajamos, te preparamos una auditoría gratuita de tu negocio."}
   />
 </BaseLayout>

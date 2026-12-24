@@ -42,6 +42,8 @@ Creer que con una página de Instagram basta. Instagram ayuda a mostrar quién e
 
 En [Visión Nova](/agencia-marketing-el-vendrell) vamos a grabar a tu negocio del Baix Penedès, trabajamos tus redes y tus anuncios con zona y dejamos un sistema que atiende y filtra los contactos. Si solo necesitas un CRM con asistente de IA, puedes mirar [NØVA](https://app.visionnovaia.com/empezar?utm_source=visionnovaia&utm_medium=blog&utm_campaign=marketing-digital-el-vendrell-negocios-locales).
 
+Si tienes una clínica estética o dental fuera del Baix Penedès, consulta nuestro servicio de [marketing para clínicas en Tarragona](/agencia-marketing-tarragona) y [marketing para clínicas en Barcelona](/agencia-marketing-barcelona).
+
 ## Preguntas frecuentes
 
 ### ¿Sirve el marketing digital en un pueblo pequeño?

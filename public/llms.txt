@@ -1,8 +1,12 @@
 # Visión Nova
 
-> Agencia de marketing con sede en Girona que trabaja en toda España. Graba contenido en el propio negocio, gestiona redes sociales, lanza campañas de Meta Ads y monta un sistema propio de IA (NØVA) que atiende a los contactos por WhatsApp y por teléfono y los organiza en un CRM.
+> Agencia de marketing para clínicas dentales y de medicina estética, con base en El Vendrell (Tarragona) y servicio en Barcelona, Tarragona y toda España. NØVA Scale reúne rodaje mensual, Meta Ads, página por tratamiento y seguimiento de consultas con WhatsApp y NØVA. El software NØVA también se ofrece por separado.
 
 ## Qué hace
+
+- NØVA Scale para medicina estética: un tratamiento prioritario, una visita mensual de grabación con guiones y edición, anuncios en Instagram y Facebook, página de campaña y seguimiento de consultas, citas y asistencias. Preparación inicial incluida; publicidad, plantillas de WhatsApp, desplazamientos y ampliaciones aparte. Publicación orgánica, voz y Google Ads no son parte del alcance base.
+
+Otros servicios a medida:
 
 - Creación de contenido: grabamos en el local del cliente, en cualquier punto de España.
 - Gestión de redes sociales.
@@ -18,7 +22,7 @@ Negocios locales de ticket alto: clínicas dentales, medicina estética, inmobil
 - Web: https://www.visionnovaia.com
 - Email: stiveng.visionnova@gmail.com
 - WhatsApp: +34 610 85 97 03
-- Dirección: Carrer Puig Pedrós 8, 17520 Girona
+- Base: El Vendrell (43700, Tarragona), España. Rodamos en las instalaciones del cliente.
 
 ## Páginas principales
 
@@ -34,10 +38,10 @@ Negocios locales de ticket alto: clínicas dentales, medicina estética, inmobil
 - [Inmobiliarias](https://www.visionnovaia.com/sectores/inmobiliarias): marketing para inmobiliarias.
 - [Reformas](https://www.visionnovaia.com/sectores/reformas): marketing para empresas de reformas.
 - [Agencia de marketing en Madrid](https://www.visionnovaia.com/agencia-marketing-madrid): servicio en Madrid.
-- [Agencia de marketing en Barcelona](https://www.visionnovaia.com/agencia-marketing-barcelona): servicio en Barcelona.
+- [Marketing para clínicas en Barcelona](https://www.visionnovaia.com/agencia-marketing-barcelona): marketing sanitario con rodaje, Meta Ads y seguimiento.
 - [Agencia de marketing en Valencia](https://www.visionnovaia.com/agencia-marketing-valencia): servicio en Valencia.
 - [Agencia de marketing en Málaga](https://www.visionnovaia.com/agencia-marketing-malaga): servicio en Málaga.
-- [Agencia de marketing en Tarragona](https://www.visionnovaia.com/agencia-marketing-tarragona): servicio en Tarragona y el Camp.
+- [Marketing para clínicas en Tarragona](https://www.visionnovaia.com/agencia-marketing-tarragona): marketing sanitario en Tarragona, Reus y la costa.
 - [Agencia de marketing en El Vendrell](https://www.visionnovaia.com/agencia-marketing-el-vendrell): servicio en El Vendrell y el Baix Penedès.
 - [Software NØVA](https://www.visionnovaia.com/software-nova): el software de IA y CRM de Visión Nova.
 - [Nosotros](https://www.visionnovaia.com/nosotros): quiénes somos.
