@@ -17,7 +17,9 @@ export const SITE = {
 
 /** URL real: conserva página, query y sector al abrir el CTA en otra pestaña. */
 export function auditHref(pathname: string): string {
-  const path = pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  // Astro prerenderiza la raíz como /index.html con build.format=file.
+  const normalized = pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  const path = normalized === '/index' ? '/' : normalized;
   const formPaths = [
     '/', '/contacto', '/nosotros', '/sectores/medicina-estetica', '/sectores/injerto-capilar',
     '/sectores/clinicas-dentales', '/sectores/inmobiliarias', '/sectores/reformas',
