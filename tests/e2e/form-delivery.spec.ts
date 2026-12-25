@@ -214,3 +214,29 @@ test('CTA real conserva la URL con UTM y muestra alternativa sin registrar lead'
   expect(calls.nova).toBe(0);
   expect(calls.email).toBe(0);
 });
+
+
+test('portada sin JS conserva la campaña en el ancla real del formulario; trabajos mantiene el contacto', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  try {
+    await context.route('**/*', route => isLocal(new URL(route.request().url()).origin) ? route.continue() : route.abort('blockedbyclient'));
+    const page = await context.newPage();
+    await page.goto('/?utm_source=qa&utm_medium=mock&utm_campaign=home_cta');
+    await expect(page.locator('#formulario')).toHaveCount(1);
+    const links = page.locator('a[data-open-form]');
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('href', '#formulario');
+    }
+    const target = await page.locator('header a[data-open-form]').first().evaluate((el: HTMLAnchorElement) => el.href);
+    const newTab = await context.newPage();
+    await newTab.goto(target);
+    expect(new URL(newTab.url()).pathname).toBe('/');
+    expect(new URL(newTab.url()).searchParams.get('utm_campaign')).toBe('home_cta');
+    expect(new URL(newTab.url()).hash).toBe('#formulario');
+    await expect(newTab.locator('#formulario')).toHaveCount(1);
+    await page.goto('/trabajos');
+    await expect(page.locator('#formulario')).toHaveCount(0);
+    await expect(page.locator('header a[data-open-form]').first()).toHaveAttribute('href', '/contacto#formulario');
+  } finally { await context.close(); }
+});
